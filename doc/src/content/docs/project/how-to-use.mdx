@@ -42,7 +42,7 @@ Use a bench supply with a current limit. Stop at the first step that fails.
 | Step | Do | Expect |
 | --- | --- | --- |
 | 1. Shorts, no power | Measure P1 pins 1 and 9 to ground, and VCC to VEE at the two 10 µF capacitors | No short |
-| 2. Lever, no power | Measure from the tip of IN A and IN B to the middle toggle pin | About 470 Ω to IN A with the lever up, and to IN B with the lever down |
+| 2. Lever, no power | Put a cable with a free end into IN A and IN B, so that neither tip is grounded. Measure from the middle toggle pin to each cable tip | Lever up: about 470 Ω to IN A and about 1.9 MΩ to IN B. Lever down: the other way round |
 | 3. Rails | Set ±12 V, limit 50 mA. Measure VCC and VEE at the 10 µF capacitors | At least 11.4 V each way |
 | 4. Current | Read both rails with nothing patched | 3 mA or less |
 | 5. Offset | Leave both inputs open and measure OUT | Within about 0.2 mV of 0 V |
