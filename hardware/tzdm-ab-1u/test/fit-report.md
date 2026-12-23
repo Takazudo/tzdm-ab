@@ -23,7 +23,9 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Check | Nominal | Worst | Limit on worst |
 | --- | --- | --- | --- |
 | Panel is 30.00 x 39.65 | 0.000 | 0.000 | 0.00 |
-| Fixing holes on the 7.5 + 5.08 n grid, 3.0 from the edges | 0.000 | 0.000 | 0.00 |
+| Screw slots 5.7 x 3.2, top right and bottom left, 3.505 from the side and 3.0 from the edge | 0.000 | 0.000 | -0.01 |
+| Panel material beside a screw slot, at its round end | 0.655 | 0.505 | 0.50 |
+| Slot beyond an M3 screw of a threaded strip (holes 2.42 + 5.08 n from the left side) | 0.025 | 0.025 | 0.00 |
 | Panel bore to jack or toggle axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
 | Radial play of the jack thread in its bore | 0.300 | 0.175 | 0.00 |
 | Radial play of the toggle bushing in its bore | 0.285 | 0.110 | 0.00 |
@@ -43,15 +45,15 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Jack or toggle body to rail lip, jacks pushed fully up or down | 0.725 | 0.050 | 0.00 |
 | Nut to nut (jack dia 8 trial, toggle 8 across corners) | 0.954 | 0.754 | 0.50 |
 | Plug to plug (dia 8 trial) | 2.925 | 2.325 | 0.00 |
-| Screw head (dia 5.5 trial) to plug (dia 8 trial) | 4.723 | 4.123 | 0.00 |
+| Screw head (dia 5.5 trial) to plug (dia 8 trial) | 5.031 | 4.431 | 0.00 |
 | Tip of the lever, up, to the nearest plug (dia 8 trial) | 5.832 | 5.832 | 4.00 |
 | Tip of the lever, down, to the nearest plug (dia 8 trial) | 4.257 | 4.257 | 4.00 |
 | Plug to plug (dia 10), reported only | 0.925 | 0.325 | none |
-| Screw head (dia 5.5 trial) to plug (dia 10), reported only | 3.723 | 3.123 | none |
+| Screw head (dia 5.5 trial) to plug (dia 10), reported only | 4.031 | 3.431 | none |
 | Tip of the lever, up, to the nearest plug (dia 10), reported only | 4.832 | 4.832 | none |
 | Tip of the lever, down, to the nearest plug (dia 10), reported only | 3.257 | 3.257 | none |
 | Toggle nut to plug (dia 8) | 0.954 | 0.254 | 0.00 |
-| Screw head to the lever tip | 4.836 | 4.836 | 4.00 |
+| Screw head to the lever tip | 16.576 | 16.576 | 4.00 |
 | Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
 | Toggle nut (8.00 across corners) inside the panel side edge | 0.000 | -0.200 | -0.24 |
 | Header pad copper to a jack body, front | 0.280 | 0.130 | 0.10 |
@@ -73,9 +75,6 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Margin to 4.0 between a 470 Ohm or 1 MOhm input pad and its jack tip pad | 1.411 | 1.411 | 0.00 |
 | Margin to 5.0 between the 1 k output pad and the OUT tip pad | 2.112 | 2.112 | 0.00 |
 | Margin to 3.0 between the 1 nF pads and the op amp pins | 0.908 | 0.908 | 0.00 |
-| Jack thread left in front of the trial nut, 1.6 mm FR-4 panel | 1.800 | 1.390 | 0.50 |
-| Jack nut starts past the unthreaded collar, 1.6 mm FR-4 panel | 0.900 | 0.590 | 0.00 |
-| Toggle thread left in front of its nut and washer, 1.6 mm FR-4 panel | 1.980 | 1.070 | 0.50 |
 | Jack thread left in front of the trial nut, 2.0 mm aluminium panel | 1.400 | 1.050 | 0.50 |
 | Jack nut starts past the unthreaded collar, 2.0 mm aluminium panel | 1.300 | 1.050 | 0.00 |
 | Toggle thread left in front of its nut and washer, 2.0 mm aluminium panel | 1.580 | 0.730 | 0.50 |

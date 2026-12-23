@@ -34,8 +34,8 @@ PAGE_ROWS = {
     'Board to rail lip, jacks centred': 'board to rail', 'Toggle nut to the panel edge': 'nut to face',
     'Lever tip to a Ø8 mm plug, lever up': 'lever up to plug', 'Lever tip to a Ø8 mm plug, lever down': 'lever down to plug',
     'Lever tip to a Ø10 mm plug, lever down': 'lever down to wide plug', 'Plug to plug, Ø8 mm': 'plugs', 'Plug to plug, Ø10 mm': 'wide plugs',
-    'Jack, 1.6 mm FR-4 panel': 'thread 1.6 mm FR-4', 'Jack, 2.0 mm aluminium panel': 'thread 2.0 mm aluminium',
-    'Toggle, 1.6 mm FR-4 panel': 'toggle thread 1.6 mm FR-4', 'Toggle, 2.0 mm aluminium panel': 'toggle thread 2.0 mm aluminium',
+    'Jack, 2.0 mm aluminium panel': 'thread 2.0 mm aluminium',
+    'Toggle, 2.0 mm aluminium panel': 'toggle thread 2.0 mm aluminium',
 }
 ORIGIN = 100.0          # board_tools.ORIGIN
 EPS = 1e-4
@@ -45,7 +45,7 @@ TOGGLE_TOL = TOGGLE['tolerance']
 EDGE_TOL = 0.10         # JLCPCB regular routing +/-0.2 on a dimension, so 0.1 per edge; also assumed for the panel
 BORE_TOL = 0.10         # trial, as on tzdm-ao
 SHIFT = (L.JACK_BORE_D - JACK['thread_d'] + BORE_TOL + BODY_TOL) / 2  # farthest the jack threads can move in the bores
-FIX_PLAY = (L.FIX_D - 3.0) / 2  # M3 screw, trial: the panel can sit this far off the rail centre
+FIX_PLAY = (L.FIX_D - 3.0) / 2  # M3 screw, trial: the panel can sit this far off the rail centre. Sideways it is lined up by hand to the same 0.1
 SCREW_HEAD_D = 5.5      # trial
 PLUG_D, WIDE_PLUG_D = 8.0, 10.0  # trial
 SWEEP = 0.6             # trial allowance on plug diameters and positions, as on tzdm-ao
@@ -53,7 +53,7 @@ LEVER_ANGLE, LEVER_REACH = 15.0, 3.8    # trial: swing to each side, and the lev
 FINGER = 4.0            # trial finger room between the lever and a plug
 NUT_TOL = 0.10          # trial
 TOGGLE_NUT_FLATS = 7.00  # Dailywell catalogue page 29
-PANELS = {'1.6 mm FR-4': (1.6, 0.16), '2.0 mm aluminium': (2.0, 0.10)}  # aluminium tolerance is a trial
+PANELS = {'2.0 mm aluminium': (2.0, 0.10)}  # aluminium tolerance is a trial
 BOARD_T_TOL = 0.16
 SHROUD_W_TOL, SHROUD_L_TOL, SHROUD_H_TOL = 0.075, 0.15, 0.15    # XUNPU drawing, per edge: 8.90 +/-0.15, 20.30 +/-0.3; height +/-0.15
 SOCKET_TOL = 0.15       # Wurth drawing, on length and width
@@ -87,7 +87,7 @@ def read() -> dict:
                 parts[field['Reference']] = dict(ref=field['Reference'], mpn=field['MPN'], footprint=fp[1].split(':')[1],
                                                  x=x, y=y, rot=rot, rear=child(fp, 'layer')[1] == 'B.Cu')
             else:
-                holes[field['Reference']] = (x, y, float(child(children(fp, 'pad')[0], 'drill')[1]))
+                holes[field['Reference']] = (x, y, *map(float, drill[2:4] if (drill := child(children(fp, 'pad')[0], 'drill'))[1] == 'oval' else drill[1:2]))
     return dict(parts=parts, holes=holes, board=outline(board), panel=outline(panel),
                 board_t=float(child(child(board, 'general'), 'thickness')[1]), panels=copy.deepcopy(PANELS))
 
@@ -125,7 +125,7 @@ def evaluate(d: dict) -> list[tuple]:
     parts, holes = d['parts'], d['holes']
     kind = {r: G.KIND.get(p['footprint']) for r, p in parts.items()}
     jacks, front = [r for r in parts if kind[r] == 'jack'], [r for r in parts if kind[r] in ('jack', 'toggle')]
-    fixing = [f'H{i}' for i in range(1, 5)]
+    fixing = [f'H{i}' for i in range(1, 3)]
     if set(parts) != set(spec.placed(L.VARIANT)) or set(holes) != {*fixing, *(f'B_{r}' for r in front)}:
         raise SystemExit(f'unexpected parts {sorted(parts)} or holes {sorted(holes)}')
     axis = {r: (parts[r]['x'], parts[r]['y']) for r in front}
@@ -147,9 +147,12 @@ def evaluate(d: dict) -> list[tuple]:
 
     pw, ph = d['panel'][2] - d['panel'][0], d['panel'][3] - d['panel'][1]
     add('panel size', f'Panel is {L.PANEL_W:.2f} x {L.PANEL_H:.2f}', -max(abs(pw - L.PANEL_W), abs(ph - L.PANEL_H)), 0, 0)
-    off = max(max(abs((x - L.FIX_X0) / L.HP - round((x - L.FIX_X0) / L.HP)) * L.HP, abs(y - want), abs(dia - L.FIX_D))
-              for (x, y, dia), (_, want) in zip((holes[h] for h in fixing), L.FIX))
-    add('fixing holes', 'Fixing holes on the 7.5 + 5.08 n grid, 3.0 from the edges', -off, 0, 0)
+    slots = [holes['H1'], holes['H2']]
+    off = max(abs(a - b) for slot, want in zip(slots, L.FIX) for a, b in zip(slot, (*want, L.FIX_L, L.FIX_D)))
+    add('screw slots', f'Screw slots {L.FIX_L} x {L.FIX_D}, top right and bottom left, 3.505 from the side and 3.0 from the edge', -off, 0, -0.01)
+    add('slot to side', 'Panel material beside a screw slot, at its round end', min(min(x, L.PANEL_W - x) - length / 2 for x, _, length, _ in slots), EDGE_TOL + BORE_TOL / 2, 0.5)
+    add('slot on strip', 'Slot beyond an M3 screw of a threaded strip (holes 2.42 + 5.08 n from the left side)',
+        min((length - 3.0) / 2 - min(abs(x - 2.42 - L.HP * n) for n in range(20)) for x, _, length, _ in slots), 0, 0)
     add('bore axis', 'Panel bore to jack or toggle axis offset, limit 0.05', -max(math.dist(holes[f'B_{r}'][:2], axis[r]) for r in front), 0, -0.05)
     add('bore play', 'Radial play of the jack thread in its bore', min((holes[f'B_{r}'][2] - thread['jack']) / 2 for r in jacks), (BORE_TOL + BODY_TOL) / 2, 0)
     add('toggle bore play', 'Radial play of the toggle bushing in its bore',
@@ -300,7 +303,9 @@ def mutations(d):
     bx, by, bd = holes['B_J1']
     tx, ty, td = holes['B_SW1']
     yield 'panel 0.5 too wide', 'panel size', change(d, panel=(0.0, 0.0, L.PANEL_W + 0.5, L.PANEL_H))
-    yield 'fixing hole off the grid', 'fixing holes', drill(H1=(holes['H1'][0] + 0.5, *holes['H1'][1:]))
+    yield 'slot shifted 0.5', 'screw slots', drill(H1=(holes['H1'][0] - 0.5, *holes['H1'][1:]))
+    yield 'slot 0.2 nearer to the side', 'slot to side', drill(H2=(holes['H2'][0] - 0.2, *holes['H2'][1:]))
+    yield 'slot between two screws', 'slot on strip', drill(H1=(holes['H1'][0] - 2.4, *holes['H1'][1:]))
     yield 'toggle bore shifted 0.2', 'bore axis', drill(B_SW1=(tx + 0.2, ty, td))
     yield 'bore too small', 'bore play', drill(B_J1=(bx, by, 6.2))
     yield 'toggle bore 5.0', 'toggle bore play', drill(B_SW1=(tx, ty, 5.0))
@@ -318,11 +323,11 @@ def mutations(d):
     yield 'SW1 raised 0.6', 'body to rail', move('SW1', dy=-0.6)
     yield 'J1 moved 0.5 toward the toggle', 'nuts', move('J1', dx=-0.5)
     yield 'J3 raised 2.9', 'plugs', move('J3', dx=-1.0, dy=-2.9)
-    yield 'fixing hole 7.0 lower', 'screw to plug', drill(H2=(holes['H2'][0] - 6.0, holes['H2'][1] + 7.0, L.FIX_D))
+    yield 'slot 9.0 higher', 'screw to plug', drill(H2=(9.0, holes['H2'][1] - 9.0, L.FIX_L, L.FIX_D))
     yield 'toggle moved 2.2 toward J1', 'lever up to plug', move('SW1', dx=2.2)
     yield 'toggle 0.5 lower', 'lever down to plug', move('SW1', dy=0.5)
     yield 'J1 moved 0.5 toward the toggle', 'nut to plug', move('J1', dx=-0.5)
-    yield 'fixing hole 3.0 lower', 'screw to lever', drill(H1=(holes['H1'][0], holes['H1'][1] + 3.0, L.FIX_D))
+    yield 'slot 19.0 higher', 'screw to lever', drill(H2=(holes['H2'][0], holes['H2'][1] - 19.0, L.FIX_L, L.FIX_D))
     yield 'J2 moved 2.0 outward', 'plug to face', move('J2', dx=-2.0)
     yield 'SW1 moved 0.4 outward', 'nut to face', move('SW1', dx=-0.4)
     yield 'header moved 0.1 toward the jacks', 'header copper to body', move('P1', dx=-0.1)
@@ -344,7 +349,7 @@ def mutations(d):
     yield 'R2 beside the toggle', 'input resistors', move('R2', dy=-9.0)
     yield 'R7 moved 3.0 away', 'output resistor', move('R7', dx=-3.0)
     yield 'C5 moved 2.0 away', 'compensation', move('C5', dx=-2.0)
-    for name, thick in (('1.6 mm FR-4', 0.3), ('2.0 mm aluminium', 0.1)):
+    for name, thick in (('2.0 mm aluminium', 0.1),):
         yield 'panel 3.0 thick', f'thread {name}', change(d, panels={**d['panels'], name: (3.0, thick)})
         yield 'panel 0.8 thick', f'collar {name}', change(d, panels={**d['panels'], name: (0.8, 0.1)})
         yield 'panel 3.0 thick', f'toggle thread {name}', change(d, panels={**d['panels'], name: (3.0, thick)})

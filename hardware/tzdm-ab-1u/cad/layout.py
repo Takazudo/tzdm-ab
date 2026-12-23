@@ -6,16 +6,17 @@ the toggle sit on the front; every other part sits on the rear, where KiCad mirr
 VARIANT = 'tzdm-ab-1u'
 REVISION = '0.1'
 
-# Intellijel 1U technical specifications (as read for tzdm-ao): 39.65 face, dia 3.2 fixing holes 3.0 from the top and
-# bottom edges, the first 7.5 from the left edge, 22.5 between the rail lips.
+# Intellijel 1U technical specifications (as read for tzdm-ao): 39.65 face, screws 3.0 from the top and bottom edges,
+# 22.5 between the rail lips.
 PANEL_H = 39.65
 RAIL_OPENING = 22.5
-FIX_D = 3.2
-FIX_Y = (3.0, PANEL_H - 3.0)
-FIX_X0, HP = 7.5, 5.08
+HP = 5.08
 PANEL_W = 30.00           # 6HP in Doepfer's width table
 SLOT_W = 6 * HP
-FIX = tuple((x, y) for y in FIX_Y for x in (FIX_X0, FIX_X0 + 3 * HP))
+# M3 slots, long side across the panel: https://tzdm.zudolab.dev/docs/architecture/panels/
+# Top right and bottom left; logo and name use the other two corners.
+FIX_L, FIX_D = 5.7, 3.2
+FIX = ((PANEL_W - 3.505, 3.0), (3.505, PANEL_H - 3.0))
 
 BOARD_W, BOARD_H = 29.80, 21.60
 BOARD_X = (PANEL_W - BOARD_W) / 2
@@ -146,4 +147,4 @@ RULES = ('(rule "header outline clipped at the board edge" (condition "A.memberO
          ' (constraint silk_clearance) (severity ignore))\n')
 
 BOARD_T = 1.6
-PANEL_T = 1.6             # the modelled panel; the 2.0 aluminium option is reported by test/check_fit.py
+PANEL_T = 2.0             # black anodised aluminium

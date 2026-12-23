@@ -2,44 +2,36 @@
 <style>text{font:1.7px sans-serif;fill:#111}.mid{text-anchor:middle}.end{text-anchor:end}rect,circle,path{fill:none;stroke:#111;stroke-width:.15}.dim{stroke:#777;stroke-width:.08}</style>
 <rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
 <rect x="24" y="10" width="30" height="39.65"/>
-<circle cx="31.5" cy="13" r="1.6"/>
-<path d="M30.5 13h2M31.5 12v2"/>
-<path class="dim" d="M31.5 13H21"/>
-<text x="20.5" y="13.6" class="end">X 7.50  Y 3.000</text>
-<circle cx="46.74" cy="13" r="1.6"/>
-<path d="M45.74 13h2M46.74 12v2"/>
-<path class="dim" d="M46.74 13H57"/>
-<text x="57.5" y="13.6" class="">X 22.74  Y 3.000</text>
-<circle cx="31.5" cy="46.65" r="1.6"/>
-<path d="M30.5 46.65h2M31.5 45.65v2"/>
-<path class="dim" d="M31.5 46.65H21"/>
-<text x="20.5" y="47.25" class="end">X 7.50  Y 36.650</text>
-<circle cx="46.74" cy="46.65" r="1.6"/>
-<path d="M45.74 46.65h2M46.74 45.65v2"/>
-<path class="dim" d="M46.74 46.65H57"/>
-<text x="57.5" y="47.25" class="">X 22.74  Y 36.650</text>
-<circle cx="36.95" cy="23.8" r="3.3"/>
+<rect x="47.645" y="11.4" width="5.7" height="3.2" rx="1.6"/>
+<path d="M49.495 13h2M50.495 12v2"/>
+<path class="dim" d="M50.495 13H57"/>
+<text x="57.5" y="13.6" class="">X 26.50  Y 3.000</text>
+<rect x="24.655" y="45.05" width="5.7" height="3.2" rx="1.6"/>
+<path d="M26.505 46.65h2M27.505 45.65v2"/>
+<path class="dim" d="M27.505 46.65H21"/>
+<text x="20.5" y="47.25" class="end">X 3.50  Y 36.650</text>
+<rect x="33.65" y="20.5" width="6.6" height="6.6" rx="3.3"/>
 <path d="M35.95 23.8h2M36.95 22.8v2"/>
 <text x="36.95" y="22.5" class="mid">J1</text>
 <path class="dim" d="M36.95 23.8H57"/>
 <text x="57.5" y="24.4" class="">X 12.95  Y 13.800</text>
-<circle cx="30.4" cy="35.23" r="3.3"/>
+<rect x="27.1" y="31.93" width="6.6" height="6.6" rx="3.3"/>
 <path d="M29.4 35.23h2M30.4 34.23v2"/>
 <text x="30.4" y="33.93" class="mid">J2</text>
 <path class="dim" d="M30.4 35.23H21"/>
 <text x="20.5" y="35.83" class="end">X 6.40  Y 25.230</text>
-<circle cx="42.6" cy="33.15" r="3.3"/>
+<rect x="39.3" y="29.85" width="6.6" height="6.6" rx="3.3"/>
 <path d="M41.6 33.15h2M42.6 32.15v2"/>
 <text x="42.6" y="31.85" class="mid">J3</text>
 <path class="dim" d="M42.6 33.15H57"/>
 <text x="57.5" y="33.75" class="">X 18.60  Y 23.150</text>
-<circle cx="28" cy="23.53" r="2.7"/>
+<rect x="25.3" y="20.83" width="5.4" height="5.4" rx="2.7"/>
 <path d="M27 23.53h2M28 22.53v2"/>
 <text x="28" y="22.23" class="mid">SW1</text>
 <path class="dim" d="M28 23.53H21"/>
 <text x="20.5" y="24.13" class="end">X 4.00  Y 13.530</text>
 <text x="2" y="54.65">tzdm-ab-1u panel, front view, mm from the top-left corner</text>
 <text x="2" y="57.25">Outline 30.00 x 39.65</text>
-<text x="2" y="59.85">Jack bores 3 x dia 6.6, toggle bore dia 5.4, fixing holes 4 x dia 3.2</text>
+<text x="2" y="59.85">Jack bores 3 x dia 6.6, toggle bore dia 5.4, 2 slots 5.7 x 3.2</text>
 <text x="2" y="62.45">Review drawing. Physical hold: not for ordering.</text>
 </svg>

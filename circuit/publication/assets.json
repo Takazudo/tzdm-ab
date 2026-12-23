@@ -10,8 +10,16 @@
       "reason": "Jack, toggle and parts layout of tzdm-ab-1u: copied from hardware/tzdm-ab-1u/cad/drawings/tzdm-ab-1u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
     },
     {
+      "path": "img/tzdm-ab-1u/panel.svg",
+      "reason": "Front panel of tzdm-ab-1u: copied from hardware/tzdm-ab-1u/cad/drawings/panel-front.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
       "path": "img/tzdm-ab-3u/layout.svg",
       "reason": "Jack, toggle and parts layout of tzdm-ab-3u: copied from hardware/tzdm-ab-3u/cad/drawings/tzdm-ab-3u-assembly.svg by doc/viewer/build.mjs and checked by verification/publication.py."
+    },
+    {
+      "path": "img/tzdm-ab-3u/panel.svg",
+      "reason": "Front panel of tzdm-ab-3u: copied from hardware/tzdm-ab-3u/cad/drawings/panel-front.svg by doc/viewer/build.mjs and checked by verification/publication.py."
     },
     {
       "path": "viewer/tzdm-ab-1u/tzdm-ab-1u-assembly.glb",

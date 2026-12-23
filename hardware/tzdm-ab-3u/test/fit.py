@@ -36,6 +36,7 @@ SCREW_HEAD_D = 6.0      # trial M3 oval head
 PLUG_D, PLUG_D_WIDE = 8.0, 10.0  # trial plug barrels; only the first is a limit
 PLUG_ALLOW = 0.6        # combined barrel diameter and position allowance, as used for tzdm-ao
 WEB_MIN = 1.0           # trial panel material beside a hole
+SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the panel side
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
 TOGGLE_BEHIND = JACK['body_depth'] - TOGGLE['body_depth']  # the jack bodies set the panel distance
@@ -71,7 +72,8 @@ def _parts(tree):
         ref = name['Reference']
         out[ref] = dict(ref=ref, x=at[0] - ORIGIN, y=at[1] - ORIGIN, rot=(at + [0.0])[2], value=name['Value'], mpn=name.get('MPN', ''),
                         rear=child(fp, 'layer')[1] == 'B.Cu', footprint=fp[1].split(':')[-1],
-                        drill=[float(child(p, 'drill')[1]) for p in children(fp, 'pad') if child(p, 'drill')])
+                        drill=[float(child(p, 'drill')[1]) for p in children(fp, 'pad') if child(p, 'drill') and child(p, 'drill')[1] != 'oval'],
+                        slot=[tuple(map(float, child(p, 'drill')[2:4])) for p in children(fp, 'pad') if child(p, 'drill') and child(p, 'drill')[1] == 'oval'])
     return out
 
 
@@ -94,7 +96,7 @@ def read() -> dict:
     return dict(card=_rect(board), face=_rect(panel), card_t=thickness(board), panel_t=thickness(panel), buf=_buffer_lengths(board),
                 parts=parts,
                 bores={p['value']: (p['x'], p['y'], p['drill'][0]) for r, p in holes.items() if r.startswith('B')},
-                fix={r: (p['x'], p['y'], p['drill'][0]) for r, p in holes.items() if r.startswith('H')})
+                fix={r: (round(p['x'], 3), round(p['y'], 3), *p['slot'][0]) for r, p in holes.items() if r.startswith('H')})
 
 
 def inside(shape, rect) -> float:
@@ -158,8 +160,8 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('jack body inside the panel sides', min(sides(part[r]['body']) for r in jacks), BODY_TOL + AXIS_ERR, 'body 0.15, position 0.10')
     row('panel width inside 3HP', SLOT - (face[3] - face[1]), 0.0, 'none')
 
-    if set(d['bores']) != set(front) or len(d['fix']) != 2:
-        raise SystemExit('FAIL panel holes do not match the jacks, the toggles and two fixing holes')
+    if set(d['bores']) != set(front) or {r: h[2:] for r, h in d['fix'].items()} != dict.fromkeys(L.FIX, (L.FIX_L, L.FIX_D)):
+        raise SystemExit('FAIL panel holes do not match the jacks, the toggles and two screw slots')
     axes = {r: (p['x'], p['y']) for r, p in front.items()}
     off = max(max(abs(d['bores'][r][0] - x), abs(d['bores'][r][1] - y)) for r, (x, y) in axes.items())
     row('panel hole centre to jack or toggle axis (0.01 limit)', 0.01 - off, 0.0, 'none')
@@ -168,11 +170,13 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     row('toggle bushing in its panel hole, radial', min(d['bores'][r][2] for r in toggles) / 2 - TOGGLE['bushing_d'] / 2 - off,
         (BORE_TOL + TOGGLE_TOL) / 2 + AXIS_ERR, 'hole 0.10 and bushing 0.25 on diameter, position 0.10')
     circle = lambda x, y, dia: ('circle', x, y, dia)
-    everything = [circle(*h) for h in [*d['bores'].values(), *d['fix'].values()]]
-    row('panel material beside a hole', min(inside(h, face) for h in everything), WEB_MIN, 'trial minimum 1.0')
-    row('panel material between holes', min(G.clearance(a, b) for i, a in enumerate(everything) for b in everything[:i]), WEB_MIN, 'trial minimum 1.0')
+    bores = [circle(*h) for h in d['bores'].values()]
+    slots = [('rect', x - length / 2, y - width / 2, x + length / 2, y + width / 2) for x, y, length, width in d['fix'].values()]
+    row('panel material beside a hole', min(inside(h, face) for h in bores), WEB_MIN, 'trial minimum 1.0')
+    row('panel material beside a screw slot', min(inside(s, face) for s in slots), SLOT_WEB_MIN + BORE_TOL / 2, 'trial minimum 0.5 at the round end of the slot')
+    row('panel material between holes', min(G.clearance(a, b) for i, a in enumerate(bores + slots) for b in (bores + slots)[:i]), WEB_MIN, 'trial minimum 1.0')
 
-    heads = [circle(x, y, SCREW_HEAD_D) for x, y, _ in d['fix'].values()]
+    heads = [circle(x, y, SCREW_HEAD_D) for x, y, *_ in d['fix'].values()]
     nuts = {r: circle(*axes[r], (JACK if r in jacks else TOGGLE)['nut_d']) for r in front}
     plugs = {w: [circle(*axes[r], w) for r in jacks] for w in (PLUG_D, PLUG_D_WIDE)}
     row('screw head inside the panel sides', min(min(s[1] - 3 - face[1], face[3] - s[1] - 3) for s in heads), AXIS_ERR, 'position 0.10')
@@ -235,7 +239,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
     # A toggle whose nut is tightened before soldering can be pulled up against the panel.
     row('toggle terminal beyond the card rear, body pulled to the panel', TOGGLE['terminal_len'] - d['card_t'] - TOGGLE_BEHIND,
         TOGGLE_TOL + d['card_t'] * 0.1 + 0.5, 'terminal 0.25, card 10 %, trial 0.5 solder length')
-    for t in L.PANEL_THICKNESSES:
+    for t in (L.PANEL_T,):
         row(f'spare jack thread in front of the nut, {t} panel', JACK['bushing_h'] - t - JACK['washer_h'] - JACK['nut_h'],
             BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
         row(f'spare toggle thread in front of the nut, {t} panel', TOGGLE['bushing_h'] - TOGGLE_BEHIND - t - TOGGLE['washer_h'] - TOGGLE['nut_h'],
@@ -293,6 +297,11 @@ def _set(d, key, **fields):
     d[key] = tuple(fields.get(n, v) for n, v in zip(names, d[key]))
 
 
+def _slot(d, ref, dx=0.0, dy=0.0):
+    x, y, *size = d['fix'][ref]
+    d['fix'][ref] = (x + dx, y + dy, *size)
+
+
 MUTATIONS = {
     'two jacks 0.1 closer': ('next jack pad copper', lambda d: _move(d, 'J3', dy=-0.1)),
     'overlapping jacks': ('next jack body', lambda d: _move(d, 'J3', dy=-3.0)),
@@ -311,8 +320,8 @@ MUTATIONS = {
     'a shifted toggle hole': ('panel hole centre', lambda d: d['bores'].update(SW2=(4.85, *d['bores']['SW2'][1:]))),
     'a small jack hole': ('jack thread', lambda d: d['bores'].update(J6=(*d['bores']['J6'][:2], 6.2))),
     'a small toggle hole': ('toggle bushing', lambda d: d['bores'].update(SW1=(*d['bores']['SW1'][:2], 5.2))),
-    'a fixing hole near the side': ('screw head inside', lambda d: d['fix'].update(H1=(2.42, 3.0, 3.2))),
-    'a fixing hole near J1': ('screw head to a nut', lambda d: d['fix'].update(H1=(7.5, 10.0, 3.2))),
+    'a screw slot at the side': ('beside a screw slot', lambda d: _slot(d, 'H2', dx=-0.2)),
+    'a screw slot near a front part': ('screw head to a nut', lambda d: _slot(d, 'H1', dy=12.0)),
     'plugs that touch in the column': ('8 mm plug to the next plug', lambda d: _move(d, 'J3', dy=-5.5)),
     'a header closer to the jacks': ('header pad copper to a jack or toggle body', lambda d: _shift(d, 'P1', dx=-0.1)),
     'a header near the edge': ('header pad copper to the card edge', lambda d: _shift(d, 'P1', dx=0.6)),
