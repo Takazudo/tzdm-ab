@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parents[3]
 VARIANT = 'tzdm-ab-3u'
 # Trial minimum copper distances, mm. Ground is poured between.
 SWITCH_MIN, SELECT_MIN, SENSE_MIN = 2.0, 2.0, 0.6
-SOURCES = {'layout.py', 'build.py', 'width_study.py', 'width-study.md', 'fp-lib-table', 'sym-lib-table',
+SOURCES = {'layout.py', 'panel.py', 'build.py', 'width_study.py', 'width-study.md', 'fp-lib-table', 'sym-lib-table',
            f'{VARIANT}.kicad_pro', f'{VARIANT}.kicad_sch'}
 
 

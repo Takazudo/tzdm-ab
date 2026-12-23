@@ -10,11 +10,11 @@ Two independent A/B switches for Eurorack 3U. Each has two inputs, a toggle and 
 
 | Item | Value |
 | --- | --- |
-| Panel | 14.90 × 128.50 mm (3HP), drawn 1.6 mm thick |
+| Panel | 14.90 × 128.50 mm (3HP), 2.0 mm black anodised aluminium, white print |
 | Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
 | Parts | 38: 6 jacks and 2 toggles on the front, the header and 29 surface-mount parts on the rear |
 | Depth behind the panel | 28.8 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
-| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, 7.5 mm from the left edge |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 
 From top to bottom:
 
@@ -29,7 +29,13 @@ From top to bottom:
 
 [Parts list](/docs/project/tzdm-ab-3u/bom/)
 
-Everything stands in one column near the left edge, and the panel strip on its right is free. The column fills the board height, so there is **no gap between the two switches**. The bare panel does not show which parts belong together; the later artwork must do that. The board names every jack and the lever direction on its rear side.
+Everything stands in one column near the left edge, and the panel strip on its right is free. The column fills the board height, so there is **no gap between the two switches**. The panel names the jacks and the two lever positions, and its lines join the parts of each switch. The board names every jack and the lever direction on its rear side.
+
+## Black panel with white print
+
+![Front panel of tzdm-ab-3u: white lines run round the parts and along the signal path on black metal](/img/tzdm-ab-3u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-ab/tree/main/hardware/tzdm-ab-3u). **No panel has been made.**
 
 ## 3D view
 
@@ -74,7 +80,7 @@ The header is soldered on the jack side, so its joints need free width beside th
 | **3HP, chosen** | +0.66 mm | −1.37 mm |
 | 4HP | +5.76 mm | +3.73 mm |
 
-[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row. The 14.90 mm width is a project choice on the 15.24 mm slot. The fixing holes use the first position of Doepfer's 5.08 mm grid, 7.5 mm from the left edge.
+[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row. The 14.90 mm width is a project choice on the 15.24 mm slot.
 
 ## Digital checks pass
 
@@ -98,12 +104,7 @@ The header is soldered on the jack side, so its joints need free width beside th
 
 The lever values assume a swing of 15 degrees to each side. The checks also reject 42 deliberate faults, such as A joined to B, a cut amplifier input or a diode under the cable socket.
 
-Thread left in front of the nut:
-
-| Panel | Jack | Toggle |
-| --- | --- | --- |
-| 1.6 mm FR-4 | 1.8 mm | 2.0 mm |
-| 2.0 mm aluminium | 1.4 mm | 1.6 mm |
+In front of its nut 1.4 mm of thread is left at a jack and 1.6 mm at a toggle.
 
 ## Solder the header before the jacks
 
@@ -125,5 +126,5 @@ The toggle body is 0.36 mm shorter than the jack body, so it does not touch the 
 | Stiffness: the board hangs on the jacks and toggles near its left edge. Its right edge is 9.9 mm and the header 6.9 mm from their column | Plug and unplug the power cable on a real board |
 | Height of the plugged cable and the side of its key | Measure the real cable |
 | Jack nut, washer, screw head and plug sizes, and the lever angle | Measure the real parts |
-| Panel material and thickness | Choose with the panel artwork |
+| Metal beside the screw slots (0.65 mm), print and tolerances of the panel | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
 | Accuracy, stability, crosstalk and supply current | Bench tests, see [verification](/docs/verification/) |

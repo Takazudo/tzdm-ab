@@ -10,11 +10,11 @@ One A/B switch for Intellijel 1U. Patch two signals into A and B, and the toggle
 
 | Item | Value |
 | --- | --- |
-| Panel | 30.00 × 39.65 mm, mechanical only, no artwork yet |
+| Panel | 30.00 × 39.65 mm, 2.0 mm black anodised aluminium, white print |
 | Board | 29.8 × 21.6 mm, 2 layers, 1.6 mm |
 | Depth behind the panel | 19.5 mm to the rim of the header, 28.7 mm to the top of the cable socket, 38.7 mm with a trial cable bend (41.9 mm worst case) |
 | Parts | 24: three jacks and the toggle on the front; the header and 19 surface-mount parts on the rear |
-| Fixing | Four Ø3.2 mm holes at X 7.50 and 22.74 mm |
+| Fixing | Two slots for M3, 5.7 × 3.2 mm: top right and bottom left |
 | Power | Eurorack 10-pin, ±12 V, shrouded header |
 
 ## Layout: toggle beside A, B below, OUT to the right
@@ -50,6 +50,12 @@ Positions are measured from the top left corner of the panel, seen from the fron
 | none | J3.TN | Switch contact of the output, deliberately open |
 
 [Parts list](/docs/project/tzdm-ab-1u/bom/)
+
+## Black panel with white print
+
+![Front panel of tzdm-ab-1u: white lines run round the parts and along the signal path on black metal](/img/tzdm-ab-1u/panel.svg)
+
+The panel follows the [style of all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/). Black nuts mark inputs, red nuts outputs. Lines and names are drawn from the part positions: after a change, run [`cad/build.py`](https://github.com/Takazudo/tzdm-ab/tree/main/hardware/tzdm-ab-1u). **No panel has been made.**
 
 ## 3D view
 
@@ -88,12 +94,10 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 
 | Thread left in front of the nut | Nominal, mm | Worst, mm |
 | --- | --- | --- |
-| Jack, 1.6 mm FR-4 panel | 1.80 | 1.39 |
 | Jack, 2.0 mm aluminium panel | 1.40 | 1.05 |
-| Toggle, 1.6 mm FR-4 panel | 1.98 | 1.07 |
 | Toggle, 2.0 mm aluminium panel | 1.58 | 0.73 |
 
-All 52 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-ab-1u/test/fit-report.md`.
+All 51 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-ab-1u/test/fit-report.md`.
 
 ## Before you build
 
