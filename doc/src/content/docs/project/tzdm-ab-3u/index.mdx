@@ -1,9 +1,121 @@
 ---
 title: "tzdm-ab-3u"
-description: "Eurorack 3U A/B switch: two independent switches. Schematic only so far."
+description: "Eurorack 3U, 3HP module with two independent A/B switches: size, layout, nets, power cable, checks and holds."
 sidebar_position: 4
 ---
 
-Switch 1 uses J1 (IN A), J2 (IN B), J3 (OUT) and SW1. Switch 2 uses J4, J5, J6 and SW2 in the same order. The two switches are independent.
+Two independent A/B switches for Eurorack 3U. Each has two inputs, a toggle and a buffered output. **Physical hold:** nothing is ordered, built or measured.
 
-**The schematic is complete; the board is not designed yet.** It has 38 parts. The [architecture](/docs/architecture/) page has the circuit and the net table.
+## It fits 3HP on a two-layer board
+
+| Item | Value |
+| --- | --- |
+| Panel | 14.90 × 128.50 mm (3HP), drawn 1.6 mm thick |
+| Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
+| Parts | 38: 6 jacks and 2 toggles on the front, the header and 29 surface-mount parts on the rear |
+| Depth behind the panel | 28.8 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Fixing | One M3 hole at the top and one at the bottom, Ø3.2 mm, 7.5 mm from the left edge |
+
+From top to bottom:
+
+| Function | Switch 1 | Switch 2 |
+| --- | --- | --- |
+| IN A | J1 | J4 |
+| Toggle: up is A, down is B | SW1 | SW2 |
+| IN B | J2 | J5 |
+| OUT | J3 | J6 |
+
+The [assembly drawing](https://github.com/Takazudo/tzdm-ab/blob/main/hardware/tzdm-ab-3u/cad/drawings/tzdm-ab-3u-assembly.svg) shows the front and the rear.
+
+Everything stands in one column near the left edge, and the panel strip on its right is free. The column fills the board height, so there is **no gap between the two switches**. The bare panel does not show which parts belong together; the later artwork must do that. The board names every jack and the lever direction on its rear side.
+
+## The two switches share only the supply and the amplifier package
+
+| Net | Switch 1 | Switch 2 |
+| --- | --- | --- |
+| IN A | J1.T, R1.1, R3.1 | J4.T, R9.1, R11.1 |
+| IN B | J2.T, R2.1, R4.1 | J5.T, R10.1, R12.1 |
+| Contact for A | R1.2, SW1.3 | R9.2, SW2.3 |
+| Contact for B | R2.2, SW1.1 | R10.2, SW2.1 |
+| Common contact | SW1.2, R5.1, R6.1 | SW2.2, R13.1, R14.1 |
+| Amplifier input | R6.2, D3.3, U1.3 | R14.2, D4.3, U1.5 |
+| OUT | J3.T, R7.2, R8.1 | J6.T, R15.2, R16.1 |
+| `GND` | Sleeves and switch contacts of J1 and J2, sleeve of J3 | Sleeves and switch contacts of J4 and J5, sleeve of J6 |
+| none | Switch contact of J3 | Switch contact of J6 |
+
+The op amp stands between the switches: switch 1 uses its upper pins and switch 2 its lower pins. Signal copper of the two switches is never closer than 3.0 mm, which is the distance between the two pin rows. The [architecture](/docs/architecture/) page explains the circuit.
+
+## Use a power cable whose key faces the jacks
+
+The header stands on the rear, on the right as seen from the front, beside IN B of switch 2. Pin 1 and the red stripe are at the **bottom**, marked `-12 V` and `RED STRIPE`.
+
+| Key of the cable socket | Space |
+| --- | --- |
+| Toward the jacks, on the pin 1 side: **recommended** | Socket and key stay inside the panel width, 0.18 mm from the edge |
+| Away from the jacks | The key stands 0.82 mm past the panel edge and reaches 0.48 mm behind the next panel |
+
+The header has no shroud: read [how to fit the cable](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off) first.
+
+## A shrouded header needs 4HP
+
+The header is soldered on the jack side, so its joints need free width beside the jack bodies.
+
+| Width | Room left, plain header | Room left, shrouded header |
+| --- | --- | --- |
+| 2HP | −4.64 mm | −6.67 mm |
+| **3HP, chosen** | +0.66 mm | −1.37 mm |
+| 4HP | +5.76 mm | +3.73 mm |
+
+[Doepfer's construction details](https://doepfer.de/a100_man/a100m_e.htm) have no 3HP row. The 14.90 mm width is a project choice on the 15.24 mm slot. The fixing holes use the first position of Doepfer's 5.08 mm grid, 7.5 mm from the left edge.
+
+## Digital checks pass
+
+| Check | Result |
+| --- | --- |
+| Design rules with schematic parity | 0 violations, 0 unconnected |
+| Copper traced without net names | Each of the 25 nets is one separate piece, and the open switch contacts are alone |
+| Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
+| Copper of A to copper of B between resistor and toggle | 2.08 mm or more, with ground poured between |
+| Sleeve pad to the next jack body | 0.285 mm, 0.035 mm left after tolerances |
+| Toggle body to the nearest jack body | 2.93 mm, 2.33 mm left after tolerances |
+| Header solder joints to the jack body beside them | 0.30 mm, 0.05 mm left after tolerances |
+| Toggle bushing in its Ø5.4 mm hole | 0.285 mm all round, 0.01 mm left after tolerances |
+| Board edge in the 15.24 mm slot | 0.37 mm, 0.07 mm left after tolerances |
+| Rear parts, terminals, socket and key | No collision, also with the same module next door |
+| Tallest rear part | 2.44 mm; the cable socket starts at 2.5 mm, and no part is under it |
+| 100 nF capacitors | 2.4 mm or less from the supply pins |
+| Lever, leaning up, to a plug in IN A | 5.2 mm with a Ø8 mm plug, 4.2 mm with Ø10 mm |
+| Lever, leaning down, to a plug in IN B | 6.6 mm with a Ø8 mm plug, 5.6 mm with Ø10 mm |
+| Plugs in the column | 5.68 mm apart with Ø8 mm, 3.68 mm with Ø10 mm |
+
+The lever values assume a swing of 15 degrees to each side. The checks also reject 42 deliberate faults, such as A joined to B, a cut amplifier input or a diode under the cable socket.
+
+Thread left in front of the nut:
+
+| Panel | Jack | Toggle |
+| --- | --- | --- |
+| 1.6 mm FR-4 | 1.8 mm | 2.0 mm |
+| 2.0 mm aluminium | 1.4 mm | 1.6 mm |
+
+## Solder the header before the jacks
+
+1. Fit the rear surface-mount parts.
+2. Fit the header on the rear and solder it from the front. The jack bodies cover the access later.
+3. Fit the jacks, the toggles and the panel, tighten the nuts, then solder from the rear.
+
+The toggle body is 0.36 mm shorter than the jack body, so it does not touch the panel and the board at the same time. Solder it only after its nut is tight; its pins still reach 1.3 mm past the board when it is pulled up to the panel.
+
+## Holds
+
+| Hold | Settled by |
+| --- | --- |
+| Lever direction, read from a small picture in the catalogue. A wrong reading exchanges A and B | Check one toggle with a meter |
+| Silver toggle contacts can become noisy at these microamp currents. The gold version 2MS1T1B1M2RES fits the same holes | Test weak signals, or buy the gold version |
+| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| 0.035 mm left between a sleeve pad and the next body, 0.05 mm beside the header, 0.01 mm around the toggle bushing | Measure real parts, then fit one board |
+| At the tolerance limits a toggle body can stand 0.04 mm higher than the jack bodies | Fit one panel |
+| Stiffness: the board hangs on the jacks and toggles near its left edge. Its right edge is 9.9 mm and the header 6.9 mm from their column | Plug and unplug the power cable on a real board |
+| Height of the plugged cable and the side of its key | Measure the real cable |
+| Jack nut, washer, screw head and plug sizes, and the lever angle | Measure the real parts |
+| Panel material and thickness | Choose with the panel artwork |
+| Accuracy, stability, crosstalk and supply current | Bench tests, see [verification](/docs/verification/) |
