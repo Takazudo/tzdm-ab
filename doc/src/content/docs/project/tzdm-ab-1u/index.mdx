@@ -53,7 +53,7 @@ Positions are measured from the top left corner of the panel, seen from the fron
 
 The shroud stops a plug from sitting one row off. The rear is marked `-12 V RED STRIPE` at the bottom, `+12V` beside pins 9 and 10, and `1` at pin 1. **Check the key slot of the bought header against pin 1 before you solder it:** its drawing does not prove which side the slot is on. The diodes block reversed supplies.
 
-The shroud ends 0.05 mm inside the panel edge. With all tolerances and the jacks pushed fully to the right it still stays 0.03 mm inside this module's slot.
+The shroud ends 0.05 mm inside the panel edge, 0.53 mm before the next module's space. If every tolerance adds up and the jacks and the panel all sit fully to the right, it reaches 0.07 mm into that space. This is accepted as a hold: centre the parts before you tighten them.
 
 ## 5HP is too narrow for the shrouded header
 
@@ -70,12 +70,13 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 | Header solder pad to the body of the OUT jack, front | 0.28 | 0.13 |
 | Jack or toggle body to board edge | 0.275 | 0.025 |
 | Board to rail lip, jacks centred | 0.45 | 0.25 |
+| Shroud to the next module's space, everything pushed sideways | 0.53 | −0.07 |
 | Toggle nut to the panel edge | 0.00 | −0.20 |
 | Lever tip to a Ø8 mm plug, lever up | 5.8 | – |
 | Lever tip to a Ø8 mm plug, lever down | 4.3 | – |
 | Lever tip to a Ø10 mm plug, lever down | 3.3 | – |
-| Plug to plug, Ø8 mm | 2.98 | 2.38 |
-| Plug to plug, Ø10 mm | 0.98 | 0.38 |
+| Plug to plug, Ø8 mm | 2.925 | 2.325 |
+| Plug to plug, Ø10 mm | 0.925 | 0.325 |
 
 | Thread left in front of the nut | Nominal, mm | Worst, mm |
 | --- | --- | --- |
@@ -92,6 +93,7 @@ All 52 limited fit checks also reject a deliberately faulty design. The full tab
 - **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
 - **Toggle contacts are silver.** They carry only microamps here, and tarnish can make them noisy. The gold version 2MS1T1B1M2RES has the same body and is the better choice if you can buy it.
 - **Trial sizes:** jack nut and washer, plug, screw head, lever swing and cable bend have no supplier source.
+- **Centre the jacks and the panel** before you tighten the nuts and the rack screws. Pushed fully to the right, the header shroud can reach 0.07 mm into the next module's space.
 - **Turn the toggle nut** so that a flat faces the panel edge. A corner can otherwise reach 0.2 mm past it.
 - **Solder order:** rear surface-mount parts, then the header from the front, then the jacks and the toggle in the tightened panel. The jack bodies cover the way to the header joints.
 - **Do not patch a supply voltage into the output.** A hard external ±12 V can overload the 1 kΩ output resistor. A short to ground is safe.

@@ -60,7 +60,7 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Shroud to jack or toggle pad copper, rear | 0.705 | 0.630 | 0.20 |
 | Shroud inside the panel side edge, jacks centred | 0.050 | -0.125 | -0.24 |
 | Shroud inside the board edge, top and bottom | 0.650 | 0.400 | 0.00 |
-| Shroud to the next module's space, jacks pushed fully sideways | 0.530 | 0.030 | 0.00 |
+| Shroud to the next module's space, jacks and panel pushed fully sideways | 0.530 | -0.070 | -0.10 |
 | Shroud to rail lip, jacks pushed fully up or down | 1.100 | 0.425 | 0.00 |
 | Cable socket inside the outline of the shroud | 1.450 | 1.225 | 0.50 |
 | Rear part courtyard to jack or toggle terminal hole (the courtyard already adds 0.25 around the part) | 0.425 | 0.425 | 0.10 |

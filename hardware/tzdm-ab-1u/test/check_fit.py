@@ -25,6 +25,18 @@ import spec  # noqa: E402
 from core import child, children, parse  # noqa: E402
 
 REPORT = HERE / 'fit-report.md'
+PAGE = HERE.parents[2] / f'doc/src/content/docs/project/{L.VARIANT}/index.mdx'
+# Row label in the clearance and thread tables of the docs page: check it quotes.
+PAGE_ROWS = {
+    'Toggle body to the body of jack A': 'body to body', 'Jack pad to another jack body': 'jack pad to body',
+    'Header solder pad to the body of the OUT jack, front': 'header copper to body', 'Jack or toggle body to board edge': 'body to board top',
+    "Shroud to the next module's space, everything pushed sideways": 'shroud to neighbour',
+    'Board to rail lip, jacks centred': 'board to rail', 'Toggle nut to the panel edge': 'nut to face',
+    'Lever tip to a Ø8 mm plug, lever up': 'lever up to plug', 'Lever tip to a Ø8 mm plug, lever down': 'lever down to plug',
+    'Lever tip to a Ø10 mm plug, lever down': 'lever down to wide plug', 'Plug to plug, Ø8 mm': 'plugs', 'Plug to plug, Ø10 mm': 'wide plugs',
+    'Jack, 1.6 mm FR-4 panel': 'thread 1.6 mm FR-4', 'Jack, 2.0 mm aluminium panel': 'thread 2.0 mm aluminium',
+    'Toggle, 1.6 mm FR-4 panel': 'toggle thread 1.6 mm FR-4', 'Toggle, 2.0 mm aluminium panel': 'toggle thread 2.0 mm aluminium',
+}
 ORIGIN = 100.0          # board_tools.ORIGIN
 EPS = 1e-4
 JACK, TOGGLE, SHROUD = G.P['jack'], G.P['toggle'], G.P['shrouded']
@@ -47,6 +59,7 @@ SHROUD_W_TOL, SHROUD_L_TOL, SHROUD_H_TOL = 0.075, 0.15, 0.15    # XUNPU drawing,
 SOCKET_TOL = 0.15       # Wurth drawing, on length and width
 MATED_TOL = 0.9         # model_geometry CABLE
 RAIL_TO_NEIGHBOUR = L.SLOT_W - L.PANEL_W  # the next module's panel starts one slot width from our left edge
+SLOT_OVERLAP = 0.10     # accepted hold: moving the header left would take the same amount from its solder pads beside the OUT jack
 HALF_GAP = RAIL_TO_NEIGHBOUR / 2  # a part may pass the panel edge by our half of the gap between two modules
 SUPPLY_PINS = {'C3': ('1', '8'), 'C4': ('2', '4')}  # capacitor: (its rail pad, the op amp supply pin)
 AT_JACK = {('R1', '1'): 'J1', ('R3', '1'): 'J1', ('R2', '1'): 'J2', ('R4', '1'): 'J2'}  # input resistor pad: its jack
@@ -193,7 +206,7 @@ def evaluate(d: dict) -> list[tuple]:
     add('shroud to face', 'Shroud inside the panel side edge, jacks centred', side, SHROUD_W_TOL + EDGE_TOL, -HALF_GAP)
     add('shroud to board top', 'Shroud inside the board edge, top and bottom', top, SHROUD_L_TOL + EDGE_TOL, 0)
     neighbour = d['panel'][2] + RAIL_TO_NEIGHBOUR
-    add('shroud to neighbour', "Shroud to the next module's space, jacks pushed fully sideways", neighbour - shroud[3], SHROUD_W_TOL + SHIFT, 0)
+    add('shroud to neighbour', "Shroud to the next module's space, jacks and panel pushed fully sideways", neighbour - shroud[3], SHROUD_W_TOL + FIX_PLAY + SHIFT, -SLOT_OVERLAP)
     add('shroud to rail', 'Shroud to rail lip, jacks pushed fully up or down', edge_gap(shroud, rails)[1], SHROUD_L_TOL + FIX_PLAY + SHIFT, 0)
     socket = named('P1', 'idc-socket')[0]
     add('socket in shroud', 'Cable socket inside the outline of the shroud', min(edge_gap(socket['shape'], shroud[1:])), SOCKET_TOL + SHROUD_W_TOL, 0.5)
@@ -257,6 +270,20 @@ def report(d: dict, rows) -> str:
              f'{NUT_TOL}, cable socket {SOCKET_TOL}, shroud {SHROUD_W_TOL} and {SHROUD_L_TOL} per edge (drawing), mated height {MATED_TOL}, cable bend 2.0 (trial). The lever swing of '
              f'{LEVER_ANGLE:g} degrees to each side, a reach of {LEVER_REACH}, and the jack nut, jack washer, screw head, plug and bore values are project trials without a supplier source.', '']
     return '\n'.join(lines)
+
+
+def page_errors(text: str, rows) -> list[str]:
+    """Clearance and thread values on the docs page that differ from the computed ones at the precision they are printed with."""
+    table = {c[0].strip(): [v.strip().replace('−', '-') for v in c[1:3]] for c in (line.strip('|').split('|') for line in text.splitlines() if line.startswith('|'))}
+    value, out = {r[0]: r[2:4] for r in rows}, []
+    for label, key in PAGE_ROWS.items():
+        for shown, real in zip(table.get(label, ['missing'] * 2), value[key]):
+            if shown == '–':        # no worst case is given
+                continue
+            digits = len(shown.partition('.')[2])
+            if not shown.lstrip('-').replace('.', '').isdigit() or abs(float(shown) - real) > 0.5 * 10 ** -digits + EPS:
+                out.append(f'{label}: the page says {shown}, the check gives {real:.3f}')
+    return out
 
 
 def change(d, **kw):
@@ -337,6 +364,14 @@ def main() -> int:
     if not REPORT.exists() or REPORT.read_text() != text:
         print('FAIL test/fit-report.md is stale; run check_fit.py --write')
         return 1
+    page = PAGE.read_text()
+    if wrong := page_errors(page, rows):
+        print('\n'.join(f'FAIL docs page, {w}' for w in wrong))
+        return 1
+    if not page_errors(page.replace('| 4.3 |', '| 4.4 |'), rows):
+        print('FAIL the docs page check accepts a wrong value')
+        return 1
+    print(f'PASS docs page: {len(PAGE_ROWS)} quoted rows match, and a wrong value is rejected')
     limited = {r[0] for r in rows if r[4] is not None}
     print(f'PASS fit: {len(limited)} checks, report current')
     seen = set()
