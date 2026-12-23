@@ -10,7 +10,7 @@
         "lcsc": "C139363",
         "manufacturer": "Texas Instruments",
         "mpn": "OPA2197IDR",
-        "variant": "LCSC product page C139363 names OPA2197IDR, Texas Instruments, SOIC-8. JLCPCB lists it as Extended; its part page showed stockCount 911 and overseasStockCount 215 on 2026-12-23, a dated observation, not an allocation."
+        "variant": "LCSC product page C139363 names OPA2197IDR, Texas Instruments, SOIC-8. JLCPCB lists it as Extended; its part page showed overseasStockCount 215 on 2026-12-23, a dated observation, not an allocation."
       },
       "unit": "NONE",
       "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
