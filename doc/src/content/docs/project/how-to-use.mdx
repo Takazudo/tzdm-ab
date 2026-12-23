@@ -1,0 +1,55 @@
+---
+title: "How to use it"
+description: "Patching, what not to connect to an output, the power cable, assembly order and the first power-up."
+sidebar_position: 2
+---
+
+## Patch two sources, select one with the lever
+
+- **Audio, control voltage, pitch CV, gates and clocks** all work. The range is ±10 V.
+- **Leave one input empty to get a mute switch.** An empty input is connected to ground, so OUT goes to 0 V.
+- **Expect a click on audio.** The lever cuts one signal and connects the other. Between the two contacts OUT is 0 V for a moment.
+- **A gate that is high when you select it makes a rising edge at OUT.** The same happens with clocks, so an extra step is possible.
+
+## Never connect an external source to an output
+
+The module is protected against a short to ground, not against a hard external voltage. A supply rail of +12 V or −12 V on an output can put about 0.55 W into a 0.25 W resistor.
+
+Two outputs joined by a stackable cable drive each other. The current stays below about 11 mA, but the voltage is then wrong. Use a mixer to combine signals.
+
+## Fit the power cable with the power off
+
+- The red stripe goes to the **−12 V** side: pins 1 and 2.
+- **1U:** the header has a shroud with a key slot. A keyed socket fits in one way only, and it cannot be shifted by a row. Still check the red stripe: the side of the slot has not been confirmed on a real header.
+- **3U:** the header has no shroud. A cable shifted by one row is not blocked and shorts a rail of the case to ground. Check that no pin stands outside the socket before you switch on.
+- A fully reversed cable is blocked by a diode in each rail on both variants.
+
+## Solder the header before the jacks and the toggle
+
+Nobody has built a board yet, and the [holds](/docs/project/next-actions/#holds-before-any-prototype-order) come first.
+
+1. Solder the surface-mount parts on the rear.
+2. Put the header on the rear and solder it from the front.
+3. Put every jack and toggle into the board from the front. Do not solder.
+4. Lower the panel over the threads and fit the washers and nuts finger tight. Centre the parts in the panel holes.
+5. Check that the jacks sit flat on the board and on the panel. The toggle body is 0.36 mm shorter than a jack, so it does not touch the panel. Then tighten the nuts.
+6. Solder the jacks and the toggle from the rear. Tightening the nuts after soldering would strain the joints.
+
+## Test a new board outside the case first
+
+Use a bench supply with a current limit. Stop at the first step that fails.
+
+| Step | Do | Expect |
+| --- | --- | --- |
+| 1. Shorts, no power | Measure P1 pins 1 and 9 to ground, and VCC to VEE at the two 10 µF capacitors | No short |
+| 2. Lever, no power | Measure from the tip of IN A and IN B to the middle toggle pin | About 470 Ω to IN A with the lever up, and to IN B with the lever down |
+| 3. Rails | Set ±12 V, limit 50 mA. Measure VCC and VEE at the 10 µF capacitors | At least 11.4 V each way |
+| 4. Current | Read both rails with nothing patched | 3 mA or less |
+| 5. Offset | Leave both inputs open and measure OUT | Within about 0.2 mV of 0 V |
+| 6. Gain | Feed +5 V and −5 V into the selected input. Compare it with OUT at the jacks | Within 0.5 mV |
+| 7. Other input | Feed 10 V into the input that is not selected | OUT does not move |
+| 8. Short | Short OUT to ground with 5 V at the input, then remove the short | OUT returns to 5 V |
+| 9. Stability | Watch OUT on an oscilloscope with a long cable attached | No oscillation |
+| 10. Weak signals | Repeat step 6 with 10 mV, and move the lever 20 times | The same level each time |
+
+Steps 5 and 6 need a meter that resolves 0.1 mV. Step 10 tests the silver contacts at a very low current.

@@ -1,0 +1,59 @@
+---
+title: "Verification"
+description: "Which digital checks exist, what they prove, and the physical checks that have not been run."
+sidebar_position: 1
+---
+
+All results are checks on committed files and a simulation. There are no bench measurements and no fit results.
+
+## The simulated switch meets all eight limits
+
+`python3 hardware/shared/sim/run.py` simulates the 1U circuit, including the power entry, with ngspice 42:
+
+| Check | Limit | Result |
+| --- | --- | --- |
+| DC error, selected IN jack to OUT jack, both lever positions, ±5 V, 100 k load, 11.4 to 12.6 V rails | 0.5 mV or less, offset limit included, the opposite voltage at the other input | 0.364 mV |
+| Range, ±10 V into 100 k at 11.4 V rails | no clipping (error 1 mV or less) | 0.508 mV |
+| Loop phase margin, 0 to 10 nF | 45 degrees or more | 64.4 degrees |
+| Response at 20 kHz with 1 nF | within 0.5 dB | +0.433 dB |
+| Unselected input at OUT, 20 kHz, 1 k sources | −60 dB or less | −65.2 dB |
+| Lever moved with +10 V at A and −10 V at B: both contacts open for 5 ms, then both closed for 1 ms | output within the rails and settled to 1 mV on the new input | peak 10.26 V, final error 0.508 mV |
+| OUT shorted to GND, ±10 V input | 1 k below 0.25 W | 0.138 W |
+| ±12 V into either IN with the module off | clamp 160 mA; op amp input 10 mA or less | clamp 2.04 mA; source 2.05 mA in total |
+
+While both contacts are closed, 6.8 mA flows with 1 kΩ sources. With sources that have no resistance it is 21 mA, or 0.21 W in each 470 Ω resistor for that millisecond. The continuous rating is 0.1 W.
+
+What the numbers do not cover:
+
+- **The −65 dB rests on an assumed 3 pF across the open contact.** The catalogue gives no value, and coupling on the board is not included.
+- The catalogue does not say whether the contacts can touch at the same time. The run assumes the worse case.
+- The amplifier model is typical except for the offset, which is set to its limit. All runs are at 27 °C, and noise is not simulated.
+- The diodes are fits to their data sheets, not vendor models.
+- The amplifier model has no unpowered state. With the module off, the current through the input resistors is the upper bound for its inputs.
+- At ±10 V input a direct operating point search can find a second solution of the model that a real start does not reach. The runs therefore ramp the supplies and the inputs. A start with 10 V already at the input also settles correctly.
+
+TI does not allow its model to be redistributed. The script downloads it and checks its hash, and `--check` confirms offline that the recorded results belong to the current circuit.
+
+## Both schematics pass their checks
+
+`bash verification/kicad.sh` runs with KiCad 10.0.9:
+
+| Check | What it proves |
+| --- | --- |
+| Library and schematic regeneration | Committed files match their generators exactly |
+| Electrical rules | No finding on either schematic |
+| Netlist | Every signal path is traced from jack to jack by data sheet pin numbers, including both toggle contacts, feedback, clamp, supply polarity and fuses. The two switches of the 3U share no net except ground and the supplies |
+| Board tools | Trial boards: parity, stable output, parts on the right side, conflicts reported |
+
+Deliberately broken copies, such as exchanged toggle contacts, swapped supply pins, a reversed diode, feedback from the wrong side of a resistor or joined switches, must be rejected.
+
+`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+
+## Physical checks: NOT RUN
+
+| Check | Reason |
+| --- | --- |
+| Accuracy, stability with cables, crosstalk, noise, supply current | No board exists |
+| Lever direction and contact behaviour at low currents | No toggle checked yet |
+| Jack terminal fit in the held drills | No jack measured yet; use the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Board, panel and power cable fit | No board exists |

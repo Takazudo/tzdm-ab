@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "facts": [
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-contact",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-official",
+      "class": "PROJECT_STATE",
+      "value": "No manufacturer-hosted pin or contact diagram was retrieved. The catalogue copy gives the function used here; see fact-toggle-2ms1t1b1m2qes-5-switch-function.",
+      "unit": "NONE",
+      "conditions": "Exact part.",
+      "locator": "Download Center section: Official 2M Series download endpoint; retained mirror pages 24–29 are available but are third-party hosted.",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-manufacturer",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-official",
+      "class": "PROJECT_STATE",
+      "value": "Dailywell",
+      "unit": "NONE",
+      "conditions": "Manufacturer identity for this exact part.",
+      "locator": "Official Download Center section: the manufacturer PDF bytes were not retrieved.",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-operating-temperature",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-mirror",
+      "class": "RECOMMENDED_OPERATION",
+      "value": {
+        "minimum": -40,
+        "maximum": 85
+      },
+      "unit": "degC",
+      "conditions": "Printed for the 2M series under SPECIFICATIONS as \"OPERATING TEMPERATURE: -40°C to 85°C.\"; no further condition is printed. The copy is retained from a third-party host (MANUFACTURER_MIRROR), not the maker's own byte stream, and the maker-hosted 2M Series file is SOURCE UNAVAILABLE, so the line is not promoted to primary-source confirmation. Says what the maker prints, not what the part reaches.",
+      "locator": "Section SPECIFICATIONS, row OPERATING TEMPERATURE, physical page 0, printed p.24",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-lcsc-identity",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": {
+        "lcsc": "C908280",
+        "manufacturer": "Dailywell",
+        "mpn": "2MS1T1B1M2QES-5",
+        "variant": "listed model 2MS1T1B1M2QES-5, brand Dailywell, package Plugin; JLCPCB library Extended; stock 310 on 2026-12-23 is a dated observation, not an allocation."
+      },
+      "unit": "NONE",
+      "conditions": "Distributor identity only; not stock allocation or assembly acceptance.",
+      "locator": "Section: public parts search row of C908280",
+      "provenance": "DISTRIBUTOR-IDENTITY",
+      "verdict": "CONFIRMED - distributor identity only",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-application",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-project",
+      "class": "PROJECT_STATE",
+      "value": "Selects IN A or IN B. Placed at 1U: SW1; 3U: SW1, SW2. A is on terminal 3 and B on terminal 1.",
+      "unit": "NONE",
+      "conditions": "Design choice. Mounted with terminal 1 at the top, so that lever up selects A.",
+      "locator": "Section SHEETS, switch, toggle row",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NOT APPLICABLE",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-procurement",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-jlcpcb",
+      "class": "PROJECT_STATE",
+      "value": "C908280: one on the 1U board, two on the 3U board. No parts are ordered or allocated.",
+      "unit": "NONE",
+      "conditions": "Stock is an observation, not an allocation or order. Read the listing again before an order.",
+      "locator": "Section: procurement of this line; no allocation record exists",
+      "provenance": "UNVERIFIED",
+      "verdict": "UNSOURCED",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-mechanical-fit",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-project",
+      "class": "PROJECT_STATE",
+      "value": "Land pattern, solder joint, placement and board fit are not physically checked.",
+      "unit": "NONE",
+      "conditions": "Applies to tzdm-ab-1u and tzdm-ab-3u. No assembled board exists.",
+      "locator": "Section: no assembled board exists",
+      "provenance": "PROJECT-CHOICE",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-switch-function",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-mirror",
+      "class": "PROJECT_STATE",
+      "value": "2MS1 is ON-NONE-ON. Terminal 2 is the common contact. In POS. 1 terminals 2 and 3 are connected, in POS. 3 terminals 2 and 1. The small picture shows terminals 2 and 3 closed with the lever leaning to the terminal 1 side.",
+      "unit": "NONE",
+      "conditions": "Third-party copy of the catalogue. The lever direction is read from a small picture: check one switch with a meter. A wrong reading only exchanges A and B.",
+      "locator": "Section SWITCH FUNCTION, table row 2MS1, physical page 1, printed p.25",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-contact-ratings",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-mirror",
+      "class": "GUARANTEED_ELECTRICAL",
+      "value": {
+        "contact_material": "Q: silver",
+        "rating": "3 A at 120 VAC or 28 VDC, resistive",
+        "resistance_mohm_max": 20,
+        "resistance_condition": "initial, 2-4 VDC, 100 mA",
+        "insulation_Mohm_min": 1000
+      },
+      "unit": "mOhm / MOhm",
+      "conditions": "The catalogue gives no minimum current, no contact capacitance and does not say whether the contacts can overlap. This circuit switches microamps, so the silver contacts need a low-level test. 2MS1T1B1M2RES is the gold version for the same land; its contacts are rated for 0.4 VA at 20 V at most, which is the largest voltage between two inputs at +10 V and -10 V.",
+      "locator": "Section SPECIFICATIONS rows CONTACT RESISTANCE and INSULATION RESISTANCE, printed p.24; contact material table, printed p.29",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-body",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-dw2",
+      "class": "PROJECT_STATE",
+      "value": {
+        "body_mm": "8.13 x 5.08",
+        "depth_mm": 8.64,
+        "bushing": "10-48 UNS-2A, 4.83 dia, 5.59 long",
+        "lever_above_bushing_mm": 9.4,
+        "terminals_below_mm": 3.3,
+        "terminal_pitch_mm": 2.54
+      },
+      "unit": "mm",
+      "conditions": "Copies on third-party hosts. The drawing is that of the ON-OFF-ON part with the same T1, B1 and M2 options.",
+      "locator": "Section PC MOUNTING and body view figures, physical page 0 of drawing DW2",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    },
+    {
+      "fact_id": "fact-toggle-2ms1t1b1m2qes-5-panel-hardware",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "source_id": "src-toggle-2ms1t1b1m2qes-5-mirror",
+      "class": "PROJECT_STATE",
+      "value": {
+        "nut": "10-48, 7.00 across flats, 8.00 across corners, 1.19 thick",
+        "lock_washer": "7.87 dia, 0.46 thick"
+      },
+      "unit": "mm",
+      "conditions": "Third-party copy of the catalogue; the supplied hardware is not measured.",
+      "locator": "Section PANEL HARDWARE, 10-48 NUT and LOCKWASHER figures, printed p.29",
+      "provenance": "UNVERIFIED",
+      "verdict": "NEEDS BENCH",
+      "depends_on": [],
+      "expression": ""
+    }
+  ]
+}

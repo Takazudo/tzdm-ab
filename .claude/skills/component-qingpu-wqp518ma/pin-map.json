@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-wqp518ma",
+      "record_id": "rec-wqp518ma",
+      "symbol": "WQP518MA",
+      "footprint": "Jack_3.5mm_QingPu_WQP518MA",
+      "pins": [
+        {
+          "symbol_pin": "T",
+          "name": "Tip",
+          "footprint_pad": "T",
+          "function": "tip contact (drawing pin 3)",
+          "net": "1U J1: /S1/A_TIP, J2: /S1/B_TIP, J3: /S1/OUT; 3U J1: /S1/A_TIP, J2: /S1/B_TIP, J3: /S1/OUT, J4: /S2/A_TIP, J5: /S2/B_TIP, J6: /S2/OUT"
+        },
+        {
+          "symbol_pin": "S",
+          "name": "Sleeve",
+          "footprint_pad": "S",
+          "function": "sleeve/bushing terminal (drawing pin 1)",
+          "net": "1U J1/J2/J3: GND; 3U J1/J2/J3/J4/J5/J6: GND"
+        },
+        {
+          "symbol_pin": "TN",
+          "name": "Tip-normal",
+          "footprint_pad": "TN",
+          "function": "tip normalling switch (drawing pin 2), grounds the empty IN jacks",
+          "net": "1U J1/J2: GND, J3: no connect; 3U J1/J2/J4/J5: GND, J3/J6: no connect"
+        }
+      ],
+      "reviewed_by": "Checked by hardware/shared/gen/verify.py against kicad-cli netlist exports; drawing-to-pad mapping not independently reviewed"
+    }
+  ]
+}

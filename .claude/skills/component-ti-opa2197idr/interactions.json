@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-opa2197idr-rails",
+      "record_ids": [
+        "rec-opa2197idr"
+      ],
+      "fact_ids": [
+        "fact-opa2197idr-supply-recommended",
+        "fact-opa2197idr-rail-span",
+        "fact-opa2197idr-quiescent-power"
+      ],
+      "conditions": "V+ pin 8 on VCC and V- pin 4 on VEE, each after a Schottky diode and a resettable fuse; the span stays below the 36 V recommended maximum.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-opa2197idr-output-loop",
+      "record_ids": [
+        "rec-opa2197idr"
+      ],
+      "fact_ids": [
+        "fact-opa2197idr-offset-voltage",
+        "fact-opa2197idr-bias-current",
+        "fact-opa2197idr-output-swing"
+      ],
+      "conditions": "Each driver has 1 kOhm to its jack, 10 kOhm feedback from the jack tip and 1 nF from its output to its inverting input. hardware/shared/sim/results.json records phase margin, direct-current error and range with the TI model. No board is measured.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-opa2197idr-input-current",
+      "record_ids": [
+        "rec-opa2197idr"
+      ],
+      "fact_ids": [
+        "fact-opa2197idr-input-absolute"
+      ],
+      "conditions": "470 Ohm and 4.7 kOhm in series limit the current from a selected IN jack to about 2.3 mA at 12 V, shared with the BAV199 clamp. The 10 kOhm feedback resistor limits the current from an OUT jack to about 1.2 mA.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}
