@@ -7,8 +7,8 @@
     "rec-bav199-7-f",
     "rec-ss14-e3-61t",
     "rec-littelfuse-1206l016wr",
-    "rec-idc2-54-01-05pzs",
     "rec-pz254v-12-10p",
+    "rec-idc2-54-01-05pzs",
     "rec-rc0603fr-07470rl",
     "rec-rc0603fr-071ml",
     "rec-rc0603fr-0710ml",
@@ -159,14 +159,14 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-idc2-54-01-05pzs",
-      "sourceId": "src-idc2-54-01-05pzs-drawing",
-      "documentKind": "datasheet"
-    },
-    {
       "recordId": "rec-pz254v-12-10p",
       "sourceId": "src-pz254v-12-10p-xfcn-drawing",
       "documentKind": "drawing"
+    },
+    {
+      "recordId": "rec-idc2-54-01-05pzs",
+      "sourceId": "src-idc2-54-01-05pzs-drawing",
+      "documentKind": "datasheet"
     },
     {
       "recordId": "rec-rc0603fr-07470rl",

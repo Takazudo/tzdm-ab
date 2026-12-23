@@ -220,25 +220,6 @@
       ]
     },
     {
-      "line_id": "line-idc2-54-01-05pzs",
-      "mpn": "IDC2.54-01-05PZS",
-      "manufacturer": "XUNPU",
-      "lcsc": "C7501626",
-      "package": "2x5 shrouded header, 2.54 mm (THT)",
-      "dnp": false,
-      "owner_skill": "component-xunpu-idc2-54-01-05pzs",
-      "identity_state": "UNRESOLVED",
-      "source_state": "SOURCE UNAVAILABLE",
-      "function": "shrouded Eurorack 10-pin power header",
-      "placements": [
-        {
-          "board": "tzdm-ab-1u",
-          "refdes": "P1",
-          "dnp": false
-        }
-      ]
-    },
-    {
       "line_id": "line-pz254v-12-10p",
       "mpn": "PZ254V-12-10P",
       "manufacturer": "XFCN",
@@ -252,6 +233,25 @@
       "placements": [
         {
           "board": "tzdm-ab-3u",
+          "refdes": "P1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-idc2-54-01-05pzs",
+      "mpn": "IDC2.54-01-05PZS",
+      "manufacturer": "XUNPU",
+      "lcsc": "C7501626",
+      "package": "2x5 shrouded header, 2.54 mm (THT)",
+      "dnp": false,
+      "owner_skill": "component-xunpu-idc2-54-01-05pzs",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "shrouded Eurorack 10-pin power header",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
           "refdes": "P1",
           "dnp": false
         }
