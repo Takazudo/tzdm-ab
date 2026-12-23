@@ -6,17 +6,20 @@ sidebar_position: 1
 
 Takazudo Modular (tzdm) A/B switch. A toggle selects IN A or IN B, and an amplifier drives OUT. It works for audio, control voltage, pitch CV, gates and clocks.
 
-The circuit and its simulation are done. The boards are not designed yet. **Physical hold:** nothing is ordered, built or measured.
+The digital design of both variants is complete. **Physical hold:** nothing is ordered, built or measured.
 
 ## Two variants, one circuit
 
 | | [tzdm-ab-1u](/docs/project/tzdm-ab-1u/) | [tzdm-ab-3u](/docs/project/tzdm-ab-3u/) |
 | --- | --- | --- |
-| Format and planned width | Intellijel 1U, 6HP | Eurorack 3U, 3HP |
+| Format and width | Intellijel 1U, 6HP | Eurorack 3U, 3HP |
 | Switches | One: IN A J1, IN B J2, OUT J3 | Two independent ones: J1 to J3 and J4 to J6 |
+| Panel | 30.00 × 39.65 mm | 14.90 × 128.50 mm |
+| Board | 29.8 × 21.6 mm, 2 layers | 14.5 × 109.8 mm, 2 layers |
+| Depth behind the panel, with a power cable | About 39 mm | About 39 mm |
 | Power header, ±12 V | 10-pin, shrouded | 10-pin, without a shroud |
 | Current per rail, no load, maximum | 3 mA | 3 mA |
-| Parts | 24 | 38 |
+| Parts | [24](/docs/project/tzdm-ab-1u/bom/) | [38](/docs/project/tzdm-ab-3u/bom/) |
 
 ## The toggle selects, the amplifier drives
 
@@ -24,5 +27,14 @@ The circuit and its simulation are done. The boards are not designed yet. **Phys
 - **OUT has the level of the selected input** within 0.5 mV (simulated, ±5 V), also with several modules on the output.
 - **An empty input is 0 V.** Select an input without a cable to mute OUT.
 - **The two switches of the 3U share nothing but the supply and the amplifier package.** One lever never moves the other output.
+
+## The power header sets both widths
+
+The header is soldered on the jack side, so it needs a free strip beside the jack and toggle bodies.
+
+- **1U at 6HP:** the shrouded header needs a board at least 26.3 mm wide, even with the parts touching. A 5HP board has 24.8 mm ([width study](https://github.com/Takazudo/tzdm-ab/blob/main/hardware/tzdm-ab-1u/cad/width-study.md)).
+- **3U at 3HP:** 2HP is 4.64 mm short, even for the header without a shroud. The shrouded one would need 4HP ([width study](https://github.com/Takazudo/tzdm-ab/blob/main/hardware/tzdm-ab-3u/cad/width-study.md)).
+
+Both results are calculated from drawings. They do not prove that real parts fit.
 
 Read [how to use it](/docs/project/how-to-use/) before you connect power, and [next actions](/docs/project/next-actions/) before you order.

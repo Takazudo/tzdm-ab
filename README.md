@@ -7,7 +7,7 @@ Manual A/B switch with buffered outputs for Takazudo Modular (tzdm), in two vari
 | [`tzdm-ab-1u`](hardware/tzdm-ab-1u/README.md) | Intellijel 1U, 6HP | One switch: IN A and IN B, a toggle, and OUT |
 | [`tzdm-ab-3u`](hardware/tzdm-ab-3u/README.md) | Eurorack 3U, 3HP | Two independent switches |
 
-The circuit and its simulation are done. The boards and panels are not designed yet. Nothing is ordered, built or measured.
+The digital design of both variants is complete. Nothing is ordered, built or measured.
 
 - [Documentation](doc/src/content/docs/project/index.mdx). The site is not live yet ([deployment](circuit/WORKFLOW.md#deployment))
 - [Shared hardware and tools](hardware/shared/README.md)

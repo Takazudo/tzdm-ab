@@ -2,5 +2,26 @@
   "schema_version": 1,
   "site": "https://tzdm-ab.zudolab.dev",
   "three": "0.180.0",
-  "variants": []
+  "variants": [
+    {
+      "id": "tzdm-ab-1u",
+      "sha256": "83f203e2a82ef0dea5c185788ab14d7c822faaa09e6a6bb3c0485a4007200c87",
+      "bytes": 1182876,
+      "sources": {
+        "hardware/tzdm-ab-1u/cad/tzdm-ab-1u.kicad_pcb": "918a2549f700258c6d9275f58e93f22d618741a430098593bd52a0d3ed48ccd6",
+        "hardware/tzdm-ab-1u/cad/tzdm-ab-1u-panel.kicad_pcb": "44cdf09d1d9c7ff6929a33a7a740c54175b909d6b533bef3a17424d6e4f089df",
+        "hardware/shared/gen/model_geometry.py": "86c77c73a29d778c8f539afaed0d6c91e99944860888b9a9059e4504b8b38a91"
+      }
+    },
+    {
+      "id": "tzdm-ab-3u",
+      "sha256": "f9b46c84c80076bf66f736fa94a239a1544221ab7c833bd0cd5aaa634d2480e2",
+      "bytes": 1766660,
+      "sources": {
+        "hardware/tzdm-ab-3u/cad/tzdm-ab-3u.kicad_pcb": "a7e549e8e4c8719d14fd4324a55f3a31030d126451c658fd2f2a7f692f86fcb7",
+        "hardware/tzdm-ab-3u/cad/tzdm-ab-3u-panel.kicad_pcb": "b619387ebc569906cbc103da6871e5e3f2b431b964f1010e7722680b801e263e",
+        "hardware/shared/gen/model_geometry.py": "86c77c73a29d778c8f539afaed0d6c91e99944860888b9a9059e4504b8b38a91"
+      }
+    }
+  ]
 }
