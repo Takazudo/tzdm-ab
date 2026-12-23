@@ -1,0 +1,73 @@
+---
+title: "Architecture"
+description: "Circuit, nets, power entry and accuracy of the A/B switch."
+sidebar_position: 1
+---
+
+## The toggle is passive, the output is driven
+
+```mermaid
+flowchart LR
+  A((IN A)) --- MA["1 MΩ to GND"]
+  B((IN B)) --- MB["1 MΩ to GND"]
+  A --> RA["470 Ω"] --> SW{"Toggle"}
+  B --> RB["470 Ω"] --> SW
+  SW --> COM["COM"] --- MC["10 MΩ to GND"]
+  COM --> RS["4.7 kΩ"] --> BUF["BUF"]
+  CL["BAV199 to VCC and VEE"] --- BUF
+  BUF --> AMP["Amplifier"] --> RO["1 kΩ"] --> OUT((OUT))
+  OUT -. "10 kΩ feedback" .-> AMP
+```
+
+One board has one OPA2197IDR, a dual amplifier. The 3U uses one half for each switch. On the 1U the second half is parked on ground.
+
+- **Each 1 MΩ input load sits at its jack,** so an input that is not selected has a defined load too.
+- **The 470 Ω resistors limit the current** if both contacts touch for a moment. Two stiff sources at +10 V and −10 V would then drive 21 mA through them.
+- **The 10 MΩ holds the common contact at 0 V** while the lever moves. It sits before the 4.7 kΩ and causes the largest part of the level error: 470 Ω against 10 MΩ is 0.0047 %, or 0.235 mV at 5 V.
+- **The 4.7 kΩ resistor and the BAV199 diodes protect the amplifier input,** also while the module is off.
+- **The feedback comes from the output jack,** so the 1 kΩ protection resistor causes no level error. A 1 nF C0G capacitor from the amplifier output to its inverting input keeps the loop stable with a cable attached.
+- **An empty input jack grounds its tip.** The switch contact of OUT is not used.
+
+## Nets
+
+The switch sheet is used once on the 1U and twice on the 3U.
+
+| Net | Switch 1, both variants | Switch 2, 3U only | Note |
+| --- | --- | --- | --- |
+| `A_TIP` | J1.T, R1.1, R3.1 | J4.T, R9.1, R11.1 | IN A with its 1 MΩ |
+| `B_TIP` | J2.T, R2.1, R4.1 | J5.T, R10.1, R12.1 | IN B with its 1 MΩ |
+| `A_SEL` | R1.2, SW1.3 | R9.2, SW2.3 | Contact for A |
+| `B_SEL` | R2.2, SW1.1 | R10.2, SW2.1 | Contact for B |
+| `COM` | SW1.2, R5.1, R6.1 | SW2.2, R13.1, R14.1 | Common contact |
+| `BUF1`, `BUF2` | R6.2, D3.3, U1.3 | R14.2, D4.3, U1.5 | Amplifier input |
+| `DRV1`, `DRV2` | U1.1, C5.1, R7.1 | U1.7, C6.1, R15.1 | Amplifier output, before the 1 kΩ |
+| `FB1`, `FB2` | U1.2, C5.2, R8.2 | U1.6, C6.2, R16.2 | Inverting input |
+| `OUT` | J3.T, R7.2, R8.1 | J6.T, R15.2, R16.1 | After the 1 kΩ; feedback starts here |
+
+`GND` also takes the sleeves, the switch contacts of the input jacks and P1 pins 3 to 8. `VCC` is U1.8 and `VEE` is U1.4, both behind the fuses. The switch contact of each OUT jack is an explicit no-connect.
+
+## What the numbers mean for pitch CV
+
+At 1 V per octave, 1 mV is 1.2 cents.
+
+| Cause | Error | At 5 V |
+| --- | --- | --- |
+| The module itself, selected IN jack to OUT jack, simulated worst case | 0.364 mV | 0.44 cents |
+| A 1 kΩ source loaded by the selected input (1 MΩ and 10 MΩ) | 0.11 % | 5.5 mV, 6.6 cents |
+
+The second error depends on the output resistance of the source, which this module cannot correct. Many pitch CV outputs have a far lower output resistance than 1 kΩ.
+
+## Power entry
+
+```mermaid
+flowchart LR
+  P9["P1 pins 9, 10: +12 V"] --> D1["SS14"] --> F1["160 mA fuse"] --> VCC["VCC, 10 µF"]
+  P1["P1 pins 1, 2: −12 V"] --> D2["SS14"] --> F2["160 mA fuse"] --> VEE["VEE, 10 µF"]
+```
+
+| Load on each rail | 1U | 3U |
+| --- | --- | --- |
+| No load, data sheet maximum | 3 mA | 3 mA |
+| Every output shorted at 10 V | 14 mA, simulated | 26 mA, calculated from the 1U run |
+
+The simulation gives 2.0 mA without a load. The resettable fuse holds 160 mA at 20 °C and 120 mA at 50 °C. It acts on faults behind it. The diodes block a reversed power cable. The shroud of the 1U header also blocks a shifted one; the 3U header [does not](/docs/project/how-to-use/#fit-the-power-cable-with-the-power-off).

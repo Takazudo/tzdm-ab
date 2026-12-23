@@ -1,0 +1,121 @@
+{
+  "circuit_sha256": "bc0dc4f562c18d83e44e89f5f5be877ee15553a162f0cef578d0addc62c8fdcc",
+  "variant": "tzdm-ab-1u",
+  "ngspice": "42",
+  "model": {
+    "part": "OPA2197IDR (the model covers OPAx197)",
+    "title": "TI OPAx197 PSpice Model (Rev. D), Final 1.3",
+    "url": "https://www.ti.com/lit/zip/SBOMA34",
+    "zip_sha256": "9e55fcaa23d54cee025dda3fa9872b11c41c531f82e0802c2b93d51e943666e5",
+    "file": "OPAx197.LIB",
+    "file_sha256": "fc5b020e63346e511bd808bf41c856b0150b000bcf8a41fe00eeececb1f422a5"
+  },
+  "model_note": "Noise generators removed for convergence: noise is not simulated. Diodes are data-sheet fits. 25 C, typical op amp except the offset.",
+  "gates": {
+    "DC error, selected IN jack to OUT jack, both lever positions, +/-5 V, 100 k load, 11.4 to 12.6 V rails": {
+      "limit": "0.5 mV or less, offset limit included, the opposite voltage at the other input",
+      "result": "0.364 mV",
+      "status": "PASS",
+      "worst": "lever A, rails 12.6 V, input -5 V, offset 100 uV"
+    },
+    "Range, +/-10 V into 100 k at 11.4 V rails": {
+      "limit": "no clipping (error 1 mV or less)",
+      "result": "0.508 mV",
+      "status": "PASS"
+    },
+    "Loop phase margin, 0 to 10 nF": {
+      "limit": "45 degrees or more",
+      "result": "64.4 degrees",
+      "status": "PASS",
+      "worst": "0 nF, crossover 8.61 MHz"
+    },
+    "Response at 20 kHz with 1 nF": {
+      "limit": "within 0.5 dB",
+      "result": "+0.433 dB",
+      "status": "PASS",
+      "peak": "+0.48 dB up to 1 MHz"
+    },
+    "Unselected input at OUT, 20 kHz, 1 k sources": {
+      "limit": "-60 dB or less",
+      "result": "-65.2 dB",
+      "status": "PASS",
+      "note": "3 pF across the open contact is an assumption: the catalogue gives no value. Wiring and board coupling are not included."
+    },
+    "Lever moved with +10 V at A and -10 V at B, 1 k sources: both contacts open, then both closed": {
+      "limit": "output within the rails and settled to 1 mV on the new input",
+      "result": "peak 10.26 V, final error 0.508 mV",
+      "status": "PASS",
+      "note": "Whether the contacts of the toggle ever touch at the same time is not in its catalogue. With both contacts open the output is within 0.03 mV of 0 V after 4 ms."
+    },
+    "OUT shorted to GND, +/-10 V input, 12.6 V rails": {
+      "limit": "1 k below 0.25 W",
+      "result": "0.138 W",
+      "status": "PASS",
+      "current": "11.8 mA"
+    },
+    "+/-12 V into either IN with the module off": {
+      "limit": "clamp 160 mA; op amp input 10 mA or less",
+      "result": "clamp 2.04 mA; source 2.05 mA in total",
+      "status": "PASS",
+      "note": "The unpowered op amp has no model. The current from the source flows through 470 R and 4.7 k and bounds the op amp input current."
+    }
+  },
+  "report": {
+    "compensation": {
+      "470 pF": {
+        "phase margin (degrees) by cable": {
+          "0 nF": 64.7,
+          "0.1 nF": 68.8,
+          "0.33 nF": 68.8,
+          "1 nF": 68.9,
+          "3.3 nF": 68.9,
+          "10 nF": 68.9
+        },
+        "response at 20 kHz (dB)": 0.466,
+        "peak (dB)": 0.96
+      },
+      "1000 pF": {
+        "phase margin (degrees) by cable": {
+          "0 nF": 64.4,
+          "0.1 nF": 68.4,
+          "0.33 nF": 68.7,
+          "1 nF": 68.5,
+          "3.3 nF": 68.5,
+          "10 nF": 68.5
+        },
+        "response at 20 kHz (dB)": 0.433,
+        "peak (dB)": 0.48
+      },
+      "2200 pF": {
+        "phase margin (degrees) by cable": {
+          "0 nF": 64.4,
+          "0.1 nF": 68.3,
+          "0.33 nF": 68.3,
+          "1 nF": 68.4,
+          "3.3 nF": 68.4,
+          "10 nF": 68.4
+        },
+        "response at 20 kHz (dB)": 0.196,
+        "peak (dB)": 0.2
+      }
+    },
+    "both contacts closed for 1 ms with +10 V at A and -10 V at B": {
+      "1 k sources: current (mA), power in each 470 R (W)": [
+        6.8,
+        0.022
+      ],
+      "sources without resistance: current (mA), power in each 470 R (W)": [
+        21.3,
+        0.213
+      ],
+      "peak output, sources without resistance (V)": 10.24,
+      "470 R continuous rating (W)": 0.1
+    },
+    "power-up with +/-10 V already at the input, 11.4 V rails: final error (mV)": 0.508,
+    "supply current, one switch": {
+      "no load, model typical (mA per rail)": 2.0,
+      "no load, data sheet maximum (mA per rail)": 3.0,
+      "OUT shorted at 10 V input, 12.6 V rails (mA)": 13.8
+    }
+  }
+}

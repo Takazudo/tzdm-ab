@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "generator_specs": [],
+  "assertions": {
+    "orderable_lines": 17,
+    "fitted_lines": 17,
+    "dnp_or_hand_fit_lines": 0,
+    "fitted_placements": 62,
+    "dnp_placements": 0
+  },
+  "exclusions": [],
+  "lines": [
+    {
+      "line_id": "line-wqp518ma",
+      "mpn": "WQP518MA",
+      "manufacturer": "Qingpu",
+      "lcsc": "",
+      "package": "3.5 mm mono panel jack, threaded bushing, 3 PCB terminals (THT)",
+      "dnp": false,
+      "owner_skill": "component-qingpu-wqp518ma",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "3.5 mm panel jack",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "J3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "J1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "J2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "J3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "J4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "J5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "J6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-toggle-2ms1t1b1m2qes-5",
+      "mpn": "2MS1T1B1M2QES-5",
+      "manufacturer": "Dailywell",
+      "lcsc": "C908280",
+      "package": "miniature toggle, SPDT ON-ON, 10-48 UNS bushing (THT)",
+      "dnp": false,
+      "owner_skill": "component-dailywell-2ms-toggles",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "two position A/B toggle",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "SW1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "SW1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "SW2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-opa2197idr",
+      "mpn": "OPA2197IDR",
+      "manufacturer": "Texas Instruments",
+      "lcsc": "C139363",
+      "package": "SOIC-8 (D)",
+      "dnp": false,
+      "owner_skill": "component-ti-opa2197idr",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "dual precision output driver",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "U1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "U1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-bav199-7-f",
+      "mpn": "BAV199-7-F",
+      "manufacturer": "Diodes Incorporated",
+      "lcsc": "C155248",
+      "package": "SOT23",
+      "dnp": false,
+      "owner_skill": "component-diodes-bav199-7-f",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "low-leakage input clamp pair",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "D3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "D3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "D4",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-ss14-e3-61t",
+      "mpn": "SS14-E3/61T",
+      "manufacturer": "Vishay",
+      "lcsc": "C47460",
+      "package": "SMA (DO-214AC)",
+      "dnp": false,
+      "owner_skill": "component-vishay-ss14-e3-61t",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "rail reverse-polarity Schottky",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "D1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "D2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "D1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "D2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-littelfuse-1206l016wr",
+      "mpn": "1206L016WR",
+      "manufacturer": "Littelfuse",
+      "lcsc": "C151161",
+      "package": "1206 (3216 metric)",
+      "dnp": false,
+      "owner_skill": "component-littelfuse-1206l016wr",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "rail resettable fuse",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "F1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "F2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "F1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "F2",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-pz254v-12-10p",
+      "mpn": "PZ254V-12-10P",
+      "manufacturer": "XFCN",
+      "lcsc": "C492422",
+      "package": "2x5 2.54 mm unboxed pin header, through hole, vertical",
+      "dnp": false,
+      "owner_skill": "component-xfcn-pz254v-12-10p",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "Eurorack 10-pin power header",
+      "placements": [
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "P1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-idc2-54-01-05pzs",
+      "mpn": "IDC2.54-01-05PZS",
+      "manufacturer": "XUNPU",
+      "lcsc": "C7501626",
+      "package": "2x5 shrouded header, 2.54 mm (THT)",
+      "dnp": false,
+      "owner_skill": "component-xunpu-idc2-54-01-05pzs",
+      "identity_state": "UNRESOLVED",
+      "source_state": "SOURCE UNAVAILABLE",
+      "function": "shrouded Eurorack 10-pin power header",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "P1",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-07470rl",
+      "mpn": "RC0603FR-07470RL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114669",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "470 Ohm input series resistor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "R1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "R2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R9",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R10",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-071ml",
+      "mpn": "RC0603FR-071ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C105578",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 MOhm input load resistor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "R3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "R4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R11",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R12",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0710ml",
+      "mpn": "RC0603FR-0710ML",
+      "manufacturer": "YAGEO",
+      "lcsc": "C114606",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 MOhm common contact load resistor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "R5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R13",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-074k7l",
+      "mpn": "RC0603FR-074K7L",
+      "manufacturer": "YAGEO",
+      "lcsc": "C99782",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "4.7 kOhm input series resistor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "R6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R6",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R14",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc0603fr-0710kl",
+      "mpn": "RC0603FR-0710KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C98220",
+      "package": "R0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 kOhm output feedback resistor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "R8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R8",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R16",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-rc1206fr-071kl",
+      "mpn": "RC1206FR-071KL",
+      "manufacturer": "YAGEO",
+      "lcsc": "C131398",
+      "package": "R1206",
+      "dnp": false,
+      "owner_skill": "component-yageo-rc-l-resistors",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 kOhm output series resistor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "R7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R7",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "R15",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl10c102jb8nnnc",
+      "mpn": "CL10C102JB8NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C163508",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "1 nF loop compensation capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "C5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "C5",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "C6",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cc0603krx7r9bb104",
+      "mpn": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO",
+      "lcsc": "C14663",
+      "package": "C0603",
+      "dnp": false,
+      "owner_skill": "component-yageo-cc0603krx7r9bb104",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "100 nF supply decoupling capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "C3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "C4",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "C3",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "C4",
+          "dnp": false
+        }
+      ]
+    },
+    {
+      "line_id": "line-cl31a106kbhnnne",
+      "mpn": "CL31A106KBHNNNE",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "lcsc": "C13585",
+      "package": "C1206",
+      "dnp": false,
+      "owner_skill": "component-samsung-cl-mlcc",
+      "identity_state": "VERIFIED",
+      "source_state": "AVAILABLE",
+      "function": "10 uF rail bulk capacitor",
+      "placements": [
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "C1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-1u",
+          "refdes": "C2",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "C1",
+          "dnp": false
+        },
+        {
+          "board": "tzdm-ab-3u",
+          "refdes": "C2",
+          "dnp": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "coverage": [
+    {
+      "coverage_id": "cov-rc0603fr-0710kl-identity",
+      "record_id": "rec-rc0603fr-0710kl",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and the complete ordering code are decoded from the manufacturer data sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-rc0603fr-0710kl-manufacturer",
+        "fact-rc0603fr-0710kl-code",
+        "fact-rc0603fr-0710kl-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-0710kl-electrical-limits",
+      "record_id": "rec-rc0603fr-0710kl",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Resistance, tolerance, TCR, rated power and maximum working voltage are primary-source confirmed for the exact size and tolerance grade.",
+      "fact_ids": [
+        "fact-rc0603fr-0710kl-resistance",
+        "fact-rc0603fr-0710kl-tolerance",
+        "fact-rc0603fr-0710kl-tcr",
+        "fact-rc0603fr-0710kl-power",
+        "fact-rc0603fr-0710kl-working-voltage",
+        "fact-rc0603fr-0710kl-rcwv-squared"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-0710kl-package",
+      "record_id": "rec-rc0603fr-0710kl",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body outline is primary-source confirmed; land pattern is the KiCad stock IPC footprint, not a manufacturer drawing.",
+      "fact_ids": [
+        "fact-rc0603fr-0710kl-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-071ml-identity",
+      "record_id": "rec-rc0603fr-071ml",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and the complete ordering code are decoded from the manufacturer data sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-rc0603fr-071ml-manufacturer",
+        "fact-rc0603fr-071ml-code",
+        "fact-rc0603fr-071ml-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-071ml-electrical-limits",
+      "record_id": "rec-rc0603fr-071ml",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Resistance, tolerance, TCR, rated power and maximum working voltage are primary-source confirmed for the exact size and tolerance grade.",
+      "fact_ids": [
+        "fact-rc0603fr-071ml-resistance",
+        "fact-rc0603fr-071ml-tolerance",
+        "fact-rc0603fr-071ml-tcr",
+        "fact-rc0603fr-071ml-power",
+        "fact-rc0603fr-071ml-working-voltage",
+        "fact-rc0603fr-071ml-rcwv-squared"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-071ml-package",
+      "record_id": "rec-rc0603fr-071ml",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body outline is primary-source confirmed; land pattern is the KiCad stock IPC footprint, not a manufacturer drawing.",
+      "fact_ids": [
+        "fact-rc0603fr-071ml-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-074k7l-identity",
+      "record_id": "rec-rc0603fr-074k7l",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and the complete ordering code are decoded from the manufacturer data sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-rc0603fr-074k7l-manufacturer",
+        "fact-rc0603fr-074k7l-code",
+        "fact-rc0603fr-074k7l-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-074k7l-electrical-limits",
+      "record_id": "rec-rc0603fr-074k7l",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Resistance, tolerance, TCR, rated power and maximum working voltage are primary-source confirmed for the exact size and tolerance grade.",
+      "fact_ids": [
+        "fact-rc0603fr-074k7l-resistance",
+        "fact-rc0603fr-074k7l-tolerance",
+        "fact-rc0603fr-074k7l-tcr",
+        "fact-rc0603fr-074k7l-power",
+        "fact-rc0603fr-074k7l-working-voltage",
+        "fact-rc0603fr-074k7l-rcwv-squared"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-074k7l-package",
+      "record_id": "rec-rc0603fr-074k7l",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body outline is primary-source confirmed; land pattern is the KiCad stock IPC footprint, not a manufacturer drawing.",
+      "fact_ids": [
+        "fact-rc0603fr-074k7l-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc1206fr-071kl-identity",
+      "record_id": "rec-rc1206fr-071kl",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and the complete ordering code are decoded from the manufacturer data sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-rc1206fr-071kl-manufacturer",
+        "fact-rc1206fr-071kl-code",
+        "fact-rc1206fr-071kl-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc1206fr-071kl-electrical-limits",
+      "record_id": "rec-rc1206fr-071kl",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Resistance, tolerance, TCR, rated power and maximum working voltage are primary-source confirmed for the exact size and tolerance grade.",
+      "fact_ids": [
+        "fact-rc1206fr-071kl-resistance",
+        "fact-rc1206fr-071kl-tolerance",
+        "fact-rc1206fr-071kl-tcr",
+        "fact-rc1206fr-071kl-power",
+        "fact-rc1206fr-071kl-working-voltage",
+        "fact-rc1206fr-071kl-rcwv-squared"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc1206fr-071kl-package",
+      "record_id": "rec-rc1206fr-071kl",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body outline is primary-source confirmed; land pattern is the KiCad stock IPC footprint, not a manufacturer drawing.",
+      "fact_ids": [
+        "fact-rc1206fr-071kl-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-07470rl-identity",
+      "record_id": "rec-rc0603fr-07470rl",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and the complete ordering code are decoded from the manufacturer data sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-rc0603fr-07470rl-manufacturer",
+        "fact-rc0603fr-07470rl-code",
+        "fact-rc0603fr-07470rl-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-07470rl-electrical-limits",
+      "record_id": "rec-rc0603fr-07470rl",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Resistance, tolerance, TCR, rated power and maximum working voltage are primary-source confirmed for the exact size and tolerance grade.",
+      "fact_ids": [
+        "fact-rc0603fr-07470rl-resistance",
+        "fact-rc0603fr-07470rl-tolerance",
+        "fact-rc0603fr-07470rl-tcr",
+        "fact-rc0603fr-07470rl-power",
+        "fact-rc0603fr-07470rl-working-voltage",
+        "fact-rc0603fr-07470rl-rcwv-squared"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-07470rl-package",
+      "record_id": "rec-rc0603fr-07470rl",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body outline is primary-source confirmed; land pattern is the KiCad stock IPC footprint, not a manufacturer drawing.",
+      "fact_ids": [
+        "fact-rc0603fr-07470rl-dimensions"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-0710ml-identity",
+      "record_id": "rec-rc0603fr-0710ml",
+      "domain": "identity",
+      "status": "COVERED",
+      "reason": "Manufacturer and the complete ordering code are decoded from the manufacturer data sheet; LCSC order identity confirmed on the distributor listing.",
+      "fact_ids": [
+        "fact-rc0603fr-0710ml-manufacturer",
+        "fact-rc0603fr-0710ml-code",
+        "fact-rc0603fr-0710ml-lcsc-identity"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-0710ml-electrical-limits",
+      "record_id": "rec-rc0603fr-0710ml",
+      "domain": "electrical-limits",
+      "status": "COVERED",
+      "reason": "Resistance, tolerance, TCR, rated power and maximum working voltage are primary-source confirmed for the exact size and tolerance grade.",
+      "fact_ids": [
+        "fact-rc0603fr-0710ml-resistance",
+        "fact-rc0603fr-0710ml-tolerance",
+        "fact-rc0603fr-0710ml-tcr",
+        "fact-rc0603fr-0710ml-power",
+        "fact-rc0603fr-0710ml-working-voltage",
+        "fact-rc0603fr-0710ml-rcwv-squared"
+      ],
+      "blocking_fact_ids": []
+    },
+    {
+      "coverage_id": "cov-rc0603fr-0710ml-package",
+      "record_id": "rec-rc0603fr-0710ml",
+      "domain": "package",
+      "status": "COVERED",
+      "reason": "Body outline is primary-source confirmed; land pattern is the KiCad stock IPC footprint, not a manufacturer drawing.",
+      "fact_ids": [
+        "fact-rc0603fr-0710ml-dimensions"
+      ],
+      "blocking_fact_ids": []
+    }
+  ]
+}

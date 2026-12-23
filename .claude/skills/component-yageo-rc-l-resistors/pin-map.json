@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "pin_maps": [
+    {
+      "pin_map_id": "pinmap-rc0603fr-0710kl",
+      "record_id": "rec-rc0603fr-0710kl",
+      "symbol": "tzdm-ab:R",
+      "footprint": "tzdm-ab:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1",
+          "net": "1U R8: /S1/OUT; 3U R8: /S1/OUT, R16: /S2/OUT"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2",
+          "net": "1U R8: /FB1; 3U R8: /FB1, R16: /FB2"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-071ml",
+      "record_id": "rec-rc0603fr-071ml",
+      "symbol": "tzdm-ab:R",
+      "footprint": "tzdm-ab:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1",
+          "net": "1U R3: /S1/A_TIP, R4: /S1/B_TIP; 3U R3: /S1/A_TIP, R4: /S1/B_TIP, R11: /S2/A_TIP, R12: /S2/B_TIP"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2",
+          "net": "1U R3/R4: GND; 3U R3/R4/R11/R12: GND"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-074k7l",
+      "record_id": "rec-rc0603fr-074k7l",
+      "symbol": "tzdm-ab:R",
+      "footprint": "tzdm-ab:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1",
+          "net": "1U R6: /S1/COM; 3U R6: /S1/COM, R14: /S2/COM"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2",
+          "net": "1U R6: /BUF1; 3U R6: /BUF1, R14: /BUF2"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
+    },
+    {
+      "pin_map_id": "pinmap-rc1206fr-071kl",
+      "record_id": "rec-rc1206fr-071kl",
+      "symbol": "tzdm-ab:R",
+      "footprint": "tzdm-ab:R_1206_3216Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1",
+          "net": "1U R7: /DRV1; 3U R7: /DRV1, R15: /DRV2"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2",
+          "net": "1U R7: /S1/OUT; 3U R7: /S1/OUT, R15: /S2/OUT"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-07470rl",
+      "record_id": "rec-rc0603fr-07470rl",
+      "symbol": "tzdm-ab:R",
+      "footprint": "tzdm-ab:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1",
+          "net": "1U R1: /S1/A_TIP, R2: /S1/B_TIP; 3U R1: /S1/A_TIP, R2: /S1/B_TIP, R9: /S2/A_TIP, R10: /S2/B_TIP"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2",
+          "net": "1U R1: /S1/A_SEL, R2: /S1/B_SEL; 3U R1: /S1/A_SEL, R2: /S1/B_SEL, R9: /S2/A_SEL, R10: /S2/B_SEL"
+        }
+      ],
+      "reviewed_by": "Nets written from hardware/shared/gen/spec.py, which hardware/shared/gen/verify.py compares with kicad-cli netlist exports; pin functions carried over from tzdm-ao"
+    },
+    {
+      "pin_map_id": "pinmap-rc0603fr-0710ml",
+      "record_id": "rec-rc0603fr-0710ml",
+      "symbol": "tzdm-ab:R",
+      "footprint": "tzdm-ab:R_0603_1608Metric",
+      "pins": [
+        {
+          "symbol_pin": "1",
+          "name": "1",
+          "footprint_pad": "1",
+          "function": "resistor terminal 1; nets from regenerated schematic R12: ATTEN_G; R14: MANUAL_G",
+          "net": "1U R5: /S1/COM; 3U R5: /S1/COM, R13: /S2/COM"
+        },
+        {
+          "symbol_pin": "2",
+          "name": "2",
+          "footprint_pad": "2",
+          "function": "resistor terminal 2; nets from regenerated schematic R12: AGND; R14: AGND",
+          "net": "1U R5: GND; 3U R5/R13: GND"
+        }
+      ],
+      "reviewed_by": "self-review 2026-12-17: non-polar two-terminal part; symbol pins 1/2, footprint pads 1/2 and nets read from the regenerated KiCad netlist of both variants (identical); independent second review pending"
+    }
+  ]
+}

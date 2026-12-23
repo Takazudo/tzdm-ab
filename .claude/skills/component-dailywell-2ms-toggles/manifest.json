@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "skill": "component-dailywell-2ms-toggles",
+  "records": [
+    {
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "line_id": "line-toggle-2ms1t1b1m2qes-5",
+      "kind": "standalone",
+      "parent_record_id": null,
+      "mpn": "2MS1T1B1M2QES-5",
+      "manufacturer": "Dailywell",
+      "lcsc": "C908280",
+      "package": "miniature toggle, SPDT ON-ON, 10-48 UNS bushing (THT)",
+      "source_ids": [
+        "src-toggle-2ms1t1b1m2qes-5-official",
+        "src-toggle-2ms1t1b1m2qes-5-mirror",
+        "src-toggle-2ms1t1b1m2qes-5-dw2",
+        "src-toggle-2ms1t1b1m2qes-5-jlcpcb",
+        "src-toggle-2ms1t1b1m2qes-5-project"
+      ],
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-contact",
+        "fact-toggle-2ms1t1b1m2qes-5-manufacturer",
+        "fact-toggle-2ms1t1b1m2qes-5-operating-temperature",
+        "fact-toggle-2ms1t1b1m2qes-5-lcsc-identity",
+        "fact-toggle-2ms1t1b1m2qes-5-application",
+        "fact-toggle-2ms1t1b1m2qes-5-procurement",
+        "fact-toggle-2ms1t1b1m2qes-5-mechanical-fit",
+        "fact-toggle-2ms1t1b1m2qes-5-switch-function",
+        "fact-toggle-2ms1t1b1m2qes-5-contact-ratings",
+        "fact-toggle-2ms1t1b1m2qes-5-body",
+        "fact-toggle-2ms1t1b1m2qes-5-panel-hardware"
+      ],
+      "interaction_ids": [
+        "int-toggle-2ms1t1b1m2qes-5-overlap",
+        "int-toggle-2ms1t1b1m2qes-5-low-level"
+      ],
+      "open_domains": [
+        "exact orderable identity",
+        "pinout",
+        "electrical limits",
+        "package and land",
+        "project operating point",
+        "procurement",
+        "mechanical fit"
+      ]
+    }
+  ]
+}

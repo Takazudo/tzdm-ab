@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "interactions": [
+    {
+      "interaction_id": "int-toggle-2ms1t1b1m2qes-5-overlap",
+      "record_ids": [
+        "rec-toggle-2ms1t1b1m2qes-5"
+      ],
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-contact-ratings"
+      ],
+      "conditions": "If both contacts touch for a moment, the 470 Ohm resistors limit the current to 21 mA with two stiff sources at +10 V and -10 V, which is 0.21 W in each 0603 resistor (hardware/shared/sim/results.json). The continuous rating is 0.1 W; the duration is not in the catalogue.",
+      "verdict": "NEEDS BENCH"
+    },
+    {
+      "interaction_id": "int-toggle-2ms1t1b1m2qes-5-low-level",
+      "record_ids": [
+        "rec-toggle-2ms1t1b1m2qes-5"
+      ],
+      "fact_ids": [
+        "fact-toggle-2ms1t1b1m2qes-5-contact-ratings"
+      ],
+      "conditions": "The selected contact carries the current of 10 MOhm: 1 uA at 10 V and 1 nA at 10 mV. Silver contacts can form films that a signal this small does not break.",
+      "verdict": "NEEDS BENCH"
+    }
+  ]
+}

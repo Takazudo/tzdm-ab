@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-rc0603fr-0710kl",
+      "record_id": "rec-rc0603fr-0710kl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0710KL"
+        ],
+        "lcsc": [
+          "C98220"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 kOhm output feedback resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-0710KL pinout",
+        "10 kOhm output feedback resistor RC0603FR-0710KL",
+        "audit C98220"
+      ],
+      "negative": [
+        "unrelated part ZZ-903548 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-071ml",
+      "record_id": "rec-rc0603fr-071ml",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-071ML"
+        ],
+        "lcsc": [
+          "C105578"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "1 MOhm input load resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-071ML pinout",
+        "1 MOhm input load resistor RC0603FR-071ML",
+        "audit C105578"
+      ],
+      "negative": [
+        "unrelated part ZZ-459875 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-074k7l",
+      "record_id": "rec-rc0603fr-074k7l",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-074K7L"
+        ],
+        "lcsc": [
+          "C99782"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "4.7 kOhm input series resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-074K7L pinout",
+        "4.7 kOhm input series resistor RC0603FR-074K7L",
+        "audit C99782"
+      ],
+      "negative": [
+        "unrelated part ZZ-241907 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc1206fr-071kl",
+      "record_id": "rec-rc1206fr-071kl",
+      "aliases": {
+        "mpn": [
+          "RC1206FR-071KL"
+        ],
+        "lcsc": [
+          "C131398"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "1 kOhm output series resistor"
+        ]
+      },
+      "positive": [
+        "check RC1206FR-071KL pinout",
+        "1 kOhm output series resistor RC1206FR-071KL",
+        "audit C131398"
+      ],
+      "negative": [
+        "unrelated part ZZ-903548 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-07470rl",
+      "record_id": "rec-rc0603fr-07470rl",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-07470RL"
+        ],
+        "lcsc": [
+          "C114669"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "470 Ohm input series resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-07470RL pinout",
+        "470 Ohm input series resistor RC0603FR-07470RL",
+        "audit C114669"
+      ],
+      "negative": [
+        "unrelated part ZZ-470114 outside this project"
+      ]
+    },
+    {
+      "route_id": "route-rc0603fr-0710ml",
+      "record_id": "rec-rc0603fr-0710ml",
+      "aliases": {
+        "mpn": [
+          "RC0603FR-0710ML"
+        ],
+        "lcsc": [
+          "C114606"
+        ],
+        "manufacturer": [
+          "YAGEO"
+        ],
+        "function": [
+          "10 MOhm common contact load resistor"
+        ]
+      },
+      "positive": [
+        "check RC0603FR-0710ML pinout",
+        "10 MOhm common contact load resistor RC0603FR-0710ML",
+        "audit C114606"
+      ],
+      "negative": [
+        "unrelated part ZZ-573598 outside this project"
+      ]
+    }
+  ]
+}

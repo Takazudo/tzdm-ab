@@ -1,0 +1,26 @@
+---
+title: "Decisions"
+description: "Accepted choices for the A/B switch and their reasons."
+sidebar_position: 1
+---
+
+| Decision | Reason |
+| --- | --- |
+| The 3U holds two complete switches (owner decision) | One switch leaves too much of the panel empty |
+| The two switches of the 3U are independent | Two uses at once. A stereo pair needs two movements |
+| 1U at 6HP and 3U at 3HP | The narrowest widths that leave room for the header beside the panel parts. Both are calculated; no board is drawn yet |
+| Shrouded power header on the 1U | It stops a shifted cable, and the owner prefers it wherever it fits. A placement calculation found room for it on the 6HP board |
+| Header without a shroud on the 3U | At 3HP the shroud pushes the header pins under the jack bodies. It would need 4HP |
+| Empty inputs are grounded | OUT is silent instead of picking up noise |
+| No amplifier before the toggle | One amplifier after it is enough: the toggle loads a source with 1 MΩ only |
+| 470 Ω in each input | It limits the current if both contacts touch, and costs 0.0047 % of level |
+| 10 MΩ at the common contact, before the 4.7 kΩ | The amplifier input never floats. Behind the 4.7 kΩ the error would be eleven times larger |
+| Output resistor inside the feedback loop | Without this, 1 kΩ into a 100 kΩ input would lose 1 % |
+| 1 nF loop capacitor | 470 pF gives a peak of almost 1 dB above the audio range, and 2.2 nF gains little |
+| Output resistor in size 1206 | A shorted output puts 0.14 W into it, more than a 0603 may take |
+| Toggle with silver contacts, for now | It has an order code. The gold version 2MS1T1B1M2RES fits the same holes, but JLCPCB did not list it on 23 December 2026 |
+| No lamps | The lever shows the selected input |
+| Resettable fuses | A fault behind the fuse does not need a repair |
+| Output driver and power entry from tzdm-b-mult, toggle and shrouded header from tzdm-osc | Their evidence and package checks exist already |
+| Jack pad drills carried over unchanged | They wait for one jack measurement that applies to all tzdm modules |
+| Mechanical panels without artwork | The panel design is planned separately, across several modules |

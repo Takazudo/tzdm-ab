@@ -1,0 +1,310 @@
+(kicad_sch
+  (version 20260306)
+  (generator "tzdm_schgen")
+  (generator_version "10.0")
+  (uuid "8a357cf9-462c-5fbe-b0e5-c11e6653f440")
+  (paper "A3")
+  (title_block (title "Output drivers") (comment 1 "Draft for review. Physical hold, see the verification page."))
+  (lib_symbols
+    (symbol "tzdm-ab:C"
+          (pin_numbers
+            (hide yes)
+          )
+          (pin_names
+            (offset 0.254)
+          )
+          (exclude_from_sim no)
+          (in_bom yes)
+          (on_board yes)
+          (in_pos_files yes)
+          (duplicate_pin_numbers_are_jumpers no)
+          (property "Reference" "C"
+            (at 0.635 2.54 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Value" "C"
+            (at 0.635 -2.54 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+              (justify left)
+            )
+          )
+          (property "Footprint" ""
+            (at 0.9652 -3.81 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Datasheet" ""
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "Description" "Unpolarized capacitor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_keywords" "cap capacitor"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (property "ki_fp_filters" "C_*"
+            (at 0 0 0)
+            (show_name no)
+            (do_not_autoplace no)
+            (hide yes)
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (symbol "C_0_1"
+            (polyline
+              (pts
+                (xy -2.032 0.762) (xy 2.032 0.762)
+              )
+              (stroke
+                (width 0.508)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+            (polyline
+              (pts
+                (xy -2.032 -0.762) (xy 2.032 -0.762)
+              )
+              (stroke
+                (width 0.508)
+                (type default)
+              )
+              (fill
+                (type none)
+              )
+            )
+          )
+          (symbol "C_1_1"
+            (pin passive line
+              (at 0 3.81 270)
+              (length 2.794)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "1"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+            (pin passive line
+              (at 0 -3.81 90)
+              (length 2.794)
+              (name ""
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+              (number "2"
+                (effects
+                  (font
+                    (size 1.27 1.27)
+                  )
+                )
+              )
+            )
+          )
+          (embedded_fonts no)
+        )
+    (symbol "tzdm-ab:OPA2197IDR"
+        (exclude_from_sim no) (in_bom yes) (on_board yes)
+        (property "Reference" "U" (at 0 3.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+        (property "Value" "OPA2197IDR" (at 0 -3.81 0) (effects (font (size 1.27 1.27)) (justify left)))
+        (property "Footprint" "tzdm-ab:SOIC-8_3.9x4.9mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2197.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "Description" "Dual 36 V precision rail-to-rail input/output op amp, SOIC-8" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+        (property "ki_locked" "" (at 0 0 0) (effects (font (size 1.27 1.27))))
+        (symbol "OPA2197IDR_1_1"
+          (polyline (pts (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)) (stroke (width 0.254) (type default)) (fill (type background)))
+          (pin output line (at 7.62 0 180) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+          (pin input line (at -7.62 -2.54 0) (length 2.54) (name "-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+          (pin input line (at -7.62 2.54 0) (length 2.54) (name "+" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+        )
+        (symbol "OPA2197IDR_2_1"
+          (polyline (pts (xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)) (stroke (width 0.254) (type default)) (fill (type background)))
+          (pin output line (at 7.62 0 180) (length 2.54) (name "" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+          (pin input line (at -7.62 -2.54 0) (length 2.54) (name "-" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+          (pin input line (at -7.62 2.54 0) (length 2.54) (name "+" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+        )
+        (symbol "OPA2197IDR_3_1"
+          (pin power_in line (at -2.54 7.62 270) (length 3.81) (name "V+" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+          (pin power_in line (at -2.54 -7.62 90) (length 3.81) (name "V-" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+        )
+      )
+  )
+  (symbol (lib_id "tzdm-ab:OPA2197IDR") (at 38.1 38.1 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "574c3dc7-38d7-5325-9afc-5fcd544b950d")
+    (property "Reference" "U1" (at 40.64 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "OPA2197IDR" (at 40.64 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-ab:SOIC-8_3.9x4.9mm_P1.27mm" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "OPA2197IDR" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C139363" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "output drivers" (at 38.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "56f34458-eb15-53da-9659-e00b3a16fbf8"))
+    (pin "2" (uuid "1a7f6aeb-95e3-5ee1-92da-09e10941e35b"))
+    (pin "3" (uuid "b50bb08f-5f1a-5c8d-a995-e1da823720f4"))
+    (instances
+      (project "tzdm-ab-1u"
+      )
+      (project "tzdm-ab-3u"
+        (path "/b4efb0ed-5981-516e-8e61-35a5a1345214/07699922-7802-5530-8820-3e77090fcecd" (reference "U1") (unit 1))
+      )
+    )
+  )
+  (hierarchical_label "DRV1" (shape passive) (at 45.72 38.1 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "07c33af2-c6d2-5da7-a8da-70ecf6c4b609"))
+  (hierarchical_label "FB1" (shape passive) (at 30.48 40.64 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "89a2d0b0-3917-53b0-a37e-0175e5f40572"))
+  (hierarchical_label "BUF1" (shape passive) (at 30.48 35.56 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5d4127e8-f35e-5a36-8117-541b56ca197f"))
+  (symbol (lib_id "tzdm-ab:OPA2197IDR") (at 38.1 106.68 0) (unit 2)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "cb3ebf37-f59c-5b48-843f-ea539cae15f6")
+    (property "Reference" "U1" (at 40.64 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "OPA2197IDR" (at 40.64 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-ab:SOIC-8_3.9x4.9mm_P1.27mm" (at 38.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 38.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "OPA2197IDR" (at 38.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 38.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C139363" (at 38.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "output drivers" (at 38.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "7" (uuid "dacbb50b-fc51-5a58-b88a-e87ab53478fb"))
+    (pin "6" (uuid "3d389ee6-5ea3-5de9-b5da-e0b711fbd302"))
+    (pin "5" (uuid "4eea67e7-22d4-54b4-a57e-2449820bd7a6"))
+    (instances
+      (project "tzdm-ab-1u"
+      )
+      (project "tzdm-ab-3u"
+        (path "/b4efb0ed-5981-516e-8e61-35a5a1345214/07699922-7802-5530-8820-3e77090fcecd" (reference "U1") (unit 2))
+      )
+    )
+  )
+  (hierarchical_label "DRV2" (shape passive) (at 45.72 106.68 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "55115164-7335-54ac-8677-d6ce3f745861"))
+  (hierarchical_label "FB2" (shape passive) (at 30.48 109.22 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "8045a0b4-b9a3-59f3-8097-7975ebad43c2"))
+  (hierarchical_label "BUF2" (shape passive) (at 30.48 104.14 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7d220d5e-997a-572f-84df-14e7b1d53ed0"))
+  (symbol (lib_id "tzdm-ab:OPA2197IDR") (at 114.3 38.1 0) (unit 3)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "23d97777-171f-5b70-987e-52bebd95a165")
+    (property "Reference" "U1" (at 116.84 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "OPA2197IDR" (at 116.84 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-ab:SOIC-8_3.9x4.9mm_P1.27mm" (at 114.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 114.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "OPA2197IDR" (at 114.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "Texas Instruments" (at 114.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C139363" (at 114.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "output drivers" (at 114.3 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "8" (uuid "e5ab7656-8501-5b20-9681-ceb35bcdb89f"))
+    (pin "4" (uuid "68ead1d7-9d41-57d1-81d4-34b9088d4347"))
+    (instances
+      (project "tzdm-ab-1u"
+      )
+      (project "tzdm-ab-3u"
+        (path "/b4efb0ed-5981-516e-8e61-35a5a1345214/07699922-7802-5530-8820-3e77090fcecd" (reference "U1") (unit 3))
+      )
+    )
+  )
+  (global_label "VCC" (shape passive) (at 111.76 30.48 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b8a90ba2-fc64-59de-9dd5-3ae031455811"))
+  (global_label "VEE" (shape passive) (at 111.76 45.72 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a39127d7-4f54-5699-9d01-89113bb8f84c"))
+  (symbol (lib_id "tzdm-ab:C") (at 165.1 38.1 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "a49efbc9-98f7-5795-9c9a-aba2a2ff97fe")
+    (property "Reference" "C1" (at 167.64 29.21 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n 50V X7R" (at 167.64 46.99 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-ab:C_0603_1608Metric" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "CC0603KRX7R9BB104" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C14663" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "VCC decoupling" (at 165.1 38.1 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "1cedbfde-41d4-5502-b5bd-0f015b3f2648"))
+    (pin "2" (uuid "5df66bff-fdc4-544e-bcea-9a0deec49f87"))
+    (instances
+      (project "tzdm-ab-1u"
+      )
+      (project "tzdm-ab-3u"
+        (path "/b4efb0ed-5981-516e-8e61-35a5a1345214/07699922-7802-5530-8820-3e77090fcecd" (reference "C3") (unit 1))
+      )
+    )
+  )
+  (global_label "VCC" (shape passive) (at 165.1 34.29 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "93b2fddd-5a3f-52f0-b937-b1c1831ffe60"))
+  (global_label "GND" (shape passive) (at 165.1 41.91 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f2346ee3-6b8e-503a-a66a-4785b84eff6a"))
+  (symbol (lib_id "tzdm-ab:C") (at 165.1 106.68 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (uuid "e34b1036-7634-58fd-a147-8e8f104a0816")
+    (property "Reference" "C2" (at 167.64 97.79 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n 50V X7R" (at 167.64 115.57 0) (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "tzdm-ab:C_0603_1608Metric" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Datasheet" "" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "MPN" "CC0603KRX7R9BB104" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Manufacturer" "YAGEO" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "LCSC" "C14663" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (property "Role" "VEE decoupling" (at 165.1 106.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+    (pin "1" (uuid "c78c5e5c-39c4-5a28-8c13-09f04de61e5c"))
+    (pin "2" (uuid "ba019054-1111-5c49-86fd-2a3398252f0b"))
+    (instances
+      (project "tzdm-ab-1u"
+      )
+      (project "tzdm-ab-3u"
+        (path "/b4efb0ed-5981-516e-8e61-35a5a1345214/07699922-7802-5530-8820-3e77090fcecd" (reference "C4") (unit 1))
+      )
+    )
+  )
+  (global_label "GND" (shape passive) (at 165.1 102.87 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid "a32881fc-c2f8-5f8a-87a4-097c5798f0e8"))
+  (global_label "VEE" (shape passive) (at 165.1 110.49 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7603d972-7dbd-5713-8479-ba8a5928c197"))
+  (embedded_fonts no)
+)

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "routes": [
+    {
+      "route_id": "route-2ms1t1b1m2qes5",
+      "record_id": "rec-toggle-2ms1t1b1m2qes-5",
+      "aliases": {
+        "mpn": [
+          "2MS1T1B1M2QES-5"
+        ],
+        "lcsc": [
+          "C908280"
+        ],
+        "manufacturer": [
+          "Dailywell"
+        ],
+        "function": [
+          "two position A/B toggle"
+        ]
+      },
+      "positive": [
+        "check 2MS1T1B1M2QES-5 pinout",
+        "two position A/B toggle 2MS1T1B1M2QES-5",
+        "audit C908280"
+      ],
+      "negative": [
+        "check unrelated part ZZ9999 pinout"
+      ]
+    }
+  ]
+}
