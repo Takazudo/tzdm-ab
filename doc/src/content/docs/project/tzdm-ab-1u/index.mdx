@@ -1,9 +1,97 @@
 ---
 title: "tzdm-ab-1u"
-description: "Intellijel 1U A/B switch: one switch. Schematic only so far."
+description: "Intellijel 1U A/B switch at 6HP: size, layout, nets, checks and holds."
 sidebar_position: 3
 ---
 
-J1 is IN A, J2 is IN B, J3 is OUT and SW1 is the toggle.
+One A/B switch for Intellijel 1U. Patch two signals into A and B, and the toggle sends one of them to OUT through a buffer. Lever up selects A, lever down selects B. An unpatched input is grounded, so with one cable the switch works as a mute. **Physical hold: nothing has been built or fitted.**
 
-**The schematic is complete; the board is not designed yet.** It has 24 parts. The [architecture](/docs/architecture/) page has the circuit and the net table.
+## Size: 6HP, about 39 mm deep with the power cable
+
+| Item | Value |
+| --- | --- |
+| Panel | 30.00 × 39.65 mm, mechanical only, no artwork yet |
+| Board | 29.8 × 21.6 mm, 2 layers, 1.6 mm |
+| Depth behind the panel | 19.5 mm to the rim of the header, 28.7 mm to the top of the cable socket, 38.7 mm with a trial cable bend (41.9 mm worst case) |
+| Parts | 24: three jacks and the toggle on the front; the header and 19 surface-mount parts on the rear |
+| Fixing | Four Ø3.2 mm holes at X 7.50 and 22.74 mm |
+| Power | Eurorack 10-pin, ±12 V, shrouded header |
+
+## Layout: toggle beside A, B below, OUT to the right
+
+| Part | Function | X, mm | Y, mm | Panel bore |
+| --- | --- | --- | --- | --- |
+| SW1 | Toggle, up is A | 4.00 | 13.53 | Ø5.4 |
+| J1 | IN A | 12.95 | 13.80 | Ø6.6 |
+| J2 | IN B | 6.40 | 25.23 | Ø6.6 |
+| J3 | OUT | 18.60 | 23.15 | Ø6.6 |
+
+Positions are measured from the top left corner of the panel, seen from the front. The right strip of the board holds the power header, which sits on the rear and is soldered from the front.
+
+| Net | Connected pins | Note |
+| --- | --- | --- |
+| `/S1/A_TIP` | J1.T, R1.1, R3.1 | Input A, 1 MΩ to ground |
+| `/S1/B_TIP` | J2.T, R2.1, R4.1 | Input B, 1 MΩ to ground |
+| `/S1/A_SEL` | R1.2, SW1.3 | After 470 Ω, to the lower toggle pin |
+| `/S1/B_SEL` | R2.2, SW1.1 | After 470 Ω, to the upper toggle pin |
+| `/S1/COM` | SW1.2, R5.1, R6.1 | Common contact, 10 MΩ to ground |
+| `/BUF1` | R6.2, D3.3, U1.3 | After 4.7 kΩ, clamped to the rails |
+| `/DRV1` | U1.1, C5.1, R7.1 | Driver, before its 1 kΩ |
+| `/FB1` | U1.2, C5.2, R8.2 | Feedback |
+| `/S1/OUT` | J3.T, R7.2, R8.1 | R8 has its own track from the jack pad |
+| `/AMP/PARK` | U1.6, U1.7 | Spare section, input on ground |
+| `/PWR/POS_RAW`, `/PWR/POS_D` | P1.9, P1.10, D1.2; D1.1, F1.1 | +12 V entry |
+| `/PWR/NEG_RAW`, `/PWR/NEG_D` | P1.1, P1.2, D2.1; D2.2, F2.1 | −12 V entry |
+| `VCC` | F1.2, C1.1, C3.1, D3.2, U1.8 | About +12 V |
+| `VEE` | F2.2, C2.2, C4.2, D3.1, U1.4 | About −12 V |
+| `GND` | P1.3 to P1.8, all jack sleeves, J1.TN, J2.TN, R3.2, R4.2, R5.2, C1.2, C2.1, C3.2, C4.1, U1.5 | Copper pour on both sides |
+| none | J3.TN | Switch contact of the output, deliberately open |
+
+[Parts list](/docs/project/tzdm-ab-1u/bom/)
+
+## Power cable: red stripe at the bottom
+
+The shroud stops a plug from sitting one row off. The rear is marked `-12 V RED STRIPE` at the bottom, `+12V` beside pins 9 and 10, and `1` at pin 1. **Check the key slot of the bought header against pin 1 before you solder it:** its drawing does not prove which side the slot is on. The diodes block reversed supplies.
+
+The shroud ends 0.05 mm inside the panel edge. With all tolerances and the jacks pushed fully to the right it still stays 0.03 mm inside this module's slot.
+
+## 5HP is too narrow for the shrouded header
+
+Even with the parts touching, the board would have to be 26.3 mm wide, and with the drawn clearances 27.2 mm. A 5HP panel carries 24.8 mm. The unshrouded header alone would not rule out 5HP: the panel parts and that header need 23.15 mm. Whether the rear parts would then still fit was not studied.
+
+## Digital checks pass
+
+KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences from the schematic. A fresh build reproduces every committed file. Silkscreen clipping is ignored for the outline of the header, which crosses the board edge.
+
+| Clearance | Nominal, mm | Worst, mm |
+| --- | --- | --- |
+| Toggle body to the body of jack A | 0.41 | 0.01 |
+| Jack pad to another jack body | 0.185 | 0.035 |
+| Header solder pad to the body of the OUT jack, front | 0.28 | 0.13 |
+| Jack or toggle body to board edge | 0.275 | 0.025 |
+| Board to rail lip, jacks centred | 0.45 | 0.25 |
+| Toggle nut to the panel edge | 0.00 | −0.20 |
+| Lever tip to a Ø8 mm plug, lever up | 5.8 | – |
+| Lever tip to a Ø8 mm plug, lever down | 4.3 | – |
+| Lever tip to a Ø10 mm plug, lever down | 3.3 | – |
+| Plug to plug, Ø8 mm | 2.98 | 2.38 |
+| Plug to plug, Ø10 mm | 0.98 | 0.38 |
+
+| Thread left in front of the nut | Nominal, mm | Worst, mm |
+| --- | --- | --- |
+| Jack, 1.6 mm FR-4 panel | 1.80 | 1.39 |
+| Jack, 2.0 mm aluminium panel | 1.40 | 1.05 |
+| Toggle, 1.6 mm FR-4 panel | 1.98 | 1.07 |
+| Toggle, 2.0 mm aluminium panel | 1.58 | 0.73 |
+
+All 52 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-ab-1u/test/fit-report.md`.
+
+## Before you build
+
+- **Check the lever direction with a meter.** That lever up selects A is read from a small picture in the toggle catalogue. A wrong reading only exchanges A and B.
+- **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
+- **Toggle contacts are silver.** They carry only microamps here, and tarnish can make them noisy. The gold version 2MS1T1B1M2RES has the same body and is the better choice if you can buy it.
+- **Trial sizes:** jack nut and washer, plug, screw head, lever swing and cable bend have no supplier source.
+- **Turn the toggle nut** so that a flat faces the panel edge. A corner can otherwise reach 0.2 mm past it.
+- **Solder order:** rear surface-mount parts, then the header from the front, then the jacks and the toggle in the tightened panel. The jack bodies cover the way to the header joints.
+- **Do not patch a supply voltage into the output.** A hard external ±12 V can overload the 1 kΩ output resistor. A short to ground is safe.
