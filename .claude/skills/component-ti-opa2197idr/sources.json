@@ -53,9 +53,9 @@
       "physical_pdf_page_index": 0,
       "printed_page_label": "web page",
       "locator": "Identity section: page title row for C139363",
-      "evidence_extract": "Title row names OPA2197IDR, Texas Instruments, SOIC-8. Distributor identity only; no electrical authority. The JLCPCB part page read the same day (SHA-256 63aa74e4303312e9dbcb8d478de0c1c5f4b7551f805e3138ec5684c957a14736) shows library type Extended, stockCount 911 and overseasStockCount 215.",
+      "evidence_extract": "Title row names OPA2197IDR, Texas Instruments, SOIC-8. Distributor identity only; no electrical authority. The JLCPCB part page read the same day (SHA-256 63aa74e4303312e9dbcb8d478de0c1c5f4b7551f805e3138ec5684c957a14736) shows library type Extended, overseasStockCount 215.",
       "refresh_policy": "VOLATILE-HTML",
-      "identity_extract_sha256": "e8dd6e2eaedf31337364b21b6ef5603e59554c02299b6216129549f55726a147",
+      "identity_extract_sha256": "6d0aeea72f1ddebf48bdc00e209834ab3718d1c1d012633e6ad25bbf117e6330",
       "refresh_note": "Stock and price on this server-rendered page are not deterministic across time; the hash identifies only the inspected bytes."
     }
   ]

@@ -34,7 +34,7 @@ What the numbers do not cover:
 
 TI does not allow its model to be redistributed. The script downloads it and checks its hash, and `--check` confirms offline that the recorded results belong to the current circuit.
 
-## Both schematics pass their checks
+## Both schematics and boards pass their checks
 
 `bash verification/kicad.sh` runs with KiCad 10.0.9:
 
@@ -44,10 +44,15 @@ TI does not allow its model to be redistributed. The script downloads it and che
 | Electrical rules | No finding on either schematic |
 | Netlist | Every signal path is traced from jack to jack by data sheet pin numbers, including both toggle contacts, feedback, clamp, supply polarity and fuses. The two switches of the 3U share no net except ground and the supplies |
 | Board tools | Trial boards: parity, stable output, parts on the right side, conflicts reported |
+| 1U and 3U boards | Design rules with schematic parity: 0 violations, 0 unconnected. The nets on the copper match the circuit, both ground pours are filled, and a fresh build gives identical files |
 
-Deliberately broken copies, such as exchanged toggle contacts, swapped supply pins, a reversed diode, feedback from the wrong side of a resistor or joined switches, must be rejected.
+Deliberately broken copies, such as exchanged toggle contacts, swapped supply pins, a reversed diode, feedback from the wrong side of a resistor, joined switches or overlapping parts, must be rejected.
 
-`bash verification/validate.sh` checks the simulation record, component evidence, generated pages, links and what the site publishes. It needs no KiCad.
+## Both boards fit on paper
+
+The fit checks take positions from the saved board and panel files and add drawing tolerances. They cover jacks, toggles, header, cable socket, rear parts, panel, plugs, the lever and the neighbouring module. The results and the smallest margins are on the [1U](/docs/project/tzdm-ab-1u/#digital-checks-pass) and [3U](/docs/project/tzdm-ab-3u/#digital-checks-pass) pages.
+
+`bash verification/validate.sh` runs them, and also checks the simulation record, component evidence, parts lists, 3D model hashes, generated pages, links and what the site publishes. It needs no KiCad.
 
 ## Physical checks: NOT RUN
 

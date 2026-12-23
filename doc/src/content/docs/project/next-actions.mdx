@@ -4,9 +4,9 @@ description: "What is done, what is open, and what holds a prototype order."
 sidebar_position: 5
 ---
 
-## The circuit is done; the boards come next
+## The digital design is complete
 
-Circuit, simulation, parts evidence and checks are in the repository. Boards, panels, 3D models and parts lists follow. The [build epic](https://github.com/Takazudo/tzdm-ab/issues/1) has the plan.
+Circuit, simulation, both boards and panels, 3D models, parts lists and checks are in the repository. The [build epic](https://github.com/Takazudo/tzdm-ab/issues/1) has the record. The site is not live yet.
 
 ## Holds before any prototype order
 
@@ -16,14 +16,18 @@ Circuit, simulation, parts evidence and checks are in the repository. Boards, pa
 | The lever direction comes from a small picture in the catalogue. The common contact on pin 2 is printed | Check one toggle with a meter |
 | The toggle has silver contacts, and this circuit switches microamps. The catalogue gives no minimum current | Test weak signals, or use the gold version 2MS1T1B1M2RES in the same holes |
 | 1U: the side of the key slot against pin 1 of the shrouded header is an assumption | Look at one header and one cable |
+| At the tolerance limits both boards have clearances of only a few hundredths of a millimetre, and the 1U header shroud can reach 0.07 mm into the next module's space | Measure real jacks and toggles, then fit one board. The [1U](/docs/project/tzdm-ab-1u/#digital-checks-pass) and [3U](/docs/project/tzdm-ab-3u/#digital-checks-pass) pages list them |
+| 3U: the board hangs on the jacks near its left edge, away from the power header | Plug and unplug the cable on a real board |
 | Jack nut, washer, plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
 | The mated height of the power cable is estimated | Measure a cable on the header |
+| Rotations in the placement files are KiCad's | Compare with the assembly house's preview |
+| Panel material and thickness are open; 1.6 mm FR-4 and 2.0 mm aluminium both leave enough thread | Choose with the panel artwork |
 | WQP518MA has no adopted order code | Choose a supplier and an exact orderable string |
 | The pin numbers of the clamp BAV199-7-F are not printed in its data sheet | Check one part with a meter |
 | The fuse data sheet was read from a distributor copy only | Read the Littelfuse original |
 
-The [first power-up](/docs/project/how-to-use/#test-a-new-board-outside-the-case-first) lists the bench tests.
+The [stock snapshot](/docs/project/parts-stock/) shows which lines are scarce. The [first power-up](/docs/project/how-to-use/#test-a-new-board-outside-the-case-first) lists the bench tests.
 
 ## Later work
 
-- Panel artwork. It must mark A, B, OUT and the lever direction.
+- Panel artwork. It must mark A, B, OUT and the lever direction, and on the 3U which parts belong to each switch.
