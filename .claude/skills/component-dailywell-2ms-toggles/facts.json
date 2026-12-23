@@ -39,7 +39,7 @@
         "maximum": 85
       },
       "unit": "degC",
-      "conditions": "Printed for the 2M series under SPECIFICATIONS as \"OPERATING TEMPERATURE: -40°C to 85°C.\"; no further condition is printed. The copy is retained from a third-party host (MANUFACTURER_MIRROR), not the maker's own byte stream, and the maker-hosted 2M Series file is SOURCE UNAVAILABLE, so the line is not promoted to primary-source confirmation. Says what the maker prints, not what the part reaches.",
+      "conditions": "Printed for the 2M series under SPECIFICATIONS as \"OPERATING TEMPERATURE: -40°C to 85°C.\"; no further condition is printed. The copy is retained from a third-party host (MANUFACTURER_MIRROR), not the maker's own byte stream, and the maker-hosted 2M Series file is SOURCE UNAVAILABLE, so the line is not promoted to primary-source confirmation. Says what the maker prints, not what the part reaches in this unvalidated draft instrument.",
       "locator": "Section SPECIFICATIONS, row OPERATING TEMPERATURE, physical page 0, printed p.24",
       "provenance": "UNVERIFIED",
       "verdict": "UNSOURCED",

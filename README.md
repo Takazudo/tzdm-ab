@@ -1,5 +1,7 @@
 # tzdm-ab
 
+**Look at [tzdm-central](https://github.com/Takazudo/tzdm-central#readme) first.** It has the index of all tzdm modules, the shared parts and circuits, the common dimensions and rules, and the combined holds. This repository holds only what belongs to tzdm-ab.
+
 Manual A/B switch with buffered outputs for Takazudo Modular (tzdm), in two variants:
 
 | Variant | Format | Function |

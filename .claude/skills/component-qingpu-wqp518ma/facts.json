@@ -20,7 +20,7 @@
       "record_id": "rec-wqp518ma",
       "source_id": "src-wqp518ma-primary-unavailable",
       "class": "PROJECT_STATE",
-      "value": "Specification string WQP518MA maps to manufacturer model WQP-WQP518MA (LCSC C53058333); the exact orderable string and code are not adopted.",
+      "value": "Specification string WQP518MA maps to manufacturer model WQP-WQP518MA; the exact orderable string and order code are not adopted.",
       "unit": "NONE",
       "conditions": "No manufacturer-hosted part list.",
       "locator": "Requested table: manufacturer orderable list (unavailable)",
