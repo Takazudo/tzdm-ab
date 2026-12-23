@@ -377,9 +377,9 @@ After a board or panel change, rebuild the variant with its `cad/build.py`, then
 
 ## Deployment
 
-The site will go to a static Cloudflare Worker named `tzdm-ab`, at <https://tzdm-ab.zudolab.dev>. This is the same rule as for the other tzdm modules: Worker name and subdomain both equal the repository name.
+The site goes to a static Cloudflare Worker named `tzdm-ab`, at <https://tzdm-ab.zudolab.dev>. This is the same rule as for the other tzdm modules: Worker name and subdomain both equal the repository name.
 
-Once enabled, every push to `main` runs the `production` job in `.github/workflows/docs.yml`. It uses:
+Every push to `main` runs the `production` job in `.github/workflows/docs.yml`. It uses:
 
 | Where | Setting |
 | --- | --- |
@@ -387,4 +387,4 @@ Once enabled, every push to `main` runs the `production` job in `.github/workflo
 | GitHub repository variable | `AB_PRODUCTION_ENABLED` = `true` |
 | Cloudflare Worker `tzdm-ab`, custom domain | `tzdm-ab.zudolab.dev`, attached by hand |
 
-The site is not live yet: none of these settings exist, and the `production` job is skipped until the variable is `true`. They are made together for all remaining tzdm modules at the end. `bash verification/smoke.sh` then compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.
+First published on 2026-12-23 from `9c80384` ([run](https://github.com/Takazudo/tzdm-ab/actions/runs/51393872321)). `bash verification/smoke.sh` compares the live site with a build of the same commit. To stop publishing, set the variable to `false`, then restore an earlier version in the Worker's deployments.

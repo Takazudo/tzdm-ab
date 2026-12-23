@@ -11,7 +11,7 @@ Manual A/B switch with buffered outputs for Takazudo Modular (tzdm), in two vari
 
 The digital design of both variants is complete. Nothing is ordered, built or measured.
 
-- [Documentation](doc/src/content/docs/project/index.mdx). The site is not live yet ([deployment](circuit/WORKFLOW.md#deployment))
+- [Documentation site with 3D viewers](https://tzdm-ab.zudolab.dev/) ([source](doc/src/content/docs/project/index.mdx), [deployment](circuit/WORKFLOW.md#deployment))
 - [Shared hardware and tools](hardware/shared/README.md)
 - [Workflow](circuit/WORKFLOW.md)
 
