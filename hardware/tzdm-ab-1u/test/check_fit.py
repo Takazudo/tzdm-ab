@@ -140,7 +140,7 @@ def evaluate(d: dict) -> list[tuple]:
     disc = lambda r, dia: ('circle', *axis[r], dia)
     nut = {r: G.P[kind[r]]['nut_d'] for r in front}
     thread = {'jack': JACK['thread_d'], 'toggle': TOGGLE['bushing_d']}
-    screws = [('circle', *holes[h][:2], SCREW_HEAD_D) for h in fixing]
+    screws = [('circle', x + slide, y, SCREW_HEAD_D) for x, y, length, _ in map(holes.get, fixing) for slide in ((3.0 - length) / 2, 0, (length - 3.0) / 2)]  # both ends of the slot too
     tips = lever_tips(parts['SW1'])
     # The smallest nominal gap is not always the smallest worst case when the tolerances differ.
     least = lambda gaps: min(gaps, key=lambda g: g[0] - g[1])
@@ -149,10 +149,11 @@ def evaluate(d: dict) -> list[tuple]:
     add('panel size', f'Panel is {L.PANEL_W:.2f} x {L.PANEL_H:.2f}', -max(abs(pw - L.PANEL_W), abs(ph - L.PANEL_H)), 0, 0)
     slots = [holes['H1'], holes['H2']]
     off = max(abs(a - b) for slot, want in zip(slots, L.FIX) for a, b in zip(slot, (*want, L.FIX_L, L.FIX_D)))
-    add('screw slots', f'Screw slots {L.FIX_L} x {L.FIX_D}, top right and bottom left, 3.505 from the side and 3.0 from the edge', -off, 0, -0.01)
+    add('screw slots', f'Screw slots {L.FIX_L} x {L.FIX_D}, top right and bottom left, {L.FIX_X} from the side and 3.0 from the edge', -off, 0, -0.01)
     add('slot to side', 'Panel material beside a screw slot, at its round end', min(min(x, L.PANEL_W - x) - length / 2 for x, _, length, _ in slots), EDGE_TOL + BORE_TOL / 2, 0.5)
-    add('slot on strip', 'Slot beyond an M3 screw of a threaded strip (holes 2.42 + 5.08 n from the left side)',
-        min((length - 3.0) / 2 - min(abs(x - 2.42 - L.HP * n) for n in range(20)) for x, _, length, _ in slots), 0, 0)
+    apart = abs(slots[0][0] - slots[1][0])
+    add('slot on strip', 'Play of an M3 screw in both slots on a threaded strip, holes every 5.08',
+        (min(s[2] for s in slots) - 3.0 - abs(apart - L.HP * round(apart / L.HP))) / 2, 0, 0)
     add('bore axis', 'Panel bore to jack or toggle axis offset, limit 0.05', -max(math.dist(holes[f'B_{r}'][:2], axis[r]) for r in front), 0, -0.05)
     add('bore play', 'Radial play of the jack thread in its bore', min((holes[f'B_{r}'][2] - thread['jack']) / 2 for r in jacks), (BORE_TOL + BODY_TOL) / 2, 0)
     add('toggle bore play', 'Radial play of the toggle bushing in its bore',
@@ -304,8 +305,8 @@ def mutations(d):
     tx, ty, td = holes['B_SW1']
     yield 'panel 0.5 too wide', 'panel size', change(d, panel=(0.0, 0.0, L.PANEL_W + 0.5, L.PANEL_H))
     yield 'slot shifted 0.5', 'screw slots', drill(H1=(holes['H1'][0] - 0.5, *holes['H1'][1:]))
-    yield 'slot 0.2 nearer to the side', 'slot to side', drill(H2=(holes['H2'][0] - 0.2, *holes['H2'][1:]))
-    yield 'slot between two screws', 'slot on strip', drill(H1=(holes['H1'][0] - 2.4, *holes['H1'][1:]))
+    yield 'slot 0.4 nearer to the side', 'slot to side', drill(H2=(holes['H2'][0] - 0.4, *holes['H2'][1:]))
+    yield 'round hole in place of a slot', 'slot on strip', drill(H1=(*holes['H1'][:2], L.FIX_D, L.FIX_D))
     yield 'toggle bore shifted 0.2', 'bore axis', drill(B_SW1=(tx + 0.2, ty, td))
     yield 'bore too small', 'bore play', drill(B_J1=(bx, by, 6.2))
     yield 'toggle bore 5.0', 'toggle bore play', drill(B_SW1=(tx, ty, 5.0))

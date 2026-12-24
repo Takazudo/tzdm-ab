@@ -23,9 +23,9 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Check | Nominal | Worst | Limit on worst |
 | --- | --- | --- | --- |
 | Panel is 30.00 x 39.65 | 0.000 | 0.000 | 0.00 |
-| Screw slots 5.7 x 3.2, top right and bottom left, 3.505 from the side and 3.0 from the edge | 0.000 | 0.000 | -0.01 |
-| Panel material beside a screw slot, at its round end | 0.655 | 0.505 | 0.50 |
-| Slot beyond an M3 screw of a threaded strip (holes 2.42 + 5.08 n from the left side) | 0.025 | 0.025 | 0.00 |
+| Screw slots 10.28 x 3.2, top right and bottom left, 6.045 from the side and 3.0 from the edge | 0.000 | 0.000 | -0.01 |
+| Panel material beside a screw slot, at its round end | 0.905 | 0.755 | 0.50 |
+| Play of an M3 screw in both slots on a threaded strip, holes every 5.08 | 2.435 | 2.435 | 0.00 |
 | Panel bore to jack or toggle axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
 | Radial play of the jack thread in its bore | 0.300 | 0.175 | 0.00 |
 | Radial play of the toggle bushing in its bore | 0.285 | 0.110 | 0.00 |
@@ -45,15 +45,15 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Jack or toggle body to rail lip, jacks pushed fully up or down | 0.725 | 0.050 | 0.00 |
 | Nut to nut (jack dia 8 trial, toggle 8 across corners) | 0.954 | 0.754 | 0.50 |
 | Plug to plug (dia 8 trial) | 2.925 | 2.325 | 0.00 |
-| Screw head (dia 5.5 trial) to plug (dia 8 trial) | 5.031 | 4.431 | 0.00 |
+| Screw head (dia 5.5 trial) to plug (dia 8 trial) | 4.676 | 4.076 | 0.00 |
 | Tip of the lever, up, to the nearest plug (dia 8 trial) | 5.832 | 5.832 | 4.00 |
 | Tip of the lever, down, to the nearest plug (dia 8 trial) | 4.257 | 4.257 | 4.00 |
 | Plug to plug (dia 10), reported only | 0.925 | 0.325 | none |
-| Screw head (dia 5.5 trial) to plug (dia 10), reported only | 4.031 | 3.431 | none |
+| Screw head (dia 5.5 trial) to plug (dia 10), reported only | 3.676 | 3.076 | none |
 | Tip of the lever, up, to the nearest plug (dia 10), reported only | 4.832 | 4.832 | none |
 | Tip of the lever, down, to the nearest plug (dia 10), reported only | 3.257 | 3.257 | none |
 | Toggle nut to plug (dia 8) | 0.954 | 0.254 | 0.00 |
-| Screw head to the lever tip | 16.576 | 16.576 | 4.00 |
+| Screw head to the lever tip | 14.899 | 14.899 | 4.00 |
 | Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
 | Toggle nut (8.00 across corners) inside the panel side edge | 0.000 | -0.200 | -0.24 |
 | Header pad copper to a jack body, front | 0.280 | 0.130 | 0.10 |
