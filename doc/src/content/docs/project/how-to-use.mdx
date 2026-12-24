@@ -24,16 +24,16 @@ Two outputs joined by a stackable cable drive each other. The current stays belo
 - **3U:** the header has no shroud. A cable shifted by one row is not blocked and shorts a rail of the case to ground. Check that no pin stands outside the socket before you switch on.
 - A fully reversed cable is blocked by a diode in each rail on both variants.
 
-## Solder the header before the jacks and the toggle
+## JLCPCB assembles the board, the panel comes last
 
 Nobody has built a board yet, and the [holds](/docs/project/next-actions/#holds-before-any-prototype-order) come first.
 
-1. Solder the surface-mount parts on the rear.
-2. Put the header on the rear and solder it from the front.
-3. Put every jack and toggle into the board from the front. Do not solder.
-4. Lower the panel over the threads and fit the washers and nuts finger tight. Centre the parts in the panel holes.
-5. Check that the jacks sit flat on the board and on the panel. The toggle body is 0.36 mm shorter than a jack, so it does not touch the panel. Then tighten the nuts.
-6. Solder the jacks and the toggle from the rear. Tightening the nuts after soldering would strain the joints.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. Compare the key slot of the header with pin 1.
+3. Put a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints) over the thread of each toggle. It fills the 1.4 mm between its body and the panel.
+4. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+5. Tighten the toggle nuts last.
 
 ## Test a new board outside the case first
 

@@ -6,11 +6,11 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 
 | Depth behind the panel | Nominal | Worst |
 | --- | --- | --- |
-| Rear surface-mount parts | 13.0 | 13.3 |
-| Jack terminals | 12.5 | 12.8 |
-| Shrouded header, no cable | 19.5 | 20.0 |
-| Cable socket and strain relief | 28.7 | 29.9 |
-| Same, plus trial cable bend | 38.7 | 41.9 |
+| Rear surface-mount parts | 14.0 | 14.3 |
+| Jack terminals | 13.5 | 13.8 |
+| Shrouded header, no cable | 20.5 | 21.0 |
+| Cable socket and strain relief | 29.7 | 30.9 |
+| Same, plus trial cable bend | 39.7 | 42.9 |
 
 | Part | X | Y | Rotation |
 | --- | --- | --- | --- |
@@ -27,9 +27,10 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Panel material beside a screw slot, at its round end | 0.905 | 0.755 | 0.50 |
 | Play of an M3 screw in both slots on a threaded strip, holes every 5.08 | 2.435 | 2.435 | 0.00 |
 | Panel bore to jack or toggle axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
-| Radial play of the jack thread in its bore | 0.300 | 0.175 | 0.00 |
-| Radial play of the toggle bushing in its bore | 0.285 | 0.110 | 0.00 |
-| Toggle nut (7.00 across flats) beyond its bore, on the radius | 0.800 | 0.700 | 0.50 |
+| Radial play of the jack thread in its bore | 0.500 | 0.375 | 0.00 |
+| Step of the jack beyond the edge of its hole, at the corners | 1.500 | 0.800 | 0.50 |
+| Radial play of the toggle bushing in its bore | 0.485 | 0.310 | 0.00 |
+| Toggle nut (7.00 across flats) beyond its bore, on the radius | 0.600 | 0.500 | 0.50 |
 | Jack or toggle body to another body | 0.410 | 0.010 | 0.00 |
 | Jack or toggle pad copper to another body | 0.185 | 0.035 | 0.00 |
 | Sleeve tab to another body | 0.750 | 0.450 | 0.00 |
@@ -39,11 +40,12 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Jack or toggle body to board edge, top and bottom | 0.275 | 0.025 | 0.00 |
 | Pad copper to board edge (JLCPCB minimum 0.20) | 0.315 | 0.215 | 0.20 |
 | Board to panel side edge, jacks centred (the 30.48 slot is 0.48 wider than the panel) | 0.100 | -0.100 | -0.10 |
-| Same, jacks pushed fully sideways, reported only | 0.100 | -0.525 | none |
+| Same, jacks pushed fully sideways, reported only | 0.100 | -0.725 | none |
 | Board to rail lip, jacks centred | 0.450 | 0.250 | 0.00 |
-| Same, jacks pushed fully up or down, reported only | 0.450 | -0.175 | none |
-| Jack or toggle body to rail lip, jacks pushed fully up or down | 0.725 | 0.050 | 0.00 |
-| Nut to nut (jack dia 8 trial, toggle 8 across corners) | 0.954 | 0.754 | 0.50 |
+| Same, jacks pushed fully up or down, reported only | 0.450 | -0.375 | none |
+| Jack or toggle body to rail lip, jacks centred | 0.725 | 0.475 | 0.00 |
+| Same, jacks pushed fully up or down, reported only | 0.725 | -0.150 | none |
+| Washer or nut to the next one (jack washer dia 9, toggle nut 8 across corners) | 0.454 | 0.254 | 0.20 |
 | Plug to plug (dia 8 trial) | 2.925 | 2.325 | 0.00 |
 | Screw head (dia 5.5 trial) to plug (dia 8 trial) | 4.676 | 4.076 | 0.00 |
 | Tip of the lever, up, to the nearest plug (dia 8 trial) | 5.832 | 5.832 | 4.00 |
@@ -62,8 +64,9 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Shroud to jack or toggle pad copper, rear | 0.705 | 0.630 | 0.20 |
 | Shroud inside the panel side edge, jacks centred | 0.050 | -0.125 | -0.24 |
 | Shroud inside the board edge, top and bottom | 0.650 | 0.400 | 0.00 |
-| Shroud to the next module's space, jacks and panel pushed fully sideways | 0.530 | -0.070 | -0.10 |
-| Shroud to rail lip, jacks pushed fully up or down | 1.100 | 0.425 | 0.00 |
+| Shroud to the next module's space, panel pushed sideways, jacks centred | 0.530 | 0.355 | -0.10 |
+| Same, jacks pushed fully sideways too, reported only | 0.530 | -0.270 | none |
+| Shroud to rail lip, jacks pushed fully up or down | 1.100 | 0.225 | 0.00 |
 | Cable socket inside the outline of the shroud | 1.450 | 1.225 | 0.50 |
 | Rear part courtyard to jack or toggle terminal hole (the courtyard already adds 0.25 around the part) | 0.425 | 0.425 | 0.10 |
 | Rear part pad to jack, toggle or header pad copper (hand soldering) | 0.325 | 0.325 | 0.30 |
@@ -75,11 +78,10 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Margin to 4.0 between a 470 Ohm or 1 MOhm input pad and its jack tip pad | 1.411 | 1.411 | 0.00 |
 | Margin to 5.0 between the 1 k output pad and the OUT tip pad | 2.112 | 2.112 | 0.00 |
 | Margin to 3.0 between the 1 nF pads and the op amp pins | 0.908 | 0.908 | 0.00 |
-| Jack thread left in front of the trial nut, 2.0 mm aluminium panel | 1.400 | 1.050 | 0.50 |
-| Jack nut starts past the unthreaded collar, 2.0 mm aluminium panel | 1.300 | 1.050 | 0.00 |
-| Toggle thread left in front of its nut and washer, 2.0 mm aluminium panel | 1.580 | 0.730 | 0.50 |
+| Jack thread left in front of the trial nut, 1.5 mm aluminium panel | 0.700 | 0.350 | 0.30 |
+| Toggle thread left in front of its nut and washer, 1.5 mm aluminium panel | 1.080 | 0.230 | 0.00 |
 | Terminal length past the board rear, jack and toggle | 1.450 | 1.290 | 0.50 |
 
 Offsets, size errors and counts are shown as negative numbers. The lever rows are nominal: the 4.0 of finger room is itself a trial value.
 
-Tolerances: jack body 0.15 and toggle body 0.25 per edge (drawings), board and panel outline 0.1 per edge (JLCPCB regular routing, ±0.2 per dimension, read 2026-12-22), bore 0.1 on diameter, largest jack shift in the bores 0.425, panel shift on M3 screws 0.10, plugs 0.6, nut 0.1, cable socket 0.15, shroud 0.075 and 0.15 per edge (drawing), mated height 0.9, cable bend 2.0 (trial). The lever swing of 15 degrees to each side, a reach of 3.8, and the jack nut, jack washer, screw head, plug and bore values are project trials without a supplier source.
+Tolerances: jack body 0.15 and toggle body 0.25 per edge (drawings), board and panel outline 0.1 per edge (JLCPCB regular routing, ±0.2 per dimension, read 2026-12-22), bore 0.1 on diameter, largest jack shift in the bores 0.625, panel shift on M3 screws 0.10, plugs 0.6, nut 0.1, cable socket 0.15, shroud 0.075 and 0.15 per edge (drawing), mated height 0.9, cable bend 2.0 (trial). The lever swing of 15 degrees to each side, a reach of 3.8, and the jack nut, jack washer, screw head, plug and bore values are project trials without a supplier source.
