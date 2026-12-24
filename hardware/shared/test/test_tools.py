@@ -100,8 +100,7 @@ def exercise(T, X, G, verify, work: Path, variant: str) -> None:
     assert any('B_Paste' in f for f in X.gerbers(pcb, out / 'gerber')), 'no rear paste layer'
     X.bom(pcb, out / 'bom.csv')
     X.placement(pcb, out / 'placement.csv')
-    listed = {row.split(',')[0] for row in (out / 'placement.csv').read_text().splitlines()[1:]}
-    assert listed == {r for r in kinds if r[0] not in 'JSP'}, 'the placement file does not list exactly the surface-mount parts'
+    X.check_placement(pcb, out / 'bom.csv', out / 'placement.csv')
     X.assembly_drawing(pcb, out / 'assembly.svg', variant)
     X.layer_svg(pcb, out / 'rear.svg', 'B.Cu,B.Silkscreen,Edge.Cuts', mirror=True)
     X.render(pcb, out / 'rear.png', 'bottom', 600, 900)
