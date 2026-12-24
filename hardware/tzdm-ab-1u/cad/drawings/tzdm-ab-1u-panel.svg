@@ -2,14 +2,14 @@
 <style>text{font:1.7px sans-serif;fill:#111}.mid{text-anchor:middle}.end{text-anchor:end}rect,circle,path{fill:none;stroke:#111;stroke-width:.15}.dim{stroke:#777;stroke-width:.08}</style>
 <rect width="100%" height="100%" style="fill:#fff;stroke:none"/>
 <rect x="24" y="10" width="30" height="39.65"/>
-<rect x="47.645" y="11.4" width="5.7" height="3.2" rx="1.6"/>
-<path d="M49.495 13h2M50.495 12v2"/>
-<path class="dim" d="M50.495 13H57"/>
-<text x="57.5" y="13.6" class="">X 26.50  Y 3.000</text>
-<rect x="24.655" y="45.05" width="5.7" height="3.2" rx="1.6"/>
-<path d="M26.505 46.65h2M27.505 45.65v2"/>
-<path class="dim" d="M27.505 46.65H21"/>
-<text x="20.5" y="47.25" class="end">X 3.50  Y 36.650</text>
+<rect x="42.815" y="11.4" width="10.28" height="3.2" rx="1.6"/>
+<path d="M46.955 13h2M47.955 12v2"/>
+<path class="dim" d="M47.955 13H57"/>
+<text x="57.5" y="13.6" class="">X 23.95  Y 3.000</text>
+<rect x="24.905" y="45.05" width="10.28" height="3.2" rx="1.6"/>
+<path d="M29.045 46.65h2M30.045 45.65v2"/>
+<path class="dim" d="M30.045 46.65H21"/>
+<text x="20.5" y="47.25" class="end">X 6.04  Y 36.650</text>
 <rect x="33.65" y="20.5" width="6.6" height="6.6" rx="3.3"/>
 <path d="M35.95 23.8h2M36.95 22.8v2"/>
 <text x="36.95" y="22.5" class="mid">J1</text>
@@ -32,6 +32,6 @@
 <text x="20.5" y="24.13" class="end">X 4.00  Y 13.530</text>
 <text x="2" y="54.65">tzdm-ab-1u panel, front view, mm from the top-left corner</text>
 <text x="2" y="57.25">Outline 30.00 x 39.65</text>
-<text x="2" y="59.85">Jack bores 3 x dia 6.6, toggle bore dia 5.4, 2 slots 5.7 x 3.2</text>
+<text x="2" y="59.85">Jack bores 3 x dia 6.6, toggle bore dia 5.4, 2 slots 10.28 x 3.2</text>
 <text x="2" y="62.45">Review drawing. Physical hold: not for ordering.</text>
 </svg>
