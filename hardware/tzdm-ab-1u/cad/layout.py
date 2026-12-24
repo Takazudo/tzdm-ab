@@ -34,7 +34,7 @@ FRONT = {
 }
 JACKS = {r: v for r, v in FRONT.items() if r[0] == 'J'}
 JACK_BORE_D = 7.0         # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
-TOGGLE_BORE_D = 5.4       # bushing dia 4.83, as on tzdm-osc
+TOGGLE_BORE_D = 5.8                 # thread 4.83, 0.5 of room like the jacks; its lock washer of 7.87 hides the rest
 BORES = {r: (x, y, JACK_BORE_D if r in JACKS else TOGGLE_BORE_D) for r, (x, y, _) in FRONT.items()}
 
 # Shrouded header: centred on the board height, its solder pads between the OUT jack body and the board edge. Pin 1 is

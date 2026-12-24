@@ -152,7 +152,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "panel:NPTH_D5.40"
+	(footprint "panel:NPTH_D5.80"
 		(layer "F.Cu")
 		(uuid "f69679d5-a301-5115-8e88-d300c14d5066")
 		(at 104 113.53)
@@ -204,8 +204,8 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 5.4 5.4)
-			(drill 5.4)
+			(size 5.8 5.8)
+			(drill 5.8)
 			(layers "*.Cu" "*.Mask")
 			(uuid "e925d972-3464-5bb1-9379-f56e43f6a90f")
 		)

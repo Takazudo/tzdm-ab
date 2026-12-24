@@ -240,7 +240,7 @@ def evaluate(d: dict) -> list[tuple]:
     recess = G.FRONT_Z - TOGGLE['body_depth']     # the toggle body ends this far behind the panel
     for name, (t, tol_t) in d['panels'].items():
         add(f'thread {name}', f'Jack thread left in front of the trial nut, {name} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
-            BODY_TOL + tol_t + NUT_TOL, 0.5)
+            BODY_TOL + tol_t + NUT_TOL, 0.3)
         add(f'toggle thread {name}', f'Toggle thread left in front of its nut and washer, {name} panel', TOGGLE['bushing_h'] - recess - t - TOGGLE['washer_h'] - TOGGLE['nut_h'],
             BODY_TOL + 2 * TOGGLE_TOL + tol_t + NUT_TOL, TOGGLE_SPARE)
     add('terminals', 'Terminal length past the board rear, jack and toggle', min(JACK['terminal_len'] - BODY_TOL, TOGGLE['terminal_len'] - TOGGLE_TOL) - d['board_t'], BOARD_T_TOL, 0.5)

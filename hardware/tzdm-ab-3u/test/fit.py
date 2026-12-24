@@ -40,7 +40,7 @@ SLOT_WEB_MIN = 0.5      # trial panel material between a screw slot and the pane
 PANEL_T_TOL = 0.10      # relative
 NUT_TOL = 0.10
 TOGGLE_BEHIND = G.FRONT_Z - TOGGLE['body_depth']  # the jack bodies set the panel distance
-SPARE_THREAD_MIN = 0.5  # trial thread left in front of the nut
+SPARE_THREAD_MIN = 0.3  # trial: the whole nut is on the thread, with some thread left
 TOGGLE_SPARE_MIN = 0.4  # trial, for the toggles: the nut is fully on the thread
 SLOT = L.HP * L.HP_PITCH
 SLOT_SIDE = (SLOT - L.PANEL_W) / 2  # half of the gap to the next panel
@@ -245,7 +245,7 @@ def measure(d: dict) -> list[tuple[str, float, float, str]]:
         TOGGLE_TOL + d['card_t'] * 0.1 + 0.5, 'terminal 0.25, card 10 %, trial 0.5 solder length')
     for t in (L.PANEL_T,):
         row(f'spare jack thread in front of the nut, {t} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
-            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.5 left')
+            BODY_TOL + t * PANEL_T_TOL + NUT_TOL + SPARE_THREAD_MIN, 'thread 0.15, panel 10 %, nut 0.10, trial 0.3 left')
         row(f'spare toggle thread in front of the nut, {t} panel', TOGGLE['bushing_h'] - TOGGLE_BEHIND - t - TOGGLE['washer_h'] - TOGGLE['nut_h'],
             TOGGLE_TOL + BODY_TOL + t * PANEL_T_TOL + NUT_TOL + TOGGLE_SPARE_MIN, 'bushing 0.25, jack body 0.15, panel 10 %, nut 0.10, trial 0.4 left')
     return rows

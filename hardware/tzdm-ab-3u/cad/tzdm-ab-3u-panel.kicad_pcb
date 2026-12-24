@@ -92,7 +92,7 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "panel:NPTH_D5.40"
+	(footprint "panel:NPTH_D5.80"
 		(layer "F.Cu")
 		(uuid "46ba27ac-e7f8-57e0-bb33-87466d05cc55")
 		(at 104.8 130.06)
@@ -144,8 +144,8 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 5.4 5.4)
-			(drill 5.4)
+			(size 5.8 5.8)
+			(drill 5.8)
 			(layers "*.Cu" "*.Mask")
 			(uuid "e374a4fa-3de3-5b28-8292-7bb3eb40307c")
 		)
@@ -210,7 +210,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "panel:NPTH_D5.40"
+	(footprint "panel:NPTH_D5.80"
 		(layer "F.Cu")
 		(uuid "c22ea560-be56-5927-9317-0e161d5b86db")
 		(at 104.8 184.79)
@@ -262,8 +262,8 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 5.4 5.4)
-			(drill 5.4)
+			(size 5.8 5.8)
+			(drill 5.8)
 			(layers "*.Cu" "*.Mask")
 			(uuid "6aa0257a-e8a8-58eb-8812-2512ad79da4a")
 		)

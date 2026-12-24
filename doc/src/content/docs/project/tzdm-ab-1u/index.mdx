@@ -21,7 +21,7 @@ One A/B switch for Intellijel 1U. Patch two signals into A and B, and the toggle
 
 | Part | Function | X, mm | Y, mm | Panel bore |
 | --- | --- | --- | --- | --- |
-| SW1 | Toggle, up is A | 4.00 | 13.53 | Ø5.4 |
+| SW1 | Toggle, up is A | 4.00 | 13.53 | Ø5.8 |
 | J1 | IN A | 12.95 | 13.80 | Ø7.0 |
 | J2 | IN B | 6.40 | 25.23 | Ø7.0 |
 | J3 | OUT | 18.60 | 23.15 | Ø7.0 |
@@ -94,7 +94,7 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 
 | Thread left in front of the nut | Nominal, mm | Worst, mm |
 | --- | --- | --- |
-| Jack, 1.5 mm aluminium panel | 0.90 | 0.55 |
+| Jack, 1.5 mm aluminium panel | 0.70 | 0.35 |
 | Toggle, 1.5 mm aluminium panel | 1.08 | 0.23 |
 
 All 51 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-ab-1u/test/fit-report.md`.
@@ -104,7 +104,7 @@ All 51 limited fit checks also reject a deliberately faulty design. The full tab
 - **Check the lever direction with a meter.** That lever up selects A is read from a small picture in the toggle catalogue. A wrong reading only exchanges A and B.
 - **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
 - **Toggle contacts are silver.** They carry only microamps here, and tarnish can make them noisy. The gold version 2MS1T1B1M2RES has the same body and is the better choice if you can buy it.
-- **Trial sizes:** jack nut and washer, plug, screw head, lever swing and cable bend have no supplier source.
+- **Trial sizes:** jack nut, plug, screw head, lever swing and cable bend have no supplier source.
 - **Centre the jacks and the panel** before you tighten the nuts and the rack screws. Pushed fully to the right, the header shroud can reach 0.27 mm into the next module's space.
 - **Turn the toggle nut** so that a flat faces the panel edge. A corner can otherwise reach 0.2 mm past it.
 - **Assembly:** [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). The panel comes last, on boards with soldered jacks: [steps](/docs/project/how-to-use/).

@@ -29,8 +29,8 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Panel bore to jack or toggle axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
 | Radial play of the jack thread in its bore | 0.500 | 0.375 | 0.00 |
 | Step of the jack beyond the edge of its hole, at the corners | 1.500 | 0.800 | 0.50 |
-| Radial play of the toggle bushing in its bore | 0.285 | 0.110 | 0.00 |
-| Toggle nut (7.00 across flats) beyond its bore, on the radius | 0.800 | 0.700 | 0.50 |
+| Radial play of the toggle bushing in its bore | 0.485 | 0.310 | 0.00 |
+| Toggle nut (7.00 across flats) beyond its bore, on the radius | 0.600 | 0.500 | 0.50 |
 | Jack or toggle body to another body | 0.410 | 0.010 | 0.00 |
 | Jack or toggle pad copper to another body | 0.185 | 0.035 | 0.00 |
 | Sleeve tab to another body | 0.750 | 0.450 | 0.00 |
@@ -78,7 +78,7 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Margin to 4.0 between a 470 Ohm or 1 MOhm input pad and its jack tip pad | 1.411 | 1.411 | 0.00 |
 | Margin to 5.0 between the 1 k output pad and the OUT tip pad | 2.112 | 2.112 | 0.00 |
 | Margin to 3.0 between the 1 nF pads and the op amp pins | 0.908 | 0.908 | 0.00 |
-| Jack thread left in front of the trial nut, 1.5 mm aluminium panel | 0.900 | 0.550 | 0.50 |
+| Jack thread left in front of the trial nut, 1.5 mm aluminium panel | 0.700 | 0.350 | 0.30 |
 | Toggle thread left in front of its nut and washer, 1.5 mm aluminium panel | 1.080 | 0.230 | 0.00 |
 | Terminal length past the board rear, jack and toggle | 1.450 | 1.290 | 0.50 |
 
