@@ -66,12 +66,22 @@
       "collar_h": {
         "value": 1.0,
         "status": "dimensioned",
-        "locator": "side view, 1.00 collar"
+        "locator": "side view, 1.00 step in front of the body; the panel lies on it"
+      },
+      "step_w": {
+        "value": 8.0,
+        "status": "dimensioned",
+        "locator": "front view, step 8 wide"
+      },
+      "step_l": {
+        "value": 6.0,
+        "status": "dimensioned",
+        "locator": "front view, step 6 along the terminals"
       },
       "bushing_h": {
         "value": 5.5,
         "status": "dimensioned",
-        "locator": "side view, 5.5 bushing including the collar"
+        "locator": "side view, 5.5 from the body to the end of the thread"
       },
       "thread_d": {
         "value": 6.0,
@@ -99,9 +109,9 @@
         "locator": "title block TOLERANCE +/-0.15"
       },
       "washer_d": {
-        "value": 8.0,
+        "value": 9.0,
         "status": "trial",
-        "locator": "UNSOURCED, project trial"
+        "locator": "washer of the panel style guide in tzdm-central, outer 9.0 at most"
       },
       "washer_h": {
         "value": 0.3,
@@ -120,8 +130,8 @@
       }
     },
     "output_sha256": {
-      "features (canonical JSON)": "c0e0c1ae6bd826cb3992bbdc5cd9c036f95893840a73116b0d2648a1d16e2057",
-      "hardware/shared/lib/tzdm-ab.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": "aebc03f5b3dbd8adf32998c5edb97f22eb93d156d408e0e172bd2fe10d3eacae"
+      "features (canonical JSON)": "ab06da64317c74bbd13cfe723901b3afae0ff031db95c287fc6b658f1bc38f91",
+      "hardware/shared/lib/tzdm-ab.3dshapes/Jack_3.5mm_QingPu_WQP518MA.wrl": "987378ee053d05a1616b163e5b1b34d9805c0922c3e24326e3bff1375d03fe21"
     }
   },
   "cad_use": {

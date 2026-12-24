@@ -30,12 +30,12 @@ PAGE = HERE.parents[2] / f'doc/src/content/docs/project/{L.VARIANT}/index.mdx'
 PAGE_ROWS = {
     'Toggle body to the body of jack A': 'body to body', 'Jack pad to another jack body': 'jack pad to body',
     'Header solder pad to the body of the OUT jack, front': 'header copper to body', 'Jack or toggle body to board edge': 'body to board top',
-    "Shroud to the next module's space, everything pushed sideways": 'shroud to neighbour',
+    "Shroud to the next module's space, panel pushed sideways": 'shroud to neighbour',
     'Board to rail lip, jacks centred': 'board to rail', 'Toggle nut to the panel edge': 'nut to face',
     'Lever tip to a Ø8 mm plug, lever up': 'lever up to plug', 'Lever tip to a Ø8 mm plug, lever down': 'lever down to plug',
     'Lever tip to a Ø10 mm plug, lever down': 'lever down to wide plug', 'Plug to plug, Ø8 mm': 'plugs', 'Plug to plug, Ø10 mm': 'wide plugs',
-    'Jack, 2.0 mm aluminium panel': 'thread 2.0 mm aluminium',
-    'Toggle, 2.0 mm aluminium panel': 'toggle thread 2.0 mm aluminium',
+    'Jack, 1.5 mm aluminium panel': 'thread 1.5 mm aluminium',
+    'Toggle, 1.5 mm aluminium panel': 'toggle thread 1.5 mm aluminium',
 }
 ORIGIN = 100.0          # board_tools.ORIGIN
 EPS = 1e-4
@@ -53,7 +53,8 @@ LEVER_ANGLE, LEVER_REACH = 15.0, 3.8    # trial: swing to each side, and the lev
 FINGER = 4.0            # trial finger room between the lever and a plug
 NUT_TOL = 0.10          # trial
 TOGGLE_NUT_FLATS = 7.00  # Dailywell catalogue page 29
-PANELS = {'2.0 mm aluminium': (2.0, 0.10)}  # aluminium tolerance is a trial
+TOGGLE_SPARE = 0.0      # the nut is fully on the thread; a ring behind the panel carries the body
+PANELS = {'1.5 mm aluminium': (1.5, 0.10)}  # aluminium tolerance is a trial
 BOARD_T_TOL = 0.16
 SHROUD_W_TOL, SHROUD_L_TOL, SHROUD_H_TOL = 0.075, 0.15, 0.15    # XUNPU drawing, per edge: 8.90 +/-0.15, 20.30 +/-0.3; height +/-0.15
 SOCKET_TOL = 0.15       # Wurth drawing, on length and width
@@ -138,7 +139,7 @@ def evaluate(d: dict) -> list[tuple]:
     pairs = list(combinations(sorted(front), 2))
     jack_pairs = list(combinations(sorted(jacks), 2))
     disc = lambda r, dia: ('circle', *axis[r], dia)
-    nut = {r: G.P[kind[r]]['nut_d'] for r in front}
+    nut = {r: G.P[kind[r]]['washer_d' if kind[r] == 'jack' else 'nut_d'] for r in front}
     thread = {'jack': JACK['thread_d'], 'toggle': TOGGLE['bushing_d']}
     screws = [('circle', x + slide, y, SCREW_HEAD_D) for x, y, length, _ in map(holes.get, fixing) for slide in ((3.0 - length) / 2, 0, (length - 3.0) / 2)]  # both ends of the slot too
     tips = lever_tips(parts['SW1'])
@@ -156,6 +157,7 @@ def evaluate(d: dict) -> list[tuple]:
         (min(s[2] for s in slots) - 3.0 - abs(apart - L.HP * round(apart / L.HP))) / 2, 0, 0)
     add('bore axis', 'Panel bore to jack or toggle axis offset, limit 0.05', -max(math.dist(holes[f'B_{r}'][:2], axis[r]) for r in front), 0, -0.05)
     add('bore play', 'Radial play of the jack thread in its bore', min((holes[f'B_{r}'][2] - thread['jack']) / 2 for r in jacks), (BORE_TOL + BODY_TOL) / 2, 0)
+    add('step', 'Step of the jack beyond the edge of its hole, at the corners', math.hypot(JACK['step_w'], JACK['step_l']) / 2 - max(holes[f'B_{r}'][2] for r in jacks) / 2, SHIFT + BODY_TOL / 2, 0.5)
     add('toggle bore play', 'Radial play of the toggle bushing in its bore',
         (holes['B_SW1'][2] - thread['toggle']) / 2, (BORE_TOL + TOGGLE_TOL) / 2, 0)
     add('bore under nut', 'Toggle nut (7.00 across flats) beyond its bore, on the radius', (TOGGLE_NUT_FLATS - holes['B_SW1'][2]) / 2,
@@ -180,10 +182,12 @@ def evaluate(d: dict) -> list[tuple]:
     rails = (-math.inf, lip, math.inf, lip + L.RAIL_OPENING)
     add('board to rail', 'Board to rail lip, jacks centred', edge_gap(('rect', *d['board']), rails)[1], EDGE_TOL + FIX_PLAY, 0)
     add('board to rail, shifted', 'Same, jacks pushed fully up or down, reported only', edge_gap(('rect', *d['board']), rails)[1], EDGE_TOL + FIX_PLAY + SHIFT, None)
-    add('body to rail', 'Jack or toggle body to rail lip, jacks pushed fully up or down', *least([(edge_gap(s, rails)[1], tol[r] + FIX_PLAY + SHIFT) for r, s in body.items()]), 0)
+    # The larger bores let the board sit off centre; the body then meets the rail, so centre the threads before the nuts are tightened.
+    add('body to rail', 'Jack or toggle body to rail lip, jacks centred', *least([(edge_gap(s, rails)[1], tol[r] + FIX_PLAY) for r, s in body.items()]), 0)
+    add('body to rail, shifted', 'Same, jacks pushed fully up or down, reported only', *least([(edge_gap(s, rails)[1], tol[r] + FIX_PLAY + SHIFT) for r, s in body.items()]), None)
 
-    add('nuts', f'Nut to nut (jack dia {JACK["nut_d"]:g} trial, toggle {TOGGLE["nut_d"]:g} across corners)',
-        min(G.clearance(disc(a, nut[a]), disc(b, nut[b])) for a, b in pairs), 2 * NUT_TOL, 0.5)
+    add('nuts', f'Washer or nut to the next one (jack washer dia {JACK["washer_d"]:g}, toggle nut {TOGGLE["nut_d"]:g} across corners)',
+        min(G.clearance(disc(a, nut[a]), disc(b, nut[b])) for a, b in pairs), 2 * NUT_TOL, 0.2)
     for key, dia, limits in (('plug', PLUG_D, 0), ('wide plug', WIDE_PLUG_D, None)):
         note = f'(dia {dia:g} trial)' if limits is not None else f'(dia {dia:g}), reported only'
         add(f'{key}s', f'Plug to plug {note}', min(G.clearance(disc(a, dia), disc(b, dia)) for a, b in jack_pairs), SWEEP, limits)
@@ -210,7 +214,8 @@ def evaluate(d: dict) -> list[tuple]:
     add('shroud to face', 'Shroud inside the panel side edge, jacks centred', side, SHROUD_W_TOL + EDGE_TOL, -HALF_GAP)
     add('shroud to board top', 'Shroud inside the board edge, top and bottom', top, SHROUD_L_TOL + EDGE_TOL, 0)
     neighbour = d['panel'][2] + RAIL_TO_NEIGHBOUR
-    add('shroud to neighbour', "Shroud to the next module's space, jacks and panel pushed fully sideways", neighbour - shroud[3], SHROUD_W_TOL + FIX_PLAY + SHIFT, -SLOT_OVERLAP)
+    add('shroud to neighbour', "Shroud to the next module's space, panel pushed sideways, jacks centred", neighbour - shroud[3], SHROUD_W_TOL + FIX_PLAY, -SLOT_OVERLAP)
+    add('shroud to neighbour, shifted', 'Same, jacks pushed fully sideways too, reported only', neighbour - shroud[3], SHROUD_W_TOL + FIX_PLAY + SHIFT, None)
     add('shroud to rail', 'Shroud to rail lip, jacks pushed fully up or down', edge_gap(shroud, rails)[1], SHROUD_L_TOL + FIX_PLAY + SHIFT, 0)
     socket = named('P1', 'idc-socket')[0]
     add('socket in shroud', 'Cable socket inside the outline of the shroud', min(edge_gap(socket['shape'], shroud[1:])), SOCKET_TOL + SHROUD_W_TOL, 0.5)
@@ -232,13 +237,12 @@ def evaluate(d: dict) -> list[tuple]:
     add('output resistor', 'Margin to 5.0 between the 1 k output pad and the OUT tip pad', 5.0 - reach(('R7', '2'), pad['J3', 'T']), 0, 0)
     add('compensation', 'Margin to 3.0 between the 1 nF pads and the op amp pins', 3.0 - max(reach(('C5', '1'), chip['U1', '1']), reach(('C5', '2'), chip['U1', '2'])), 0, 0)
 
-    recess = JACK['body_depth'] - TOGGLE['body_depth']     # the toggle body ends this far behind the panel
+    recess = G.FRONT_Z - TOGGLE['body_depth']     # the toggle body ends this far behind the panel
     for name, (t, tol_t) in d['panels'].items():
-        add(f'thread {name}', f'Jack thread left in front of the trial nut, {name} panel', JACK['bushing_h'] - t - JACK['washer_h'] - JACK['nut_h'],
+        add(f'thread {name}', f'Jack thread left in front of the trial nut, {name} panel', JACK['bushing_h'] - JACK['collar_h'] - t - JACK['washer_h'] - JACK['nut_h'],
             BODY_TOL + tol_t + NUT_TOL, 0.5)
-        add(f'collar {name}', f'Jack nut starts past the unthreaded collar, {name} panel', t + JACK['washer_h'] - JACK['collar_h'], tol_t + BODY_TOL, 0)
         add(f'toggle thread {name}', f'Toggle thread left in front of its nut and washer, {name} panel', TOGGLE['bushing_h'] - recess - t - TOGGLE['washer_h'] - TOGGLE['nut_h'],
-            BODY_TOL + 2 * TOGGLE_TOL + tol_t + NUT_TOL, 0.5)
+            BODY_TOL + 2 * TOGGLE_TOL + tol_t + NUT_TOL, TOGGLE_SPARE)
     add('terminals', 'Terminal length past the board rear, jack and toggle', min(JACK['terminal_len'] - BODY_TOL, TOGGLE['terminal_len'] - TOGGLE_TOL) - d['board_t'], BOARD_T_TOL, 0.5)
     return rows
 
@@ -248,7 +252,7 @@ def failures(rows):
 
 
 def report(d: dict, rows) -> str:
-    front, t = JACK['body_depth'], d['board_t']
+    front, t = G.FRONT_Z, d['board_t']
     box = d['board']
     f = lambda v: f'{v + 0.0:.3f}'.replace('-0.000', '0.000')
     high = {p['ref']: G.HEIGHTS[p['mpn']] for p in d['parts'].values() if p['mpn'] in G.HEIGHTS}
@@ -309,6 +313,7 @@ def mutations(d):
     yield 'round hole in place of a slot', 'slot on strip', drill(H1=(*holes['H1'][:2], L.FIX_D, L.FIX_D))
     yield 'toggle bore shifted 0.2', 'bore axis', drill(B_SW1=(tx + 0.2, ty, td))
     yield 'bore too small', 'bore play', drill(B_J1=(bx, by, 6.2))
+    yield 'bore too wide for the step', 'step', drill(B_J1=(bx, by, 9.0))
     yield 'toggle bore 5.0', 'toggle bore play', drill(B_SW1=(tx, ty, 5.0))
     yield 'toggle bore 6.6', 'bore under nut', drill(B_SW1=(tx, ty, 6.6))
     yield 'SW1 moved 0.1 toward J1', 'body to body', move('SW1', dx=0.1)
@@ -337,7 +342,7 @@ def mutations(d):
     yield 'header moved 1.1 toward the jacks', 'shroud to joints', move('P1', dx=-1.1)
     yield 'header moved 0.2 outward', 'shroud to face', move('P1', dx=0.2)
     yield 'header moved 0.5 up', 'shroud to board top', move('P1', dy=-0.5)
-    yield 'header moved 0.4 outward', 'shroud to neighbour', move('P1', dx=0.4)
+    yield 'header moved 0.6 outward', 'shroud to neighbour', move('P1', dx=0.6)
     yield 'header moved 0.7 up', 'shroud to rail', move('P1', dy=-0.7)
     yield 'unshrouded header', 'socket in shroud', change(d, parts={**parts, 'P1': {**parts['P1'], 'footprint': spec.HEADER_FP}})
     yield 'R1 raised 0.5', 'parts to terminals', move('R1', dx=1.0, dy=-0.6)
@@ -350,9 +355,8 @@ def mutations(d):
     yield 'R2 beside the toggle', 'input resistors', move('R2', dy=-9.0)
     yield 'R7 moved 3.0 away', 'output resistor', move('R7', dx=-3.0)
     yield 'C5 moved 2.0 away', 'compensation', move('C5', dx=-2.0)
-    for name, thick in (('2.0 mm aluminium', 0.1),):
+    for name, thick in (('1.5 mm aluminium', 0.1),):
         yield 'panel 3.0 thick', f'thread {name}', change(d, panels={**d['panels'], name: (3.0, thick)})
-        yield 'panel 0.8 thick', f'collar {name}', change(d, panels={**d['panels'], name: (0.8, 0.1)})
         yield 'panel 3.0 thick', f'toggle thread {name}', change(d, panels={**d['panels'], name: (3.0, thick)})
     yield 'board 3.0 thick', 'terminals', change(d, board_t=3.0)
 

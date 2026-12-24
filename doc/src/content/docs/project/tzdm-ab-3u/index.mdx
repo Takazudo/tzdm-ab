@@ -10,10 +10,10 @@ Two independent A/B switches for Eurorack 3U. Each has two inputs, a toggle and 
 
 | Item | Value |
 | --- | --- |
-| Panel | 14.90 × 128.50 mm (3HP), 2.0 mm black anodised aluminium, white print |
+| Panel | 14.90 × 128.50 mm (3HP), 1.5 mm black anodised aluminium, white print |
 | Board | 14.5 × 109.8 mm, 2 layers, 1.6 mm |
 | Parts | 38: 6 jacks and 2 toggles on the front, the header and 29 surface-mount parts on the rear |
-| Depth behind the panel | 28.8 mm to the top of the plugged cable socket, about 39 mm with a cable bend |
+| Depth behind the panel | 29.8 mm to the top of the plugged cable socket, about 40 mm with a cable bend |
 | Fixing | Two slots for M3, 5.2 × 3.2 mm: top right and bottom left, by the [rule for all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/#screw-holes) |
 
 From top to bottom:
@@ -106,13 +106,14 @@ The lever values assume a swing of 15 degrees to each side. The checks also reje
 
 In front of its nut 1.4 mm of thread is left at a jack and 1.6 mm at a toggle.
 
-## Solder the header before the jacks
+## JLCPCB assembles the board, the panel comes last
 
-1. Fit the rear surface-mount parts.
-2. Fit the header on the rear and solder it from the front. The jack bodies cover the access later.
-3. Fit the jacks, the toggles and the panel, tighten the nuts, then solder from the rear.
-
-The toggle body is 0.36 mm shorter than the jack body, so it does not touch the panel and the board at the same time. Solder it only after its nut is tight; its pins still reach 1.3 mm past the board when it is pulled up to the panel.
+Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). Parts that it cannot get are on the [list in tzdm-central](https://tzdm.zudolab.dev/docs/project/hand-parts/#parts-that-do-not-fit-the-rule-yet).
+1. Look along the board: every front part must lie flat on it. Correct one that does not.
+2. Compare the header with pin 1.
+3. Put a [printed ring](https://github.com/Takazudo/tzdm-central/tree/main/prints) over the thread of each toggle. It fills the 1.4 mm between its body and the panel.
+4. Put the panel over the threads. It lies on the steps of the jacks, 10.0 mm in front of the board. Centre the jacks in their holes, put the [washers](https://tzdm.zudolab.dev/docs/architecture/panels/#jack-holes-and-washers) on, and tighten the jack nuts.
+5. Tighten the toggle nuts last.
 
 ## Holds
 
@@ -122,7 +123,7 @@ The toggle body is 0.36 mm shorter than the jack body, so it does not touch the 
 | Silver toggle contacts can become noisy at these microamp currents. The gold version 2MS1T1B1M2RES fits the same holes | Test weak signals, or buy the gold version |
 | Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
 | 0.035 mm left between a sleeve pad and the next body, 0.05 mm beside the header, 0.01 mm around the toggle bushing | Measure real parts, then fit one board |
-| At the tolerance limits a toggle body can stand 0.04 mm higher than the jack bodies | Fit one panel |
+| The gap between toggle and panel is 0.96 to 1.76 mm by the drawings | Print the rings in several heights and use the thickest that fits |
 | Stiffness: the board hangs on the jacks and toggles near its left edge. Its right edge is 9.9 mm and the header 6.9 mm from their column | Plug and unplug the power cable on a real board |
 | Height of the plugged cable and the side of its key | Measure the real cable |
 | Jack nut, washer, screw head and plug sizes, and the lever angle | Measure the real parts |

@@ -33,7 +33,7 @@ FRONT = {
     'SW1': (4.00, 13.53, 90.0),
 }
 JACKS = {r: v for r, v in FRONT.items() if r[0] == 'J'}
-JACK_BORE_D = 6.6         # thread dia 6 +/-0.15, as on tzdm-ao
+JACK_BORE_D = 7.0         # thread 6.0; the washer in front hides the rest: https://tzdm.zudolab.dev/docs/architecture/panels/
 TOGGLE_BORE_D = 5.4       # bushing dia 4.83, as on tzdm-osc
 BORES = {r: (x, y, JACK_BORE_D if r in JACKS else TOGGLE_BORE_D) for r, (x, y, _) in FRONT.items()}
 
@@ -147,4 +147,4 @@ RULES = ('(rule "header outline clipped at the board edge" (condition "A.memberO
          ' (constraint silk_clearance) (severity ignore))\n')
 
 BOARD_T = 1.6
-PANEL_T = 2.0             # black anodised aluminium
+PANEL_T = 1.5             # black anodised aluminium

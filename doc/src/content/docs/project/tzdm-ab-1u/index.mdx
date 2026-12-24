@@ -10,9 +10,9 @@ One A/B switch for Intellijel 1U. Patch two signals into A and B, and the toggle
 
 | Item | Value |
 | --- | --- |
-| Panel | 30.00 × 39.65 mm, 2.0 mm black anodised aluminium, white print |
+| Panel | 30.00 × 39.65 mm, 1.5 mm black anodised aluminium, white print |
 | Board | 29.8 × 21.6 mm, 2 layers, 1.6 mm |
-| Depth behind the panel | 19.5 mm to the rim of the header, 28.7 mm to the top of the cable socket, 38.7 mm with a trial cable bend (41.9 mm worst case) |
+| Depth behind the panel | 20.5 mm to the rim of the header, 29.7 mm to the top of the cable socket, 39.7 mm with a trial cable bend (42.9 mm worst case) |
 | Parts | 24: three jacks and the toggle on the front; the header and 19 surface-mount parts on the rear |
 | Fixing | Two slots for M3, 10.28 × 3.2 mm: top right and bottom left, by the [rule for all tzdm panels](https://tzdm.zudolab.dev/docs/architecture/panels/#screw-holes) |
 | Power | Eurorack 10-pin, ±12 V, shrouded header |
@@ -22,9 +22,9 @@ One A/B switch for Intellijel 1U. Patch two signals into A and B, and the toggle
 | Part | Function | X, mm | Y, mm | Panel bore |
 | --- | --- | --- | --- | --- |
 | SW1 | Toggle, up is A | 4.00 | 13.53 | Ø5.4 |
-| J1 | IN A | 12.95 | 13.80 | Ø6.6 |
-| J2 | IN B | 6.40 | 25.23 | Ø6.6 |
-| J3 | OUT | 18.60 | 23.15 | Ø6.6 |
+| J1 | IN A | 12.95 | 13.80 | Ø7.0 |
+| J2 | IN B | 6.40 | 25.23 | Ø7.0 |
+| J3 | OUT | 18.60 | 23.15 | Ø7.0 |
 
 Positions are measured from the top left corner of the panel, seen from the front. The right strip of the board holds the power header, which sits on the rear and is soldered from the front.
 
@@ -84,7 +84,7 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 | Header solder pad to the body of the OUT jack, front | 0.28 | 0.13 |
 | Jack or toggle body to board edge | 0.275 | 0.025 |
 | Board to rail lip, jacks centred | 0.45 | 0.25 |
-| Shroud to the next module's space, everything pushed sideways | 0.53 | −0.07 |
+| Shroud to the next module's space, panel pushed sideways | 0.53 | 0.35 |
 | Toggle nut to the panel edge | 0.00 | −0.20 |
 | Lever tip to a Ø8 mm plug, lever up | 5.8 | – |
 | Lever tip to a Ø8 mm plug, lever down | 4.3 | – |
@@ -94,8 +94,8 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 
 | Thread left in front of the nut | Nominal, mm | Worst, mm |
 | --- | --- | --- |
-| Jack, 2.0 mm aluminium panel | 1.40 | 1.05 |
-| Toggle, 2.0 mm aluminium panel | 1.58 | 0.73 |
+| Jack, 1.5 mm aluminium panel | 0.90 | 0.55 |
+| Toggle, 1.5 mm aluminium panel | 1.08 | 0.23 |
 
 All 51 limited fit checks also reject a deliberately faulty design. The full table is in `hardware/tzdm-ab-1u/test/fit-report.md`.
 
@@ -105,7 +105,7 @@ All 51 limited fit checks also reject a deliberately faulty design. The full tab
 - **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
 - **Toggle contacts are silver.** They carry only microamps here, and tarnish can make them noisy. The gold version 2MS1T1B1M2RES has the same body and is the better choice if you can buy it.
 - **Trial sizes:** jack nut and washer, plug, screw head, lever swing and cable bend have no supplier source.
-- **Centre the jacks and the panel** before you tighten the nuts and the rack screws. Pushed fully to the right, the header shroud can reach 0.07 mm into the next module's space.
+- **Centre the jacks and the panel** before you tighten the nuts and the rack screws. Pushed fully to the right, the header shroud can reach 0.27 mm into the next module's space.
 - **Turn the toggle nut** so that a flat faces the panel edge. A corner can otherwise reach 0.2 mm past it.
-- **Solder order:** rear surface-mount parts, then the header from the front, then the jacks and the toggle in the tightened panel. The jack bodies cover the way to the header joints.
+- **Assembly:** [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/rules/#jlcpcb-assembles-everything). The panel comes last, on boards with soldered jacks: [steps](/docs/project/how-to-use/).
 - **Do not patch a supply voltage into the output.** A hard external ±12 V can overload the 1 kΩ output resistor. A short to ground is safe.
