@@ -2,24 +2,24 @@
   "schema_version": 1,
   "interactions": [
     {
-      "interaction_id": "int-wqp518ma-output-short",
+      "interaction_id": "int-hycw-pj301cm-146b-output-short",
       "record_ids": [
-        "rec-wqp518ma"
+        "rec-hycw-pj301cm-146b"
       ],
       "fact_ids": [
-        "fact-wqp518ma-pinout",
-        "fact-wqp518ma-rating"
+        "fact-hycw-pj301cm-146b-pinout",
+        "fact-hycw-pj301cm-146b-rating"
       ],
       "conditions": "A half-inserted plug can join a tip to its sleeve. The 1 kOhm output resistor limits that current to about 12 mA, far below the 0.5 A rating of the drawing.",
       "verdict": "NEEDS BENCH"
     },
     {
-      "interaction_id": "int-wqp518ma-normalling",
+      "interaction_id": "int-hycw-pj301cm-146b-normalling",
       "record_ids": [
-        "rec-wqp518ma"
+        "rec-hycw-pj301cm-146b"
       ],
       "fact_ids": [
-        "fact-wqp518ma-pinout"
+        "fact-hycw-pj301cm-146b-pinout"
       ],
       "conditions": "The TN switch of each IN jack is on GND, so an input without a plug is 0 V. This works only if the switch touches the tip contact when no plug is inserted, which comes from a mirror drawing.",
       "verdict": "NEEDS BENCH"

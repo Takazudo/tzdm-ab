@@ -12,6 +12,7 @@
       "cc0603krx7r9bb104",
       "cl10c102jb8nnnc",
       "cl31a106kbhnnne",
+      "hycw-pj301cm-146b",
       "idc2-54-01-05pzs",
       "littelfuse-1206l016wr",
       "opa2197idr",
@@ -23,13 +24,12 @@
       "rc0603fr-074k7l",
       "rc1206fr-071kl",
       "ss14-e3-61t",
-      "toggle-2ms1t1b1m2qes-5",
-      "wqp518ma"
+      "toggle-2ms1t1b1m2qes-5"
     ]
   },
   "sources": {
-    "available": 55,
-    "selected": 55,
+    "available": 54,
+    "selected": 54,
     "linkable": 49,
     "ids": [
       "src-1206l016wr-ds",
@@ -48,6 +48,10 @@
       "src-cl31a106kbhnnne-dcbias",
       "src-cl31a106kbhnnne-jlcpcb",
       "src-cl31a106kbhnnne-spec",
+      "src-hycw-pj301cm-146b-drawing",
+      "src-hycw-pj301cm-146b-jlcpcb",
+      "src-hycw-pj301cm-146b-primary-unavailable",
+      "src-hycw-pj301cm-146b-project",
       "src-idc2-54-01-05pzs-doepfer-bus",
       "src-idc2-54-01-05pzs-drawing",
       "src-idc2-54-01-05pzs-jlcpcb",
@@ -81,12 +85,7 @@
       "src-toggle-2ms1t1b1m2qes-5-jlcpcb",
       "src-toggle-2ms1t1b1m2qes-5-mirror",
       "src-toggle-2ms1t1b1m2qes-5-official",
-      "src-toggle-2ms1t1b1m2qes-5-project",
-      "src-wqp518ma-drawing",
-      "src-wqp518ma-drawing-tayda",
-      "src-wqp518ma-lcsc-listing",
-      "src-wqp518ma-primary-unavailable",
-      "src-wqp518ma-project"
+      "src-toggle-2ms1t1b1m2qes-5-project"
     ]
   },
   "fields": [
@@ -219,68 +218,68 @@
     {
       "key": "source.sourceId",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.documentTitle",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.documentNumber",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.revision",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.documentDate",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.retrievalDate",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.authorityClass",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.availability",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.locator",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.printedPageLabel",
       "decision": "PUBLISH",
-      "emitted": 55,
+      "emitted": 54,
       "withheld": 0
     },
     {
       "key": "source.physicalPdfPageIndex",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 55
+      "withheld": 54
     },
     {
       "key": "source.authoritativeUrl",
@@ -292,19 +291,19 @@
       "key": "source.alternateAuthoritativeUrl",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 55
+      "withheld": 54
     },
     {
       "key": "source.sha256",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 55
+      "withheld": 54
     },
     {
       "key": "source.evidenceExtract",
       "decision": "DENY",
       "emitted": 0,
-      "withheld": 55
+      "withheld": 54
     },
     {
       "key": "fact.factId",
@@ -783,6 +782,30 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
+      "sourceId": "src-hycw-pj301cm-146b-drawing",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/87212fd51f06827f30b6071624af04f9.pdf?productCode=C56407603",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-jlcpcb",
+      "url": "https://jlcpcb.com/partdetail/C56407603",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-primary-unavailable",
+      "url": "",
+      "decision": "DENY",
+      "reason": "SOURCE_NOT_LINKABLE"
+    },
+    {
+      "sourceId": "src-hycw-pj301cm-146b-project",
+      "url": "https://github.com/Takazudo/tzdm-ab/blob/308349e7cae7e2fc1083f752fd7a9921c1efbcda/hardware/shared/gen/spec.py",
+      "decision": "ALLOW",
+      "reason": "ABSOLUTE_HTTP_URL"
+    },
+    {
       "sourceId": "src-idc2-54-01-05pzs-doepfer-bus",
       "url": "https://doepfer.de/a100_man/a100b_e.gif",
       "decision": "ALLOW",
@@ -985,36 +1008,6 @@
       "url": "https://github.com/Takazudo/tzdm-ab/blob/110d97f098a0ce6cda34167023549b64be160e32/hardware/shared/gen/spec.py",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-wqp518ma-drawing",
-      "url": "https://datasheet.lcsc.com/datasheet/pdf/7a6a35ad61f85bdb7f245bd6401824f6.pdf?productCode=C53058333",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-wqp518ma-drawing-tayda",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
-      "sourceId": "src-wqp518ma-lcsc-listing",
-      "url": "https://www.lcsc.com/product-detail/C53058333.html",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
-    },
-    {
-      "sourceId": "src-wqp518ma-primary-unavailable",
-      "url": "",
-      "decision": "DENY",
-      "reason": "SOURCE_NOT_LINKABLE"
-    },
-    {
-      "sourceId": "src-wqp518ma-project",
-      "url": "https://github.com/Takazudo/tzdm-ab/blob/110d97f098a0ce6cda34167023549b64be160e32/hardware/shared/gen/spec.py",
-      "decision": "ALLOW",
-      "reason": "ABSOLUTE_HTTP_URL"
     }
   ],
   "counts": {
@@ -1025,6 +1018,6 @@
     "publishedInteractions": 13,
     "publishedPinMaps": 17,
     "publishedRecords": 17,
-    "publishedSources": 55
+    "publishedSources": 54
   }
 }

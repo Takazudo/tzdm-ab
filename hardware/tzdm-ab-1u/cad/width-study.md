@@ -8,11 +8,11 @@ A 5HP panel carries a 24.80 board, a 6HP panel 29.80.
 
 | Header | Rule | Narrowest board | Fits 5HP | Fits 6HP |
 | --- | --- | --- | --- | --- |
-| shrouded | parts may touch | 26.30 | no | yes |
-| shrouded | drawn clearances | 27.20 | no | yes |
-| unshrouded | parts may touch | 22.20 | yes | yes |
-| unshrouded | drawn clearances | 23.15 | yes | yes |
+| shrouded | parts may touch | 25.65 | no | yes |
+| shrouded | drawn clearances | 26.80 | no | yes |
+| unshrouded | parts may touch | 21.80 | yes | yes |
+| unshrouded | drawn clearances | 22.15 | yes | yes |
 
 **The shrouded header rules out 5HP**, even when the parts touch. With the unshrouded header the panel parts and the header alone would fit 5HP. Whether the 19 surface-mount parts then still find room was not studied, because the shrouded header is the request for this board.
 
-Geometry digest: `84b432dcb7ce2509`
+Geometry digest: `da409f3520f5f1ab`

@@ -79,18 +79,18 @@ KiCad reports 0 design-rule violations, 0 unconnected items and 0 differences fr
 
 | Clearance | Nominal, mm | Worst, mm |
 | --- | --- | --- |
-| Toggle body to the body of jack A | 0.41 | 0.01 |
-| Jack pad to another jack body | 0.185 | 0.035 |
-| Header solder pad to the body of the OUT jack, front | 0.28 | 0.13 |
+| Toggle body to the body of jack A | 0.35 | 0.05 |
+| Jack pad to another jack body | 0.15 | 0.00 |
+| Header solder pad to the body of the OUT jack, front | 0.18 | 0.03 |
 | Jack or toggle body to board edge | 0.275 | 0.025 |
 | Board to rail lip, jacks centred | 0.45 | 0.25 |
-| Shroud to the next module's space, panel pushed sideways | 0.53 | 0.35 |
+| Shroud to the next module's space, panel pushed sideways | 0.43 | 0.25 |
 | Toggle nut to the panel edge | 0.00 | −0.20 |
 | Lever tip to a Ø8 mm plug, lever up | 5.8 | – |
 | Lever tip to a Ø8 mm plug, lever down | 4.3 | – |
 | Lever tip to a Ø10 mm plug, lever down | 3.3 | – |
-| Plug to plug, Ø8 mm | 2.925 | 2.325 |
-| Plug to plug, Ø10 mm | 0.925 | 0.325 |
+| Plug to plug, Ø8 mm | 3.31 | 2.71 |
+| Plug to plug, Ø10 mm | 1.31 | 0.71 |
 
 | Thread left in front of the nut | Nominal, mm | Worst, mm |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ All 51 limited fit checks also reject a deliberately faulty design. The full tab
 ## Before you build
 
 - **Check the lever direction with a meter.** That lever up selects A is read from a small picture in the toggle catalogue. A wrong reading only exchanges A and B.
-- **Jack drills are on hold** until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
+- **Jack holes come from the maker's drawing.** No real jack has been tried in them.
 - **Toggle contacts are silver.** They carry only microamps here, and tarnish can make them noisy. The gold version 2MS1T1B1M2RES has the same body and is the better choice if you can buy it.
 - **Trial sizes:** jack nut, plug, screw head, lever swing and cable bend have no supplier source.
 - **Centre the jacks and the panel** before you tighten the nuts and the rack screws. Pushed fully to the right, the header shroud can reach 0.27 mm into the next module's space.

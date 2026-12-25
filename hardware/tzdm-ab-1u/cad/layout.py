@@ -27,9 +27,9 @@ BOARD = (BOARD_X, BOARD_Y, BOARD_X + BOARD_W, BOARD_Y + BOARD_H)
 # Toggle top left with A beside it and B below it, OUT to the right of B. This leaves the right strip of the rear
 # free for the shrouded header. SW1 stands upright with pad 1 at the top, so that lever up closes A.
 FRONT = {
-    'J1': (12.95, 13.80, 270.0),
+    'J1': (12.90, 13.80, 270.0),
     'J2': (6.40, 25.23, 270.0),
-    'J3': (18.60, 23.15, 0.0),
+    'J3': (18.80, 23.45, 0.0),
     'SW1': (4.00, 13.53, 90.0),
 }
 JACKS = {r: v for r, v in FRONT.items() if r[0] == 'J'}
@@ -39,7 +39,7 @@ BORES = {r: (x, y, JACK_BORE_D if r in JACKS else TOGGLE_BORE_D) for r, (x, y, _
 
 # Shrouded header: centred on the board height, its solder pads between the OUT jack body and the board edge. Pin 1 is
 # the lower left pin, so that -12 V is at the bottom.
-HEADER_CX, HEADER_CY = 25.50, PANEL_H / 2
+HEADER_CX, HEADER_CY = 25.60, PANEL_H / 2
 PARTS = {
     **FRONT,
     'P1': (HEADER_CX - 1.27, HEADER_CY + 5.08, 0.0),
@@ -77,7 +77,7 @@ TRACKS = [
     ('/PWR/POS_RAW', 'B', RAW, [(23.90, 14.70), (20.40, 11.20), (19.70, 11.20)]),
     ('/PWR/POS_D', 'B', RAW, [(14.30, 11.20), (14.30, 13.40)]),
     ('/PWR/NEG_RAW', 'F', RAW, [(26.50, 24.70), (24.50, 24.70)]),
-    ('/PWR/NEG_RAW', 'F', RAW, [(23.90, 25.20), (22.60, 26.50), (14.20, 26.50), (13.90, 26.80), (7.70, 26.80)]),
+    ('/PWR/NEG_RAW', 'F', RAW, [(23.90, 25.20), (22.95, 26.15), (14.55, 26.15), (13.90, 26.80), (7.70, 26.80)]),
     ('/PWR/NEG_RAW', 'B', RAW, [(7.70, 26.80), (6.70, 26.80)]),
     ('/PWR/NEG_D', 'B', RAW, [(6.00, 22.00), (4.60, 22.00)]),
     ('/PWR/NEG_D', 'F', RAW, [(4.60, 22.00), (2.60, 22.00), (2.50, 21.90)]),
@@ -106,7 +106,7 @@ TRACKS = [
     ('/BUF1', 'B', SIGNAL, [(10.30, 20.10), (7.30, 20.10)]),
     ('/BUF1', 'B', SIGNAL, [(6.90, 20.00), (4.60, 20.00)]),
     ('/DRV1', 'B', SIGNAL, [(10.30, 22.80), (9.30, 22.80), (9.20, 22.90)]),
-    ('/DRV1', 'B', SIGNAL, [(11.60, 22.80), (11.60, 26.50), (12.60, 27.50)]),
+    ('/DRV1', 'B', SIGNAL, [(11.45, 22.80), (11.45, 26.35), (12.60, 27.50)]),
     ('/FB1', 'B', SIGNAL, [(10.30, 21.40), (9.20, 21.40)]),
     ('/FB1', 'B', SIGNAL, [(11.80, 21.60), (14.50, 24.30), (14.50, 24.60)]),
     ('/AMP/PARK', 'B', SIGNAL, [(15.70, 20.30), (15.70, 21.40)]),
@@ -128,9 +128,9 @@ GND_VIAS = [
     (12.50, 15.00), (17.90, 15.00), (23.10, 15.80), (0.90, 16.20), (15.70, 17.60), (20.10, 17.60),
     (27.90, 17.80), (12.70, 19.40), (22.90, 19.60), (5.30, 20.60), (0.90, 21.00), (17.50, 21.00),
     (26.10, 21.00), (20.70, 22.20), (29.10, 22.60), (7.90, 22.80), (4.70, 24.00), (17.30, 24.40),
-    (22.70, 25.00), (27.90, 25.80), (2.50, 26.60), (14.50, 27.40), (20.10, 27.40), (7.90, 27.60),
+    (22.70, 25.00), (27.90, 25.80), (2.50, 26.60), (14.50, 27.40), (20.30, 27.50), (7.90, 27.60),
     (24.90, 27.60), (11.30, 28.60), (29.10, 29.00), (4.70, 29.20), (17.30, 29.40), (0.90, 29.60),
-    (22.30, 30.00), (6.30, 10.60), (5.10, 12.00), (7.10, 12.00), (0.90, 14.20), (9.50, 14.40),
+    (22.30, 30.00), (6.30, 10.60), (5.10, 12.00), (7.10, 12.00), (0.90, 14.20), (9.95, 14.60),
     (3.30, 14.80), (15.30, 14.80), (13.70, 16.20), (13.90, 17.80), (17.30, 17.80), (19.30, 23.20),
     (19.10, 24.80), (2.30, 28.20), (2.50, 29.80),
 ]
@@ -139,10 +139,10 @@ POUR_INSET = 0.5
 # Rear silkscreen: (text, x, y, angle)
 SILK = [
     ('tzdm-ab', 9.70, 9.95, 0), (f'1U r{REVISION}', 9.70, 11.45, 0), ('UP=A', 1.40, 11.90, 90),
-    ('A', 9.76, 13.80, 0), ('B', 3.55, 25.30, 0), ('OUT', 19.95, 22.80, 90),
-    ('+12V', 20.30, 16.82, 90), ('1', 20.20, 26.20, 0), ('-12 V RED STRIPE', 13.30, 29.90, 0),
+    ('A', 10.15, 13.60, 0), ('B', 3.55, 25.30, 0), ('OUT', 19.95, 22.80, 90),
+    ('+12V', 20.55, 16.82, 90), ('1', 20.20, 26.20, 0), ('-12 V RED STRIPE', 13.30, 29.90, 0),
 ]
-# The shroud ends 0.05 outside the board edge and 0.05 inside the panel edge, so the fab house clips its silkscreen outline there.
+# The shroud ends 0.15 outside the board edge and 0.05 outside the panel edge, in our half of the gap to the next module, so the fab house clips its silkscreen outline there.
 RULES = ('(rule "header outline clipped at the board edge" (condition "A.memberOfFootprint(\'P1\') || B.memberOfFootprint(\'P1\')")'
          ' (constraint silk_clearance) (severity ignore))\n')
 

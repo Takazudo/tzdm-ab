@@ -90,8 +90,8 @@ The header is soldered on the jack side, so its joints need free width beside th
 | Copper traced without net names | Each of the 25 nets is one separate piece, and the open switch contacts are alone |
 | Rebuild | Board, panel, drawings, review files, parts list, placement file and 3D model are identical |
 | Copper of A to copper of B between resistor and toggle | 2.08 mm or more, with ground poured between |
-| Sleeve pad to the next jack body | 0.285 mm, 0.035 mm left after tolerances |
-| Toggle body to the nearest jack body | 2.93 mm, 2.33 mm left after tolerances |
+| Sleeve pad to the next jack body | 0.88 mm, 0.63 mm left after tolerances |
+| Toggle body to the nearest jack body | 3.23 mm, 2.63 mm left after tolerances |
 | Header solder joints to the jack body beside them | 0.30 mm, 0.05 mm left after tolerances |
 | Toggle bushing in its Ø5.8 mm hole | 0.485 mm all round. Its lock washer of 7.87 mm hides the hole |
 | Board edge in the 15.24 mm slot | 0.37 mm, 0.07 mm left after tolerances |
@@ -121,8 +121,8 @@ Goal: [JLCPCB assembles everything](https://tzdm.zudolab.dev/docs/architecture/r
 | --- | --- |
 | Lever direction, read from a small picture in the catalogue. A wrong reading exchanges A and B | Check one toggle with a meter |
 | Silver toggle contacts can become noisy at these microamp currents. The gold version 2MS1T1B1M2RES fits the same holes | Test weak signals, or buy the gold version |
-| Jack pad drills | Measure jacks on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
-| 0.035 mm left between a sleeve pad and the next body, 0.05 mm beside the header, 0.01 mm around the toggle bushing | Measure real parts, then fit one board |
+| Jack holes | Try one real jack in the holes |
+| 0.05 mm left beside the header, 0.01 mm around the toggle bushing | Measure real parts, then fit one board |
 | The gap between toggle and panel is 0.96 to 1.76 mm by the drawings | Print the rings in several heights and use the thickest that fits |
 | Stiffness: the board hangs on the jacks and toggles near its left edge. Its right edge is 9.9 mm and the header 6.9 mm from their column | Plug and unplug the power cable on a real board |
 | Height of the plugged cable and the side of its key | Measure the real cable |

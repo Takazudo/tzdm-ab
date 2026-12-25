@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Project symbol, footprint and 3D model library.
 
-    python3 library.py --mult PATH --osc PATH            # rebuild from checkouts of the two source repositories
-    python3 library.py --check [--mult PATH --osc PATH]  # committed files match the receipt, and a rebuild when paths are given
+    python3 library.py --mult PATH --osc PATH --central PATH            # rebuild from checkouts of the source repositories
+    python3 library.py --check [--mult PATH --osc PATH --central PATH]  # committed files match the receipt, and a rebuild when paths are given
 
 Symbols, footprints and package models are copies from tzdm-b-mult and tzdm-osc with only the library name changed: pads
-and drills are untouched. The receipts of those repositories name the original sources. The OPA2197 symbol is drawn here,
+and drills are untouched. The jack comes from tzdm-central. The receipts of those repositories name the original sources. The OPA2197 symbol is drawn here,
 and the models of the jack, the toggle and the headers come from model_geometry.py.
 """
 from __future__ import annotations
@@ -26,9 +26,10 @@ from core import block  # noqa: E402
 
 LIBDIR = HERE.parent / 'lib'
 SOURCES = {'mult': ('https://github.com/Takazudo/tzdm-b-mult', 'e7d4914c30ef4ec83ff154057a1d70f5aa7d3745', 'tzdm-b-mult'),
-           'osc': ('https://github.com/Takazudo/tzdm-osc', '3aed1b98d102378028766a1818359b335164da22', 'tzdm-osc')}
+           'osc': ('https://github.com/Takazudo/tzdm-osc', '3aed1b98d102378028766a1818359b335164da22', 'tzdm-osc'),
+           'central': ('https://github.com/Takazudo/tzdm-central', '70f7b1be24107650977f50a60f91b6d41b603843', 'tzdm-central')}
 SYM, RECEIPT = f'{spec.LIB}.kicad_sym', 'library-receipts.json'
-SYMBOLS = {**{n: 'mult' for n in ('WQP518MA', 'BAV199-7-F', 'D_Schottky', 'Polyfuse', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')}, 'Toggle_SPDT': 'osc'}
+SYMBOLS = {**{n: 'mult' for n in ('BAV199-7-F', 'D_Schottky', 'Polyfuse', 'Conn_02x05_Odd_Even', 'R', 'C', 'PWR_FLAG')}, 'Toggle_SPDT': 'osc', 'PJ301CM': 'central'}
 FOOTPRINTS = sorted({p.footprint.split(':')[1] for s in spec.SHEETS for p in s.parts if p.footprint})
 OSC_FP = (spec.TOGGLE_FP, spec.SHROUDED_FP, 'SOIC-8_3.9x4.9mm_P1.27mm')
 WRLS = {'IC_SOT-23': 'mult', 'IC_SOIC-8_3.9x4.9': 'osc'}
@@ -77,19 +78,21 @@ def build(paths: dict[str, Path]) -> dict[str, bytes]:
     def show(repo, path):
         return subprocess.run(['git', '-C', str(paths[repo]), 'show', f'{SOURCES[repo][1]}:{path}'], check=True, capture_output=True).stdout
     lib = {repo: f'hardware/shared/lib/{name}' for repo, (_, _, name) in SOURCES.items()}
+    library = {repo: f'{path}.kicad_sym' for repo, path in lib.items()} | {'central': 'catalog/symbols/PJ301CM.kicad_sym'}
     rename = lambda repo, data: data.replace(SOURCES[repo][2].encode(), spec.LIB.encode())
-    receipts = {repo: json.loads(show(repo, 'hardware/shared/lib/library-receipts.json'))['files'] for repo in SOURCES}
+    receipts = {repo: json.loads(show(repo, 'hardware/shared/lib/library-receipts.json'))['files'] for repo in ('mult', 'osc')}
     out, origin = {}, {}
-    texts = {repo: show(repo, f'{lib[repo]}.kicad_sym') for repo in SOURCES}
+    texts = {repo: show(repo, library[repo]) for repo in SOURCES}
     symbols = [rename(repo, block(texts[repo].decode(), f'(symbol "{name}"').encode()).decode() for name, repo in SYMBOLS.items()] + [_opamp()]
     # The copied names say left and right for a horizontal toggle; here it stands upright, so only the numbers are shown.
     symbols = [t.replace('(pin_names (offset 0.508))', '(pin_names (offset 0.508) (hide yes))') if 'Toggle_SPDT' in t else t for t in symbols]
     out[SYM] = ('(kicad_symbol_lib\n  (version 20241209)\n  (generator "tzdm_ab_library")\n  (generator_version "10.0")\n  '
                 + '\n  '.join(symbols) + '\n)\n').encode()
-    origin[SYM] = {'from': 'symbols of both source repositories (toggle pin names hidden) and the OPA2197IDR symbol drawn by hardware/shared/gen/library.py',
-                   'source_sha256': {f'{lib[repo]}.kicad_sym': sha(texts[repo]) for repo in SOURCES}}
+    origin[SYM] = {'from': 'symbols of the source repositories (toggle pin names hidden) and the OPA2197IDR symbol drawn by hardware/shared/gen/library.py',
+                   'source_sha256': {library[repo]: sha(texts[repo]) for repo in SOURCES}}
     files = {f'{spec.LIB}.pretty/{f}.kicad_mod': (repo, f'{lib[repo]}.pretty/{f}.kicad_mod')
              for f in FOOTPRINTS for repo in ('osc' if f in OSC_FP else 'mult',)}
+    files[f'{spec.LIB}.pretty/{spec.JACK_FP}.kicad_mod'] = ('central', f'catalog/footprints/{spec.JACK_FP}.kicad_mod')
     files |= {shape_file(f): (repo, f'{lib[repo]}.3dshapes/{f}.wrl') for f, repo in WRLS.items()}
     files |= {f'packages/{f}.glb': ('osc' if f in OSC_FP else 'mult', f'hardware/shared/lib/packages/{f}.glb') for f in MESHES}
     for key, (repo, path) in files.items():
@@ -122,18 +125,19 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--mult', type=Path)
     ap.add_argument('--osc', type=Path)
+    ap.add_argument('--central', type=Path)
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
-    paths = {'mult': a.mult, 'osc': a.osc}
+    paths = {'mult': a.mult, 'osc': a.osc, 'central': a.central}
     if not a.check and not all(paths.values()):
-        ap.error('--mult PATH and --osc PATH are required to rebuild')
+        ap.error('--mult PATH, --osc PATH and --central PATH are required to rebuild')
     files = build(paths) if all(paths.values()) else {}
     if a.check:
         problems = check() + [f'{k}: differs from a rebuild' for k, v in files.items() if (LIBDIR / k).read_bytes() != v]
         for p in problems:
             print('FAIL', p)
         if not problems:
-            print('PASS library matches its receipt' + (' and a rebuild from both sources' if files else ''))
+            print('PASS library matches its receipt' + (' and a rebuild from its sources' if files else ''))
         return 1 if problems else 0
     for k, v in files.items():
         (LIBDIR / k).parent.mkdir(parents=True, exist_ok=True)
