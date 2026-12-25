@@ -1,5 +1,5 @@
 {
-  "circuit_sha256": "bc0dc4f562c18d83e44e89f5f5be877ee15553a162f0cef578d0addc62c8fdcc",
+  "circuit_sha256": "c8d53e110a821dea0ab5abd9466332e9c3b56bb152fa121f51ecc38531f8acb1",
   "variant": "tzdm-ab-1u",
   "ngspice": "42",
   "model": {

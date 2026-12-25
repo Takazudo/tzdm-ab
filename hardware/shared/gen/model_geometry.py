@@ -35,8 +35,8 @@ RECEIPTS = ROOT / 'circuit/cad-receipts'
 
 D, S, T = 'dimensioned', 'scaled', 'trial'      # printed on a drawing; measured from its line work; no supplier source
 SOURCES = {
-    'src-wqp518ma-drawing': ('Qingpu drawing WQP-WQP518MA VER 1 (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15',
-                             '579fcc1a49665b088530ecf4569badcfba5dd953afc1cc4f673ae54ff53f4eef'),
+    'src-hycw-pj301cm-146b-drawing': ('HOAUC drawing HYC-2610161150, PJ-301CM (LCSC mirror): front view, side view, PCB LAYOUT, TOLERANCE +/-0.15',
+                             '11dd26fcf8772144fb2e8bfc59a616cdcbe0c14c4f26210f0fd56e4a5efd9532'),
     'src-toggle-2ms1t1b1m2qes-5-dw2': ('Dailywell drawing 2MS3T1B1M2QES-5 rev A (Thonk mirror): dimensions, panel mounting, P.C. mounting',
                                      '1fa575eb2679dd10fffd94c1bb3dbaf8ecff15b528c2a971e2caf32effa73448'),
     'src-toggle-2ms1t1b1m2qes-5-mirror': ('Dailywell 2M series catalogue pages, printed pages 24 to 29: hardware on page 29',
@@ -57,15 +57,15 @@ CABLE = {
 # model: parameter: (mm, status, locator)
 PARAMS = {
     'jack': {
-        'body_w': (9.0, D, 'front view, 9'), 'axis_to_tip_side': (6.0, D, 'front view, 6 from the axis to the body edge on the tip side'),
-        'axis_to_sleeve_side': (4.5, D, 'front view, 4.5 from the axis to the body edge on the sleeve side'),
-        'body_depth': (9.0, D, 'side view, body 9'), 'collar_h': (1.0, D, 'side view, 1.00 step in front of the body; the panel lies on it'),
-        'step_w': (8.0, D, 'front view, step 8 wide'), 'step_l': (6.0, D, 'front view, step 6 along the terminals'),
-        'bushing_h': (5.5, D, 'side view, 5.5 from the body to the end of the thread'), 'thread_d': (6.0, D, 'side view, thread dia 6'),
-        'terminal_len': (3.5, D, 'side view, 3.5 terminals behind the body'), 'sleeve_tab_w': (0.8, D, 'front view, sleeve tab 0.8 wide'),
-        'sleeve_tab_out': (1.5, D, 'front view, sleeve tab 1.5 beyond the body'), 'tolerance': (0.15, D, 'title block TOLERANCE +/-0.15'),
+        'body_w': (9.0, D, 'front view, 9.00 +/-0.15'), 'axis_to_tip_side': (5.7, D, 'front views, 10.50 +/-0.20 less 4.80'),
+        'axis_to_sleeve_side': (4.8, D, 'front view with the step, 4.80 from the axis to the body edge on the sleeve side'),
+        'body_depth': (9.0, D, 'side view, 9.00 +/-0.15'), 'collar_h': (1.0, D, 'bottom view, 10.00 +/-0.15 less 9.00: a step in front of the body; the panel lies on it'),
+        'step_w': (7.9, D, 'front view with the step, 7.90 +/-0.15'), 'step_l': (6.2, D, 'front view with the step, 6.20 +/-0.15 along the terminals'),
+        'bushing_h': (5.6, D, 'side view, 5.60 +/-0.15 from the body to the end of the thread'), 'thread_d': (6.0, D, 'side view, thread dia 6.00'),
+        'terminal_len': (3.3, D, 'side view, 12.30 +/-0.20 less 9.00 behind the body'), 'sleeve_tab_w': (0.8, D, 'rear view, sleeve terminal 0.80 wide'),
+        'sleeve_tab_out': (1.6, D, 'side view: middle of the sleeve terminal 8.00 + 2.75 - 4.50 from the axis, half of its 0.30, less 4.80'), 'tolerance': (0.15, D, 'side and front views, +/-0.15 on width and depth; +/-0.20 on 10.50'),
         'washer_d': (9.0, D, 'seller table: outer 8.91 to 8.96, inner 6.03 to 6.15; chosen by the owner, https://ja.aliexpress.com/item/32918722399.html, 6x9x0.5'), 'washer_h': (0.5, D, 'seller table, 0.45 to 0.5'),
-        'nut_h': (1.8, T, 'UNSOURCED, project trial'), 'nut_d': (8.0, T, 'UNSOURCED, project trial'),
+        'nut_h': (1.9, D, 'nut figure, 1.90'), 'nut_d': (8.0, D, 'nut figure, dia 8.00'),
     },
     'toggle': {
         'body_l': (8.13, D, 'front view, 8.13 along the terminal row'), 'body_w': (5.08, D, 'front view, 5.08'),
@@ -95,7 +95,7 @@ WRL_FPS = (spec.JACK_FP, spec.TOGGLE_FP, spec.SHROUDED_FP)      # KiCad ships a 
 FRONT_Z = P['jack']['body_depth'] + P['jack']['collar_h']     # the panel lies on the step of the jacks, which is too wide for the panel hole
 # asset, record, maker, MPN, sources, open physical checks
 MODELS = {
-    'jack': ('geom-wqp518ma', 'rec-wqp518ma', 'Qingpu', 'WQP518MA', ['src-wqp518ma-drawing'],
+    'jack': ('geom-hycw-pj301cm-146b', 'rec-hycw-pj301cm-146b', 'HOAUC', 'HYCW-PJ301CM-146B', ['src-hycw-pj301cm-146b-drawing'],
              ['terminal fit in the drilled holes', 'panel stack, nut, washer and panel hole', 'sleeve tab bend']),
     'toggle': ('geom-2ms-t1b1m2', 'rec-toggle-2ms1t1b1m2qes-5', 'Dailywell', '2MS1T1B1M2QES-5', ['src-toggle-2ms1t1b1m2qes-5-dw2', 'src-toggle-2ms1t1b1m2qes-5-mirror'],
                ['equivalence of the drawn part and the ordered part', 'lever direction against the closed contact', 'nut and washer on the panel']),

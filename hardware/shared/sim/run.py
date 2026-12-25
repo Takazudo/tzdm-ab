@@ -112,7 +112,7 @@ def deck(library: Path, control: str, a='DC 0', b='DC 0', lever='A', rail=12.0, 
     source = {'9': f'DC {0 if off else rail}', '1': f'DC {0 if off else -rail}'}
     for ref, p in placed.items():
         kind = p['MPN']
-        if kind == 'WQP518MA':
+        if kind == 'HYCW-PJ301CM-146B':
             if ref == OUT:
                 lines.append(f'RLOAD {net(ref, "T")} 0 {load[0]:g}')
                 if load[1]:

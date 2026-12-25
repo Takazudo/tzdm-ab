@@ -14,17 +14,16 @@ The [holds of all modules](https://tzdm.zudolab.dev/docs/verification/holds/) ar
 
 | Hold | Settled by |
 | --- | --- |
-| Jack pad drills are held: the drawing callouts are not proven terminal sizes | Measure jacks from the fitted lot on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit) |
+| Jack holes come from a drawing only | Try one real jack in the holes |
 | The lever direction comes from a small picture in the catalogue. The common contact on pin 2 is printed | Check one toggle with a meter |
 | The toggle has silver contacts, and this circuit switches microamps. The catalogue gives no minimum current | Test weak signals, or use the gold version 2MS1T1B1M2RES in the same holes |
 | 1U: the side of the key slot against pin 1 of the shrouded header is an assumption | Look at one header and one cable |
 | At the tolerance limits both boards have clearances of only a few hundredths of a millimetre, and the 1U header shroud can reach 0.07 mm into the next module's space | Measure real jacks and toggles, then fit one board. The [1U](/docs/project/tzdm-ab-1u/#digital-checks-pass) and [3U](/docs/project/tzdm-ab-3u/#digital-checks-pass) pages list them |
 | 3U: the board hangs on the jacks near its left edge, away from the power header | Plug and unplug the cable on a real board |
-| Jack nut, washer, plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
+| Plug and screw head sizes have no source; the checks use trial values | Measure the supplied hardware |
 | The mated height of the power cable is estimated | Measure a cable on the header |
 | Rotations in the placement files are KiCad's | Compare with the assembly house's preview |
 | Panel: 0.90 mm of metal beside the screw slots, print and tolerances are not confirmed | [Settle with a panel maker](https://tzdm.zudolab.dev/docs/architecture/panels/#open-before-a-panel-is-ordered) |
-| WQP518MA has no adopted order code | Choose a supplier and an exact orderable string |
 | The pin numbers of the clamp BAV199-7-F are not printed in its data sheet | Check one part with a meter |
 | The fuse data sheet was read from a distributor copy only | Read the Littelfuse original |
 

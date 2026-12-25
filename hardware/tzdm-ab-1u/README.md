@@ -24,4 +24,4 @@ bash hardware/tzdm-ab-1u/test/offline.sh   # Python only
 
 Never edit the generated files by hand. The tracks were found by a path search and then kept as fixed coordinates in `layout.py`, which is the reference.
 
-The Gerbers, parts list and placement file are for review, not for ordering: the jack drills are held until jacks are measured on the [tzdm-ao fit coupon](https://github.com/Takazudo/tzdm-ao/tree/ba6106f16a77505a587bb8daa672a2745f8407d5/hardware/coupons/wqp518ma-fit).
+The Gerbers, parts list and placement file are for review, not for ordering: no real jack has been tried in the holes.

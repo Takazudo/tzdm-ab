@@ -14,6 +14,6 @@ The 3HP board routes on two layers with 0 violations and 0 unconnected items, so
 
 The shrouded header (XUNPU IDC2.54-01-05PZS, C7501626) has a body 8.9 wide, centred on its pins. At 3HP, a body that ends at the card edge puts the solder joints under the jack bodies. It fits at 4HP.
 
-Height: 0.285 is left between a sleeve pad and the next jack body, and 0.25 is needed. The rest of the height is shared by the two toggles.
+Height: 0.880 is left between a sleeve pad and the next jack body, and 0.25 is needed. The rest of the height is shared by the two toggles.
 
 The 14.90 panel is a project choice, because Doepfer's table has no 3HP row. 2HP (9.80) and 4HP (20.00) are Doepfer's values.

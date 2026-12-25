@@ -7,17 +7,17 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Depth behind the panel | Nominal | Worst |
 | --- | --- | --- |
 | Rear surface-mount parts | 14.0 | 14.3 |
-| Jack terminals | 13.5 | 13.8 |
+| Jack terminals | 13.3 | 13.6 |
 | Shrouded header, no cable | 20.5 | 21.0 |
 | Cable socket and strain relief | 29.7 | 30.9 |
 | Same, plus trial cable bend | 39.7 | 42.9 |
 
 | Part | X | Y | Rotation |
 | --- | --- | --- | --- |
-| J1 | 12.95 | 13.800 | 270 |
+| J1 | 12.90 | 13.800 | 270 |
 | J2 | 6.40 | 25.230 | 270 |
-| J3 | 18.60 | 23.150 | 0 |
-| P1 | 24.23 | 24.905 | 0 |
+| J3 | 18.80 | 23.450 | 0 |
+| P1 | 24.33 | 24.905 | 0 |
 | SW1 | 4.00 | 13.530 | 90 |
 
 | Check | Nominal | Worst | Limit on worst |
@@ -28,55 +28,55 @@ Board 29.80 x 21.60 x 1.6. Panel 30.00 x 39.65. Tallest rear surface-mount part:
 | Play of an M3 screw in both slots on a threaded strip, holes every 5.08 | 2.435 | 2.435 | 0.00 |
 | Panel bore to jack or toggle axis offset, limit 0.05 | 0.000 | 0.000 | -0.05 |
 | Radial play of the jack thread in its bore | 0.500 | 0.375 | 0.00 |
-| Step of the jack beyond the edge of its hole, at the corners | 1.500 | 0.800 | 0.50 |
+| Step of the jack beyond the edge of its hole, at the corners | 1.521 | 0.821 | 0.50 |
 | Radial play of the toggle bushing in its bore | 0.485 | 0.310 | 0.00 |
 | Toggle nut (7.00 across flats) beyond its bore, on the radius | 0.600 | 0.500 | 0.50 |
-| Jack or toggle body to another body | 0.410 | 0.010 | 0.00 |
-| Jack or toggle pad copper to another body | 0.185 | 0.035 | 0.00 |
-| Sleeve tab to another body | 0.750 | 0.450 | 0.00 |
-| Closest pads of different panel parts, both on GND | 0.990 | 0.990 | 0.15 |
-| Closest pads of different panel parts on different nets | 2.074 | 2.074 | 0.15 |
-| Jack or toggle body to board edge, sides | 0.300 | 0.050 | 0.00 |
+| Jack or toggle body to another body | 0.350 | 0.050 | 0.00 |
+| Jack or toggle pad copper to another body | 0.150 | 0.000 | 0.00 |
+| Sleeve tab to another body | 0.700 | 0.400 | 0.00 |
+| Closest pads of different panel parts, both on GND | 1.600 | 1.600 | 0.15 |
+| Closest pads of different panel parts on different nets | 2.508 | 2.508 | 0.15 |
+| Jack or toggle body to board edge, sides | 0.600 | 0.350 | 0.00 |
 | Jack or toggle body to board edge, top and bottom | 0.275 | 0.025 | 0.00 |
-| Pad copper to board edge (JLCPCB minimum 0.20) | 0.315 | 0.215 | 0.20 |
+| Pad copper to board edge (JLCPCB minimum 0.20) | 0.800 | 0.700 | 0.20 |
 | Board to panel side edge, jacks centred (the 30.48 slot is 0.48 wider than the panel) | 0.100 | -0.100 | -0.10 |
 | Same, jacks pushed fully sideways, reported only | 0.100 | -0.725 | none |
 | Board to rail lip, jacks centred | 0.450 | 0.250 | 0.00 |
 | Same, jacks pushed fully up or down, reported only | 0.450 | -0.375 | none |
 | Jack or toggle body to rail lip, jacks centred | 0.725 | 0.475 | 0.00 |
 | Same, jacks pushed fully up or down, reported only | 0.725 | -0.150 | none |
-| Washer or nut to the next one (jack washer dia 9, toggle nut 8 across corners) | 0.454 | 0.254 | 0.20 |
-| Plug to plug (dia 8 trial) | 2.925 | 2.325 | 0.00 |
+| Washer or nut to the next one (jack washer dia 9, toggle nut 8 across corners) | 0.404 | 0.204 | 0.20 |
+| Plug to plug (dia 8 trial) | 3.311 | 2.711 | 0.00 |
 | Screw head (dia 5.5 trial) to plug (dia 8 trial) | 4.676 | 4.076 | 0.00 |
-| Tip of the lever, up, to the nearest plug (dia 8 trial) | 5.832 | 5.832 | 4.00 |
+| Tip of the lever, up, to the nearest plug (dia 8 trial) | 5.786 | 5.786 | 4.00 |
 | Tip of the lever, down, to the nearest plug (dia 8 trial) | 4.257 | 4.257 | 4.00 |
-| Plug to plug (dia 10), reported only | 0.925 | 0.325 | none |
+| Plug to plug (dia 10), reported only | 1.311 | 0.711 | none |
 | Screw head (dia 5.5 trial) to plug (dia 10), reported only | 3.676 | 3.076 | none |
-| Tip of the lever, up, to the nearest plug (dia 10), reported only | 4.832 | 4.832 | none |
+| Tip of the lever, up, to the nearest plug (dia 10), reported only | 4.786 | 4.786 | none |
 | Tip of the lever, down, to the nearest plug (dia 10), reported only | 3.257 | 3.257 | none |
-| Toggle nut to plug (dia 8) | 0.954 | 0.254 | 0.00 |
+| Toggle nut to plug (dia 8) | 0.904 | 0.204 | 0.00 |
 | Screw head to the lever tip | 14.899 | 14.899 | 4.00 |
 | Plug (dia 8) inside the panel side edge | 2.400 | 1.700 | 0.00 |
 | Toggle nut (8.00 across corners) inside the panel side edge | 0.000 | -0.200 | -0.24 |
-| Header pad copper to a jack body, front | 0.280 | 0.130 | 0.10 |
-| Header pad copper to board edge (JLCPCB minimum 0.20) | 2.280 | 2.180 | 0.20 |
-| Header pad to jack or toggle pad copper | 3.035 | 3.035 | 0.20 |
-| Shroud to jack or toggle pad copper, rear | 0.705 | 0.630 | 0.20 |
-| Shroud inside the panel side edge, jacks centred | 0.050 | -0.125 | -0.24 |
+| Header pad copper to a jack body, front | 0.180 | 0.030 | 0.00 |
+| Header pad copper to board edge (JLCPCB minimum 0.20) | 2.180 | 2.080 | 0.20 |
+| Header pad to jack or toggle pad copper | 3.480 | 3.480 | 0.20 |
+| Shroud to jack or toggle pad copper, rear | 1.150 | 1.075 | 0.20 |
+| Shroud inside the panel side edge, jacks centred | -0.050 | -0.225 | -0.24 |
 | Shroud inside the board edge, top and bottom | 0.650 | 0.400 | 0.00 |
-| Shroud to the next module's space, panel pushed sideways, jacks centred | 0.530 | 0.355 | -0.10 |
-| Same, jacks pushed fully sideways too, reported only | 0.530 | -0.270 | none |
+| Shroud to the next module's space, panel pushed sideways, jacks centred | 0.430 | 0.255 | -0.10 |
+| Same, jacks pushed fully sideways too, reported only | 0.430 | -0.370 | none |
 | Shroud to rail lip, jacks pushed fully up or down | 1.100 | 0.225 | 0.00 |
 | Cable socket inside the outline of the shroud | 1.450 | 1.225 | 0.50 |
 | Rear part courtyard to jack or toggle terminal hole (the courtyard already adds 0.25 around the part) | 0.425 | 0.425 | 0.10 |
 | Rear part pad to jack, toggle or header pad copper (hand soldering) | 0.325 | 0.325 | 0.30 |
 | Rear part courtyard to rear part courtyard | 0.010 | 0.010 | 0.00 |
-| Rear part courtyard to the shroud | 0.550 | 0.475 | 0.00 |
+| Rear part courtyard to the shroud | 0.650 | 0.575 | 0.00 |
 | Rear part courtyard to board edge | 0.125 | 0.025 | 0.00 |
 | Bodies of different parts that overlap (count) | 0.000 | 0.000 | 0.00 |
 | Margin to 3.0 between a 100 nF pad and its supply pin | 0.875 | 0.875 | 0.00 |
-| Margin to 4.0 between a 470 Ohm or 1 MOhm input pad and its jack tip pad | 1.411 | 1.411 | 0.00 |
-| Margin to 5.0 between the 1 k output pad and the OUT tip pad | 2.112 | 2.112 | 0.00 |
+| Margin to 4.0 between a 470 Ohm or 1 MOhm input pad and its jack tip pad | 1.705 | 1.705 | 0.00 |
+| Margin to 5.0 between the 1 k output pad and the OUT tip pad | 1.912 | 1.912 | 0.00 |
 | Margin to 3.0 between the 1 nF pads and the op amp pins | 0.908 | 0.908 | 0.00 |
 | Jack thread left in front of the trial nut, 1.5 mm aluminium panel | 0.700 | 0.350 | 0.30 |
 | Toggle thread left in front of its nut and washer, 1.5 mm aluminium panel | 1.080 | 0.230 | 0.00 |

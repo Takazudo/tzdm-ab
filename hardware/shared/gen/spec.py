@@ -8,7 +8,7 @@ from __future__ import annotations
 from core import Instance, Part, Sheet, designator
 
 LIB = 'tzdm-ab'
-JACK_FP = 'Jack_3.5mm_QingPu_WQP518MA'
+JACK_FP = 'Jack_3.5mm_HOAUC_PJ301CM'
 TOGGLE_FP = 'Toggle_Dailywell_2MS_T1B1M2'
 HEADER_FP = 'PinHeader_2x05_P2.54mm_Vertical'
 SHROUDED_FP = 'IDC-Header_2x05_XUNPU_Vertical'
@@ -19,7 +19,7 @@ GLOBAL = (GND, VCC, VEE)
 
 # kind: (symbol, prefix, value, footprint, MPN, manufacturer, LCSC code; empty = none adopted)
 LINES = {
-    'jack': ('WQP518MA', 'J', 'WQP518MA', JACK_FP, 'WQP518MA', 'Qingpu', ''),
+    'jack': ('PJ301CM', 'J', 'PJ301CM', JACK_FP, 'HYCW-PJ301CM-146B', 'HOAUC', 'C56407603'),
     'toggle': ('Toggle_SPDT', 'SW', 'ON-ON', TOGGLE_FP, '2MS1T1B1M2QES-5', 'Dailywell', 'C908280'),
     'opamp': ('OPA2197IDR', 'U', 'OPA2197IDR', 'SOIC-8_3.9x4.9mm_P1.27mm', 'OPA2197IDR', 'Texas Instruments', 'C139363'),
     'clamp': ('BAV199-7-F', 'D', 'BAV199-7-F', 'SOT-23', 'BAV199-7-F', 'Diodes Incorporated', 'C155248'),

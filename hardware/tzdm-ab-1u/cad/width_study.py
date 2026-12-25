@@ -30,6 +30,7 @@ import spec  # noqa: E402
 RECORD = CAD / 'width-study.md'
 FACES = {5: 25.00, 6: 30.00}    # panel widths in Doepfer's table
 FACE_MARGIN = 0.10              # board to panel side edge
+HALF_GAP = (L.SLOT_W - L.PANEL_W) / 2   # the drawn shroud may use our half of the gap to the next module, as in check_fit.py
 HEADERS = {'shrouded': spec.SHROUDED_FP, 'unshrouded': spec.HEADER_FP}
 # rule: (gap between parts, copper to board edge, distance of jack axes, lever tip to jack axis)
 RULES = {'parts may touch': (0.0, 0.0, 0.0, 0.0), 'drawn clearances': (0.25, 0.30, 10.0, 8.0)}
@@ -141,7 +142,7 @@ def drawn() -> list[str]:
              if {sa, sb} != {'front', 'rear'} and G.clearance(x, y) < 0]
     for r, ss in parts.items():
         for side, s in ss:
-            x0, y0, x1, y1 = G.grow(('rect', *L.BOARD), FACE_MARGIN if side == 'rear' else 0)[1:]
+            x0, y0, x1, y1 = G.grow(('rect', *L.BOARD), FACE_MARGIN + HALF_GAP if side == 'rear' else 0)[1:]
             if s[1] < x0 or s[2] < y0 or s[3] > x1 or s[4] > y1:
                 found.append(f'{r} leaves the board')
     return found + [f'{a} and {b} are too close' for a, b in combinations(L.JACKS, 2) if math.dist(L.JACKS[a][:2], L.JACKS[b][:2]) < 10]
